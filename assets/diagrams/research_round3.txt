@@ -1,0 +1,29 @@
+Part 361 §361.8 / §361.11 — Round-3 augment routing (ASCII twin)
+
+  run failure mode
+        |
+        v
+  route(context, failure_mode)
+  deterministic BASE_WEIGHTS table, min_weight threshold
+        |
+        +-- no source clears min_weight --> NoViableSourceError (fail closed)
+        |
+        v
+  AugmentDecision { failure_mode, priors, chosen_sources, expected_gain }
+        |
+        v
+  next GENERATE receives the lexical priors; the AC engine is untouched
+
+Priors by failure mode
+  refutation_empty   no effect · failed to replicate · non-significant
+  grounding_blocked  retraction · erratum · correction
+  blind_spot         no effect · failed to replicate
+  target_unmet       upper_bound_violated · holdout_loss_exceeded
+  budget_halted      (none)
+  timeout            (none)
+  corrupt_session    (none)
+  locked             (none)
+  no_viable_path     (none)
+
+An empty prior list is a valid answer; an empty source list is not. The router
+raises rather than returning a plan with nothing in it.

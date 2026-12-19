@@ -1,0 +1,15 @@
+feature:
+  required:
+  - id
+  - enabled_components
+component:
+  required:
+  - id
+  - enables_features
+invariant:
+  required:
+  - id
+stub:
+  required:
+  - id
+  - spec_marker

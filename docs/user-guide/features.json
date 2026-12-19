@@ -1,0 +1,2158 @@
+{
+  "features": [
+    {
+      "detail": "delete_mapping",
+      "feature_id": "api.delete.api.v3.settings.mappings.harness.id",
+      "kind": "api",
+      "name": "DELETE /api/v3/settings/mappings/{harness_id}",
+      "source": "gui/backend/main.py:4395",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "remove_provider",
+      "feature_id": "api.delete.api.v3.settings.providers.record.id",
+      "kind": "api",
+      "name": "DELETE /api/v3/settings/providers/{record_id}",
+      "source": "gui/backend/main.py:4181",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "clear_provider_key",
+      "feature_id": "api.delete.api.v3.settings.providers.record.id.key",
+      "kind": "api",
+      "name": "DELETE /api/v3/settings/providers/{record_id}/key",
+      "source": "gui/backend/main.py:4194",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "delete_source",
+      "feature_id": "api.delete.api.v3.sources.source.id",
+      "kind": "api",
+      "name": "DELETE /api/v3/sources/{source_id}",
+      "source": "gui/backend/main.py:2618",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_agent_plan",
+      "feature_id": "api.get.api.v3.agent.plan",
+      "kind": "api",
+      "name": "GET /api/v3/agent-plan",
+      "source": "gui/backend/main.py:2392",
+      "surface": "api",
+      "tests": [
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "get_agents",
+      "feature_id": "api.get.api.v3.agents",
+      "kind": "api",
+      "name": "GET /api/v3/agents",
+      "source": "gui/backend/main.py:2138",
+      "surface": "api",
+      "tests": [
+        "tests/test_part371_engine_readiness.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "autosim_agent",
+      "feature_id": "api.get.api.v3.autosim.agent",
+      "kind": "api",
+      "name": "GET /api/v3/autosim/agent",
+      "source": "gui/backend/main.py:3997",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "autosim_status",
+      "feature_id": "api.get.api.v3.autosim.status",
+      "kind": "api",
+      "name": "GET /api/v3/autosim/status",
+      "source": "gui/backend/main.py:3938",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "get_capabilities",
+      "feature_id": "api.get.api.v3.capabilities",
+      "kind": "api",
+      "name": "GET /api/v3/capabilities",
+      "source": "gui/backend/main.py:547",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_config",
+      "feature_id": "api.get.api.v3.config",
+      "kind": "api",
+      "name": "GET /api/v3/config",
+      "source": "gui/backend/main.py:3530",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py",
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "get_config_effective",
+      "feature_id": "api.get.api.v3.config.effective",
+      "kind": "api",
+      "name": "GET /api/v3/config/effective",
+      "source": "gui/backend/main.py:3572",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "connections_read",
+      "feature_id": "api.get.api.v3.connections",
+      "kind": "api",
+      "name": "GET /api/v3/connections",
+      "source": "gui/backend/main.py:3833",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_shim.py"
+      ]
+    },
+    {
+      "detail": "conversations",
+      "feature_id": "api.get.api.v3.conversations",
+      "kind": "api",
+      "name": "GET /api/v3/conversations",
+      "source": "gui/backend/main.py:2892",
+      "surface": "api",
+      "tests": [
+        "tests/test_part362_design.py",
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "get_budget",
+      "feature_id": "api.get.api.v3.cost.budget",
+      "kind": "api",
+      "name": "GET /api/v3/cost/budget",
+      "source": "gui/backend/main.py:3160",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "cost_pareto",
+      "feature_id": "api.get.api.v3.cost.pareto",
+      "kind": "api",
+      "name": "GET /api/v3/cost/pareto",
+      "source": "gui/backend/main.py:3139",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "cost_summary",
+      "feature_id": "api.get.api.v3.cost.summary",
+      "kind": "api",
+      "name": "GET /api/v3/cost/summary",
+      "source": "gui/backend/main.py:3089",
+      "surface": "api",
+      "tests": [
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "stream_events",
+      "feature_id": "api.get.api.v3.events.task.id",
+      "kind": "api",
+      "name": "GET /api/v3/events/{task_id}",
+      "source": "gui/backend/main.py:2088",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_handoff_prd",
+      "feature_id": "api.get.api.v3.handoff.task.id.prd",
+      "kind": "api",
+      "name": "GET /api/v3/handoff/{task_id}/prd",
+      "source": "gui/backend/main.py:1015",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_health",
+      "feature_id": "api.get.api.v3.health",
+      "kind": "api",
+      "name": "GET /api/v3/health",
+      "source": "gui/backend/main.py:608",
+      "surface": "api",
+      "tests": [
+        "tests/test_part379_lifespan.py",
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "get_info",
+      "feature_id": "api.get.api.v3.info",
+      "kind": "api",
+      "name": "GET /api/v3/info",
+      "source": "gui/backend/main.py:520",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "get_membership",
+      "feature_id": "api.get.api.v3.membership.task.id",
+      "kind": "api",
+      "name": "GET /api/v3/membership/{task_id}",
+      "source": "gui/backend/main.py:3321",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "openai_models",
+      "feature_id": "api.get.api.v3.models",
+      "kind": "api",
+      "name": "GET /api/v3/models",
+      "source": "gui/backend/main.py:3754",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_shim.py"
+      ]
+    },
+    {
+      "detail": "get_modes",
+      "feature_id": "api.get.api.v3.modes",
+      "kind": "api",
+      "name": "GET /api/v3/modes",
+      "source": "gui/backend/main.py:2167",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "observability",
+      "feature_id": "api.get.api.v3.observability",
+      "kind": "api",
+      "name": "GET /api/v3/observability",
+      "source": "gui/backend/main.py:1712",
+      "surface": "api",
+      "tests": [
+        "tests/test_part362_design.py",
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "preflight",
+      "feature_id": "api.get.api.v3.preflight",
+      "kind": "api",
+      "name": "GET /api/v3/preflight",
+      "source": "gui/backend/main.py:4437",
+      "surface": "api",
+      "tests": [
+        "tests/test_provider_routing.py",
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "get_providers",
+      "feature_id": "api.get.api.v3.providers",
+      "kind": "api",
+      "name": "GET /api/v3/providers",
+      "source": "gui/backend/main.py:2442",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "quality_ablation",
+      "feature_id": "api.get.api.v3.quality.ablation",
+      "kind": "api",
+      "name": "GET /api/v3/quality/ablation",
+      "source": "gui/backend/main.py:4556",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "quality_blind_spots",
+      "feature_id": "api.get.api.v3.quality.blind.spots",
+      "kind": "api",
+      "name": "GET /api/v3/quality/blind-spots",
+      "source": "gui/backend/main.py:4550",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "quality_calibration",
+      "feature_id": "api.get.api.v3.quality.calibration",
+      "kind": "api",
+      "name": "GET /api/v3/quality/calibration",
+      "source": "gui/backend/main.py:4562",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "quality_checks",
+      "feature_id": "api.get.api.v3.quality.checks",
+      "kind": "api",
+      "name": "GET /api/v3/quality/checks",
+      "source": "gui/backend/main.py:4495",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "quality_invariants",
+      "feature_id": "api.get.api.v3.quality.invariants",
+      "kind": "api",
+      "name": "GET /api/v3/quality/invariants",
+      "source": "gui/backend/main.py:4484",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "quality_summary",
+      "feature_id": "api.get.api.v3.quality.summary",
+      "kind": "api",
+      "name": "GET /api/v3/quality/summary",
+      "source": "gui/backend/main.py:3400",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "quality_trend",
+      "feature_id": "api.get.api.v3.quality.trend",
+      "kind": "api",
+      "name": "GET /api/v3/quality/trend",
+      "source": "gui/backend/main.py:4503",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "queue_depth",
+      "feature_id": "api.get.api.v3.queue.depth",
+      "kind": "api",
+      "name": "GET /api/v3/queue/depth",
+      "source": "gui/backend/main.py:1552",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "research_budget_stream",
+      "feature_id": "api.get.api.v3.research.budget.stream",
+      "kind": "api",
+      "name": "GET /api/v3/research/budget-stream",
+      "source": "gui/backend/main.py:4722",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "research_eval",
+      "feature_id": "api.get.api.v3.research.eval",
+      "kind": "api",
+      "name": "GET /api/v3/research/eval",
+      "source": "gui/backend/main.py:4710",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "research_replay",
+      "feature_id": "api.get.api.v3.research.replay",
+      "kind": "api",
+      "name": "GET /api/v3/research/replay",
+      "source": "gui/backend/main.py:4716",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "research_status",
+      "feature_id": "api.get.api.v3.research.status",
+      "kind": "api",
+      "name": "GET /api/v3/research/status",
+      "source": "gui/backend/main.py:4699",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "get_result",
+      "feature_id": "api.get.api.v3.result.task.id",
+      "kind": "api",
+      "name": "GET /api/v3/result/{task_id}",
+      "source": "gui/backend/main.py:1000",
+      "surface": "api",
+      "tests": [
+        "tests/test_advisory_ui.py"
+      ]
+    },
+    {
+      "detail": "review_queue",
+      "feature_id": "api.get.api.v3.review.queue",
+      "kind": "api",
+      "name": "GET /api/v3/review/queue",
+      "source": "gui/backend/main.py:2909",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "review_item",
+      "feature_id": "api.get.api.v3.review.item.id",
+      "kind": "api",
+      "name": "GET /api/v3/review/{item_id}",
+      "source": "gui/backend/main.py:2932",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_routing",
+      "feature_id": "api.get.api.v3.routing",
+      "kind": "api",
+      "name": "GET /api/v3/routing",
+      "source": "gui/backend/main.py:2454",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "run_contract_read",
+      "feature_id": "api.get.api.v3.run.contract",
+      "kind": "api",
+      "name": "GET /api/v3/run-contract",
+      "source": "gui/backend/main.py:763",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_shim.py"
+      ]
+    },
+    {
+      "detail": "run_artefacts",
+      "feature_id": "api.get.api.v3.run.task.id.artefacts",
+      "kind": "api",
+      "name": "GET /api/v3/run/{task_id}/artefacts",
+      "source": "gui/backend/main.py:1487",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_runs",
+      "feature_id": "api.get.api.v3.runs",
+      "kind": "api",
+      "name": "GET /api/v3/runs",
+      "source": "gui/backend/main.py:3388",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_runtime_status",
+      "feature_id": "api.get.api.v3.runtime.status",
+      "kind": "api",
+      "name": "GET /api/v3/runtime/status",
+      "source": "gui/backend/main.py:497",
+      "surface": "api",
+      "tests": [
+        "tests/test_runtime_surface_ui.py"
+      ]
+    },
+    {
+      "detail": "get_schema",
+      "feature_id": "api.get.api.v3.schema",
+      "kind": "api",
+      "name": "GET /api/v3/schema",
+      "source": "gui/backend/main.py:567",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "sequential_status",
+      "feature_id": "api.get.api.v3.sequential.status",
+      "kind": "api",
+      "name": "GET /api/v3/sequential/status",
+      "source": "gui/backend/main.py:994",
+      "surface": "api",
+      "tests": [
+        "tests/test_part379_status.py",
+        "tests/test_part379_ui.py"
+      ]
+    },
+    {
+      "detail": "export_session",
+      "feature_id": "api.get.api.v3.session.task.id.export",
+      "kind": "api",
+      "name": "GET /api/v3/session/{task_id}/export",
+      "source": "gui/backend/main.py:1885",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "settings_harness_status",
+      "feature_id": "api.get.api.v3.settings.harness.status",
+      "kind": "api",
+      "name": "GET /api/v3/settings/harness-status",
+      "source": "gui/backend/main.py:4423",
+      "surface": "api",
+      "tests": [
+        "tests/test_provider_routing.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "settings_mappings",
+      "feature_id": "api.get.api.v3.settings.mappings",
+      "kind": "api",
+      "name": "GET /api/v3/settings/mappings",
+      "source": "gui/backend/main.py:4298",
+      "surface": "api",
+      "tests": [
+        "tests/test_provider_routing.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "settings_providers",
+      "feature_id": "api.get.api.v3.settings.providers",
+      "kind": "api",
+      "name": "GET /api/v3/settings/providers",
+      "source": "gui/backend/main.py:4077",
+      "surface": "api",
+      "tests": [
+        "tests/test_part382_spec.py",
+        "tests/test_provider_routing.py",
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "local_engines",
+      "feature_id": "api.get.api.v3.settings.providers.local.engines",
+      "kind": "api",
+      "name": "GET /api/v3/settings/providers/local-engines",
+      "source": "gui/backend/main.py:4107",
+      "surface": "api",
+      "tests": [
+        "tests/test_part382_spec.py"
+      ]
+    },
+    {
+      "detail": "provider_selection",
+      "feature_id": "api.get.api.v3.settings.providers.record.id.selection",
+      "kind": "api",
+      "name": "GET /api/v3/settings/providers/{record_id}/selection",
+      "source": "gui/backend/main.py:4237",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_sources",
+      "feature_id": "api.get.api.v3.sources",
+      "kind": "api",
+      "name": "GET /api/v3/sources",
+      "source": "gui/backend/main.py:2598",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "sources_discovered",
+      "feature_id": "api.get.api.v3.sources.discovered",
+      "kind": "api",
+      "name": "GET /api/v3/sources/discovered",
+      "source": "gui/backend/main.py:4576",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "get_source",
+      "feature_id": "api.get.api.v3.sources.source.id",
+      "kind": "api",
+      "name": "GET /api/v3/sources/{source_id}",
+      "source": "gui/backend/main.py:4606",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "source_patterns",
+      "feature_id": "api.get.api.v3.sources.source.id.patterns",
+      "kind": "api",
+      "name": "GET /api/v3/sources/{source_id}/patterns",
+      "source": "gui/backend/main.py:4584",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_status",
+      "feature_id": "api.get.api.v3.status.task.id",
+      "kind": "api",
+      "name": "GET /api/v3/status/{task_id}",
+      "source": "gui/backend/main.py:769",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "system_sanitize",
+      "feature_id": "api.get.api.v3.system.sanitize",
+      "kind": "api",
+      "name": "GET /api/v3/system/sanitize",
+      "source": "gui/backend/main.py:4873",
+      "surface": "api",
+      "tests": [
+        "tests/test_sanitize_cli.py"
+      ]
+    },
+    {
+      "detail": "system_storage",
+      "feature_id": "api.get.api.v3.system.storage",
+      "kind": "api",
+      "name": "GET /api/v3/system/storage",
+      "source": "gui/backend/main.py:618",
+      "surface": "api",
+      "tests": [
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "list_tasks",
+      "feature_id": "api.get.api.v3.tasks",
+      "kind": "api",
+      "name": "GET /api/v3/tasks",
+      "source": "gui/backend/main.py:1557",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "get_workspace",
+      "feature_id": "api.get.api.v3.workspace",
+      "kind": "api",
+      "name": "GET /api/v3/workspace",
+      "source": "gui/backend/main.py:2527",
+      "surface": "api",
+      "tests": [
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "patch_config",
+      "feature_id": "api.patch.api.v3.config",
+      "kind": "api",
+      "name": "PATCH /api/v3/config",
+      "source": "gui/backend/main.py:3543",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py",
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "post_agent_plan",
+      "feature_id": "api.post.api.v3.agent.plan",
+      "kind": "api",
+      "name": "POST /api/v3/agent-plan",
+      "source": "gui/backend/main.py:2413",
+      "surface": "api",
+      "tests": [
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "autosim_agent_save",
+      "feature_id": "api.post.api.v3.autosim.agent",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/agent",
+      "source": "gui/backend/main.py:4010",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "autosim_discover",
+      "feature_id": "api.post.api.v3.autosim.discover",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/discover",
+      "source": "gui/backend/main.py:3949",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "autosim_handoff",
+      "feature_id": "api.post.api.v3.autosim.handoff",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/handoff",
+      "source": "gui/backend/main.py:4056",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "autosim_viewer",
+      "feature_id": "api.post.api.v3.autosim.viewer",
+      "kind": "api",
+      "name": "POST /api/v3/autosim/viewer",
+      "source": "gui/backend/main.py:4035",
+      "surface": "api",
+      "tests": [
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "openai_chat_completions",
+      "feature_id": "api.post.api.v3.chat.completions",
+      "kind": "api",
+      "name": "POST /api/v3/chat/completions",
+      "source": "gui/backend/main.py:3759",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_shim.py"
+      ]
+    },
+    {
+      "detail": "set_budget",
+      "feature_id": "api.post.api.v3.cost.budget",
+      "kind": "api",
+      "name": "POST /api/v3/cost/budget",
+      "source": "gui/backend/main.py:3170",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py"
+      ]
+    },
+    {
+      "detail": "membership_decision",
+      "feature_id": "api.post.api.v3.membership.task.id.decision",
+      "kind": "api",
+      "name": "POST /api/v3/membership/{task_id}/decision",
+      "source": "gui/backend/main.py:3326",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "membership_withdraw",
+      "feature_id": "api.post.api.v3.membership.task.id.target.withdraw",
+      "kind": "api",
+      "name": "POST /api/v3/membership/{task_id}/{target}/withdraw",
+      "source": "gui/backend/main.py:3355",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "migrate_memory",
+      "feature_id": "api.post.api.v3.migrate.memory",
+      "kind": "api",
+      "name": "POST /api/v3/migrate-memory",
+      "source": "gui/backend/main.py:3451",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "trigger_release_gate",
+      "feature_id": "api.post.api.v3.release.gate",
+      "kind": "api",
+      "name": "POST /api/v3/release-gate",
+      "source": "gui/backend/main.py:3441",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "research_cascade",
+      "feature_id": "api.post.api.v3.research.cascade",
+      "kind": "api",
+      "name": "POST /api/v3/research/cascade",
+      "source": "gui/backend/main.py:4830",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "research_magero_rotate",
+      "feature_id": "api.post.api.v3.research.magero.rotate",
+      "kind": "api",
+      "name": "POST /api/v3/research/magero/rotate",
+      "source": "gui/backend/main.py:4745",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "research_targets",
+      "feature_id": "api.post.api.v3.research.targets",
+      "kind": "api",
+      "name": "POST /api/v3/research/targets",
+      "source": "gui/backend/main.py:4800",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "research_verify",
+      "feature_id": "api.post.api.v3.research.verify",
+      "kind": "api",
+      "name": "POST /api/v3/research/verify",
+      "source": "gui/backend/main.py:4857",
+      "surface": "api",
+      "tests": [
+        "tests/test_research_capability.py"
+      ]
+    },
+    {
+      "detail": "review_result_artifact",
+      "feature_id": "api.post.api.v3.result.task.id.review",
+      "kind": "api",
+      "name": "POST /api/v3/result/{task_id}/review",
+      "source": "gui/backend/main.py:1027",
+      "surface": "api",
+      "tests": [
+        "tests/test_advisory_ui.py"
+      ]
+    },
+    {
+      "detail": "review_result_decision",
+      "feature_id": "api.post.api.v3.result.task.id.review.decision",
+      "kind": "api",
+      "name": "POST /api/v3/result/{task_id}/review/decision",
+      "source": "gui/backend/main.py:1049",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "review_bulk",
+      "feature_id": "api.post.api.v3.review.bulk",
+      "kind": "api",
+      "name": "POST /api/v3/review/bulk",
+      "source": "gui/backend/main.py:2940",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "review_decision",
+      "feature_id": "api.post.api.v3.review.item.id.decision",
+      "kind": "api",
+      "name": "POST /api/v3/review/{item_id}/decision",
+      "source": "gui/backend/main.py:4628",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "start_rsi",
+      "feature_id": "api.post.api.v3.rsi.start",
+      "kind": "api",
+      "name": "POST /api/v3/rsi/start",
+      "source": "gui/backend/main.py:3422",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "run_task",
+      "feature_id": "api.post.api.v3.run",
+      "kind": "api",
+      "name": "POST /api/v3/run",
+      "source": "gui/backend/main.py:687",
+      "surface": "api",
+      "tests": [
+        "tests/test_connections_shim.py",
+        "tests/test_final_stubs.py",
+        "tests/test_runtime_hardening.py"
+      ]
+    },
+    {
+      "detail": "add_provider",
+      "feature_id": "api.post.api.v3.settings.providers",
+      "kind": "api",
+      "name": "POST /api/v3/settings/providers",
+      "source": "gui/backend/main.py:4143",
+      "surface": "api",
+      "tests": [
+        "tests/test_part382_spec.py",
+        "tests/test_provider_routing.py",
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "discover_provider_models",
+      "feature_id": "api.post.api.v3.settings.providers.discover",
+      "kind": "api",
+      "name": "POST /api/v3/settings/providers/discover",
+      "source": "gui/backend/main.py:4203",
+      "surface": "api",
+      "tests": [
+        "tests/test_provider_routing.py"
+      ]
+    },
+    {
+      "detail": "use_local_engine",
+      "feature_id": "api.post.api.v3.settings.providers.local.engines.use",
+      "kind": "api",
+      "name": "POST /api/v3/settings/providers/local-engines/use",
+      "source": "gui/backend/main.py:4120",
+      "surface": "api",
+      "tests": [
+        "tests/test_part382_spec.py"
+      ]
+    },
+    {
+      "detail": "set_provider_default",
+      "feature_id": "api.post.api.v3.settings.providers.record.id.default",
+      "kind": "api",
+      "name": "POST /api/v3/settings/providers/{record_id}/default",
+      "source": "gui/backend/main.py:4280",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "select_provider_models",
+      "feature_id": "api.post.api.v3.settings.providers.record.id.selection",
+      "kind": "api",
+      "name": "POST /api/v3/settings/providers/{record_id}/selection",
+      "source": "gui/backend/main.py:4252",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "sources_files",
+      "feature_id": "api.post.api.v3.sources.files",
+      "kind": "api",
+      "name": "POST /api/v3/sources/files",
+      "source": "gui/backend/main.py:2722",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "sources_links",
+      "feature_id": "api.post.api.v3.sources.links",
+      "kind": "api",
+      "name": "POST /api/v3/sources/links",
+      "source": "gui/backend/main.py:2675",
+      "surface": "api",
+      "tests": [
+        "tests/test_settings_api.py"
+      ]
+    },
+    {
+      "detail": "promote_source",
+      "feature_id": "api.post.api.v3.sources.promote",
+      "kind": "api",
+      "name": "POST /api/v3/sources/promote",
+      "source": "gui/backend/main.py:2630",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "sources_text",
+      "feature_id": "api.post.api.v3.sources.text",
+      "kind": "api",
+      "name": "POST /api/v3/sources/text",
+      "source": "gui/backend/main.py:2647",
+      "surface": "api",
+      "tests": [
+        "tests/test_service.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "update_source",
+      "feature_id": "api.post.api.v3.sources.source.id",
+      "kind": "api",
+      "name": "POST /api/v3/sources/{source_id}",
+      "source": "gui/backend/main.py:2767",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "promote_pattern",
+      "feature_id": "api.post.api.v3.sources.source.id.patterns.pattern.id.promote",
+      "kind": "api",
+      "name": "POST /api/v3/sources/{source_id}/patterns/{pattern_id}/promote",
+      "source": "gui/backend/main.py:4615",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "source_action",
+      "feature_id": "api.post.api.v3.sources.source.id.action",
+      "kind": "api",
+      "name": "POST /api/v3/sources/{source_id}/{action}",
+      "source": "gui/backend/main.py:2784",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "stop_task",
+      "feature_id": "api.post.api.v3.stop.task.id",
+      "kind": "api",
+      "name": "POST /api/v3/stop/{task_id}",
+      "source": "gui/backend/main.py:1526",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "upload_files",
+      "feature_id": "api.post.api.v3.upload",
+      "kind": "api",
+      "name": "POST /api/v3/upload",
+      "source": "gui/backend/main.py:1971",
+      "surface": "api",
+      "tests": [
+        "tests/test_part350_ingest_identity.py"
+      ]
+    },
+    {
+      "detail": "open_workspace",
+      "feature_id": "api.post.api.v3.workspace.open",
+      "kind": "api",
+      "name": "POST /api/v3/workspace/open",
+      "source": "gui/backend/main.py:2532",
+      "surface": "api",
+      "tests": [
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "switch_workspace_user",
+      "feature_id": "api.post.api.v3.workspace.user",
+      "kind": "api",
+      "name": "POST /api/v3/workspace/user",
+      "source": "gui/backend/main.py:2547",
+      "surface": "api",
+      "tests": [
+        "tests/test_workspace_binding.py"
+      ]
+    },
+    {
+      "detail": "put_mappings",
+      "feature_id": "api.put.api.v3.settings.mappings",
+      "kind": "api",
+      "name": "PUT /api/v3/settings/mappings",
+      "source": "gui/backend/main.py:4405",
+      "surface": "api",
+      "tests": [
+        "tests/test_provider_routing.py",
+        "tests/test_settings_api.py",
+        "tests/test_ui_polish.py"
+      ]
+    },
+    {
+      "detail": "put_mapping",
+      "feature_id": "api.put.api.v3.settings.mappings.harness.id",
+      "kind": "api",
+      "name": "PUT /api/v3/settings/mappings/{harness_id}",
+      "source": "gui/backend/main.py:4379",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "edit_provider",
+      "feature_id": "api.put.api.v3.settings.providers.record.id",
+      "kind": "api",
+      "name": "PUT /api/v3/settings/providers/{record_id}",
+      "source": "gui/backend/main.py:4161",
+      "surface": "api",
+      "tests": []
+    },
+    {
+      "detail": "available=True integral=True entry=adverge.modes.swarm_batch:run",
+      "feature_id": "capability.batch",
+      "kind": "capability",
+      "name": "Batch \u2014 batch",
+      "source": "adverge/orchestration/capabilities.py",
+      "surface": "capability",
+      "tests": []
+    },
+    {
+      "detail": "available=True integral=True entry=adverge.modes.swarm_rsi:run",
+      "feature_id": "capability.rsi",
+      "kind": "capability",
+      "name": "RSI \u2014 rsi",
+      "source": "adverge/orchestration/capabilities.py",
+      "surface": "capability",
+      "tests": []
+    },
+    {
+      "detail": "available=True integral=True entry=adverge.modes.swarm_system:run",
+      "feature_id": "capability.system",
+      "kind": "capability",
+      "name": "System \u2014 system",
+      "source": "adverge/orchestration/capabilities.py",
+      "surface": "capability",
+      "tests": []
+    },
+    {
+      "detail": "options: --delete-branch, --help, --json, --keep-branch, -h",
+      "feature_id": "cli.adverge.apply",
+      "kind": "cli",
+      "name": "adverge apply",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --benchmark, --expensive-agent, --help, --json, --mode, --output, -h",
+      "feature_id": "cli.adverge.benchmark.adversarial",
+      "kind": "cli",
+      "name": "adverge benchmark-adversarial",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.budget",
+      "kind": "cli",
+      "name": "adverge budget",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.capabilities",
+      "kind": "cli",
+      "name": "adverge capabilities",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --window, -h",
+      "feature_id": "cli.adverge.cost",
+      "kind": "cli",
+      "name": "adverge cost",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --all, --check-config, --help, --invariants, --modes, --tools, -h",
+      "feature_id": "cli.adverge.doctor",
+      "kind": "cli",
+      "name": "adverge doctor",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.info",
+      "kind": "cli",
+      "name": "adverge info",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.list",
+      "kind": "cli",
+      "name": "adverge list",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --dry-run, --help, -h",
+      "feature_id": "cli.adverge.migrate.memory",
+      "kind": "cli",
+      "name": "adverge migrate-memory",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --agents, --help, --json, --min-agents, -h",
+      "feature_id": "cli.adverge.mode.pool",
+      "kind": "cli",
+      "name": "adverge mode-pool",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.modes",
+      "kind": "cli",
+      "name": "adverge modes",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --limit, --window, -h",
+      "feature_id": "cli.adverge.observability",
+      "kind": "cli",
+      "name": "adverge observability",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.preflight",
+      "kind": "cli",
+      "name": "adverge preflight",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.adverge.provider",
+      "kind": "cli",
+      "name": "adverge provider",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --api-key, --api-key-env, --api-key-stdin, --base-url, --display-name, --help, --id, --json, --model, --no-key-required, --protocol, --provider, -h",
+      "feature_id": "cli.adverge.provider.add",
+      "kind": "cli",
+      "name": "adverge provider add",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --disable, --help, --json, --model, --provider, -h",
+      "feature_id": "cli.adverge.provider.bind",
+      "kind": "cli",
+      "name": "adverge provider bind",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --force, --help, --json, -h",
+      "feature_id": "cli.adverge.provider.delete",
+      "kind": "cli",
+      "name": "adverge provider delete",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --base-url, --default-model, --help, --json, --protocol, --save, -h",
+      "feature_id": "cli.adverge.provider.discover",
+      "kind": "cli",
+      "name": "adverge provider discover",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --api-key, --api-key-env, --api-key-stdin, --base-url, --clear-key, --display-name, --help, --json, --model, --protocol, --provider, -h",
+      "feature_id": "cli.adverge.provider.edit",
+      "kind": "cli",
+      "name": "adverge provider edit",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --api-key, --api-key-stdin, --clear, --help, --json, -h",
+      "feature_id": "cli.adverge.provider.key",
+      "kind": "cli",
+      "name": "adverge provider key",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --curated, --free, --help, --json, -h",
+      "feature_id": "cli.adverge.provider.select",
+      "kind": "cli",
+      "name": "adverge provider select",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.provider.unbind",
+      "kind": "cli",
+      "name": "adverge provider unbind",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.providers",
+      "kind": "cli",
+      "name": "adverge providers",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --include-provenance, --json, --keep, --older-than, --reason, --state, --yes, -h",
+      "feature_id": "cli.adverge.prune",
+      "kind": "cli",
+      "name": "adverge prune",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.quality",
+      "kind": "cli",
+      "name": "adverge quality",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --failures, --help, --json, --limit, -h",
+      "feature_id": "cli.adverge.query",
+      "kind": "cli",
+      "name": "adverge query",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --benchmark, --help, -h",
+      "feature_id": "cli.adverge.release.gate",
+      "kind": "cli",
+      "name": "adverge release-gate",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.report",
+      "kind": "cli",
+      "name": "adverge report",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.adverge.research",
+      "kind": "cli",
+      "name": "adverge research",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --baseline, --compute-ratio, --control, --evolved, --help, --holdout, --json, -h",
+      "feature_id": "cli.adverge.research.attribution",
+      "kind": "cli",
+      "name": "adverge research attribution",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --failure-mode, --help, --json, -h",
+      "feature_id": "cli.adverge.research.augment",
+      "kind": "cli",
+      "name": "adverge research augment",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --evidence, --help, --identifier, --json, --resume, -h",
+      "feature_id": "cli.adverge.research.cascade",
+      "kind": "cli",
+      "name": "adverge research cascade",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.research.eval",
+      "kind": "cli",
+      "name": "adverge research eval",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.research.replay",
+      "kind": "cli",
+      "name": "adverge research replay",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.research.status",
+      "kind": "cli",
+      "name": "adverge research status",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --set, -h",
+      "feature_id": "cli.adverge.research.target",
+      "kind": "cli",
+      "name": "adverge research target",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --claims, --falsifier, --help, --json, --judge, --proposer, -h",
+      "feature_id": "cli.adverge.research.verify",
+      "kind": "cli",
+      "name": "adverge research verify",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.research.weights",
+      "kind": "cli",
+      "name": "adverge research weights",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.review",
+      "kind": "cli",
+      "name": "adverge review",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --action, --help, --json, --reason, -h",
+      "feature_id": "cli.adverge.review.decide",
+      "kind": "cli",
+      "name": "adverge review-decide",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --status, -h",
+      "feature_id": "cli.adverge.review.queue",
+      "kind": "cli",
+      "name": "adverge review-queue",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --inner-mode, --outer-mode, -h",
+      "feature_id": "cli.adverge.rsi.run",
+      "kind": "cli",
+      "name": "adverge rsi-run",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --ac-utility, --agents, --capability, --decomposer, --help, --idempotency-key, --inner-mode, --main-agent, --mode, --no-ac-utility, --outer-mode, --partial-roles, --profile, --sequence, --sidekick-agent, --task, --utility-mode, --wait, --workspace, -h",
+      "feature_id": "cli.adverge.run",
+      "kind": "cli",
+      "name": "adverge run",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_part379_ui.py",
+        "tests/test_part394_spec.py"
+      ]
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.runs",
+      "kind": "cli",
+      "name": "adverge runs",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --apply, --help, --json, --policy, -h",
+      "feature_id": "cli.adverge.sanitize",
+      "kind": "cli",
+      "name": "adverge sanitize",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": [
+        "tests/test_sanitize_cli.py"
+      ]
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.adverge.schema",
+      "kind": "cli",
+      "name": "adverge schema",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --allow-remote-bind, --help, --host, --port, --reload, --workspace, -h",
+      "feature_id": "cli.adverge.serve",
+      "kind": "cli",
+      "name": "adverge serve",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.session.export",
+      "kind": "cli",
+      "name": "adverge session-export",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, --kind, --q, --status, -h",
+      "feature_id": "cli.adverge.sources",
+      "kind": "cli",
+      "name": "adverge sources",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.status",
+      "kind": "cli",
+      "name": "adverge status",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.stop",
+      "kind": "cli",
+      "name": "adverge stop",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --json, -h",
+      "feature_id": "cli.adverge.storage",
+      "kind": "cli",
+      "name": "adverge storage",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --height, --help, --interval, --once, --view, --width, --workspace, -h",
+      "feature_id": "cli.adverge.tui",
+      "kind": "cli",
+      "name": "adverge tui",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, -h",
+      "feature_id": "cli.adverge.version",
+      "kind": "cli",
+      "name": "adverge version",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "options: --help, --interval, --json, -h",
+      "feature_id": "cli.adverge.watch",
+      "kind": "cli",
+      "name": "adverge watch",
+      "source": "adverge/cli.py",
+      "surface": "cli",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #overview",
+      "feature_id": "guide.overview",
+      "kind": "guide",
+      "name": "1 \u00b7 Overview \u2014 where everything lives",
+      "source": "docs/user-guide/index.html:84",
+      "surface": "guide",
+      "tests": [
+        "tests/test_governance_swarm.py",
+        "tests/test_native_client.py",
+        "tests/test_part362_design.py"
+      ]
+    },
+    {
+      "detail": "narrative section #troubleshooting",
+      "feature_id": "guide.troubleshooting",
+      "kind": "guide",
+      "name": "10 \u00b7 If something looks wrong",
+      "source": "docs/user-guide/index.html:128",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #work",
+      "feature_id": "guide.work",
+      "kind": "guide",
+      "name": "2 \u00b7 Work \u2014 submit a task",
+      "source": "docs/user-guide/index.html:89",
+      "surface": "guide",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "narrative section #runs",
+      "feature_id": "guide.runs",
+      "kind": "guide",
+      "name": "3 \u00b7 Runs \u2014 inspect a finished run",
+      "source": "docs/user-guide/index.html:94",
+      "surface": "guide",
+      "tests": [
+        "tests/test_advisory_ui.py",
+        "tests/test_ams_phased_mode.py",
+        "tests/test_architecture_engine.py"
+      ]
+    },
+    {
+      "detail": "narrative section #sources",
+      "feature_id": "guide.sources",
+      "kind": "guide",
+      "name": "4 \u00b7 Sources \u2014 references for a task",
+      "source": "docs/user-guide/index.html:101",
+      "surface": "guide",
+      "tests": [
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_cli.py",
+        "tests/test_handoff.py"
+      ]
+    },
+    {
+      "detail": "narrative section #review",
+      "feature_id": "guide.review",
+      "kind": "guide",
+      "name": "5 \u00b7 Review \u2014 decide what enters the work",
+      "source": "docs/user-guide/index.html:105",
+      "surface": "guide",
+      "tests": [
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_advisory_svg.py",
+        "tests/test_advisory_ui.py"
+      ]
+    },
+    {
+      "detail": "narrative section #quality",
+      "feature_id": "guide.quality",
+      "kind": "guide",
+      "name": "6 \u00b7 Quality \u2014 invariants and checks",
+      "source": "docs/user-guide/index.html:109",
+      "surface": "guide",
+      "tests": [
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_animation_visual_qa.py",
+        "tests/test_assertion_inventory.py"
+      ]
+    },
+    {
+      "detail": "narrative section #cost",
+      "feature_id": "guide.cost",
+      "kind": "guide",
+      "name": "7 \u00b7 Cost \u2014 what the run spent",
+      "source": "docs/user-guide/index.html:113",
+      "surface": "guide",
+      "tests": [
+        "tests/test_api_audit.py",
+        "tests/test_call_ledger.py",
+        "tests/test_cli.py"
+      ]
+    },
+    {
+      "detail": "narrative section #settings",
+      "feature_id": "guide.settings",
+      "kind": "guide",
+      "name": "8 \u00b7 Settings \u2014 providers and routes",
+      "source": "docs/user-guide/index.html:117",
+      "surface": "guide",
+      "tests": [
+        "tests/test_agent_plan.py",
+        "tests/test_agent_plan_last_run.py",
+        "tests/test_autosim_routes.py"
+      ]
+    },
+    {
+      "detail": "narrative section #agent-plan",
+      "feature_id": "guide.agent.plan",
+      "kind": "guide",
+      "name": "9 \u00b7 Agent plan and last run",
+      "source": "docs/user-guide/index.html:124",
+      "surface": "guide",
+      "tests": [
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "narrative section #ai-use-and-limitations",
+      "feature_id": "guide.ai.use.and.limitations",
+      "kind": "guide",
+      "name": "AI use, provenance and limitations",
+      "source": "docs/user-guide/index.html:136",
+      "surface": "guide",
+      "tests": [
+        "tests/test_ai_disclosure.py"
+      ]
+    },
+    {
+      "detail": "narrative section #hardware-reference",
+      "feature_id": "guide.hardware.reference",
+      "kind": "guide",
+      "name": "Hardware envelope (reference)",
+      "source": "docs/user-guide/index.html:133",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #query-understanding",
+      "feature_id": "guide.query.understanding",
+      "kind": "guide",
+      "name": "How the run reads your prompt",
+      "source": "docs/user-guide/index.html:132",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #final-output",
+      "feature_id": "guide.final.output",
+      "kind": "guide",
+      "name": "Reading the final output",
+      "source": "docs/user-guide/index.html:131",
+      "surface": "guide",
+      "tests": [
+        "tests/test_final_output_canvas.py",
+        "tests/test_final_output_viewer.py",
+        "tests/test_output_manifest.py"
+      ]
+    },
+    {
+      "detail": "narrative section #runtime-and-keys",
+      "feature_id": "guide.runtime.and.keys",
+      "kind": "guide",
+      "name": "Runtime status and provider keys",
+      "source": "docs/user-guide/index.html:135",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #task-plan",
+      "feature_id": "guide.task.plan",
+      "kind": "guide",
+      "name": "Task plan and local tools",
+      "source": "docs/user-guide/index.html:131",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "narrative section #progress-dock",
+      "feature_id": "guide.progress.dock",
+      "kind": "guide",
+      "name": "Theme, buttons and the progress dock",
+      "source": "docs/user-guide/index.html:141",
+      "surface": "guide",
+      "tests": [
+        "tests/test_progress_dock_ui.py"
+      ]
+    },
+    {
+      "detail": "narrative section #route",
+      "feature_id": "guide.route",
+      "kind": "guide",
+      "name": "What the run understood before it searched",
+      "source": "docs/user-guide/index.html:131",
+      "surface": "guide",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_call_ledger.py"
+      ]
+    },
+    {
+      "detail": "narrative section #data-locations",
+      "feature_id": "guide.data.locations",
+      "kind": "guide",
+      "name": "Where your data lives \u2014 shipped defaults vs private data",
+      "source": "docs/user-guide/index.html:142",
+      "surface": "guide",
+      "tests": []
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.convergence",
+      "kind": "mode",
+      "name": "swarm_convergence",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.phased",
+      "kind": "mode",
+      "name": "swarm_phased",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_ams_phased_mode.py",
+        "tests/test_modes.py",
+        "tests/test_part378_swarm_sequential_contract.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.relay",
+      "kind": "mode",
+      "name": "swarm_relay",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_call_ledger.py",
+        "tests/test_mode_cascade_coding.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.reviewer",
+      "kind": "mode",
+      "name": "swarm_reviewer",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_mode_pools.py",
+        "tests/test_modes.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.sequential",
+      "kind": "mode",
+      "name": "swarm_sequential",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_agent_plan.py",
+        "tests/test_agent_plan_last_run.py",
+        "tests/test_modes.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.sidekick",
+      "kind": "mode",
+      "name": "swarm_sidekick",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_engine.py",
+        "tests/test_mode_aliases.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.solo",
+      "kind": "mode",
+      "name": "swarm_solo",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "selectable AC mode",
+      "feature_id": "mode.swarm.verifier",
+      "kind": "mode",
+      "name": "swarm_verifier",
+      "source": "adverge/modes/registry.py:1",
+      "surface": "mode",
+      "tests": [
+        "tests/test_mode_handoff.py",
+        "tests/test_modes.py",
+        "tests/test_part378_swarm_sequential_contract.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.cost",
+      "kind": "ui",
+      "name": "Cost",
+      "source": "gui/frontend/shell/pf-registry.js:216",
+      "surface": "web",
+      "tests": [
+        "tests/test_part374_ledger_chrome.py",
+        "tests/test_routing.py",
+        "tests/test_subsystems_ops.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.overview",
+      "kind": "ui",
+      "name": "Overview",
+      "source": "gui/frontend/shell/pf-registry.js:150",
+      "surface": "web",
+      "tests": [
+        "tests/test_part375_layout.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.quality",
+      "kind": "ui",
+      "name": "Quality",
+      "source": "gui/frontend/shell/pf-registry.js:205",
+      "surface": "web",
+      "tests": [
+        "tests/test_efficiency_receipt.py",
+        "tests/test_mini_jev_backend.py",
+        "tests/test_part375_layout.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.review",
+      "kind": "ui",
+      "name": "Review",
+      "source": "gui/frontend/shell/pf-registry.js:183",
+      "surface": "web",
+      "tests": [
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_advisory_ui.py",
+        "tests/test_ams_phased_mode.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.runs",
+      "kind": "ui",
+      "name": "Runs",
+      "source": "gui/frontend/shell/pf-registry.js:194",
+      "surface": "web",
+      "tests": [
+        "tests/test_advisory_ui.py",
+        "tests/test_part362_design.py",
+        "tests/test_part371_deliverable.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.settings",
+      "kind": "ui",
+      "name": "Settings",
+      "source": "gui/frontend/shell/pf-registry.js:227",
+      "surface": "web",
+      "tests": [
+        "tests/test_packaging_key_notice.py",
+        "tests/test_part361_invariants.py",
+        "tests/test_part362_design.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.sources",
+      "kind": "ui",
+      "name": "Sources",
+      "source": "gui/frontend/shell/pf-registry.js:172",
+      "surface": "web",
+      "tests": [
+        "tests/test_knowledge_ops.py",
+        "tests/test_qa_rc_p2.py",
+        "tests/test_source_intake.py"
+      ]
+    },
+    {
+      "detail": "top-level surface",
+      "feature_id": "ui.work",
+      "kind": "ui",
+      "name": "Work",
+      "source": "gui/frontend/shell/pf-registry.js:161",
+      "surface": "web",
+      "tests": [
+        "tests/test_ams_phased_mode.py",
+        "tests/test_final_output_viewer.py",
+        "tests/test_part362_design.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.convergence",
+      "kind": "ui",
+      "name": "swarm_convergence \u2014 Swarm \u00b7 Convergence",
+      "source": "gui/frontend/shell/pf-registry.js:34",
+      "surface": "web",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.phased",
+      "kind": "ui",
+      "name": "swarm_phased \u2014 Swarm \u00b7 Phased",
+      "source": "gui/frontend/shell/pf-registry.js:38",
+      "surface": "web",
+      "tests": [
+        "tests/test_ams_phased_mode.py",
+        "tests/test_modes.py",
+        "tests/test_part378_swarm_sequential_contract.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.relay",
+      "kind": "ui",
+      "name": "swarm_relay \u2014 Swarm \u00b7 Relay",
+      "source": "gui/frontend/shell/pf-registry.js:32",
+      "surface": "web",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_call_ledger.py",
+        "tests/test_mode_cascade_coding.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.reviewer",
+      "kind": "ui",
+      "name": "swarm_reviewer \u2014 Swarm \u00b7 Reviewer",
+      "source": "gui/frontend/shell/pf-registry.js:37",
+      "surface": "web",
+      "tests": [
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_mode_pools.py",
+        "tests/test_modes.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.sequential",
+      "kind": "ui",
+      "name": "swarm_sequential \u2014 Swarm \u00b7 Sequential",
+      "source": "gui/frontend/shell/pf-registry.js:33",
+      "surface": "web",
+      "tests": [
+        "tests/test_agent_plan.py",
+        "tests/test_agent_plan_last_run.py",
+        "tests/test_modes.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.sidekick",
+      "kind": "ui",
+      "name": "swarm_sidekick \u2014 Swarm \u00b7 Sidekick",
+      "source": "gui/frontend/shell/pf-registry.js:35",
+      "surface": "web",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_engine.py",
+        "tests/test_mode_aliases.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.solo",
+      "kind": "ui",
+      "name": "swarm_solo \u2014 Swarm \u00b7 Solo",
+      "source": "gui/frontend/shell/pf-registry.js:31",
+      "surface": "web",
+      "tests": [
+        "tests/test_ac_binding_routing.py",
+        "tests/test_adoption_truthfulness.py",
+        "tests/test_agent_plan.py"
+      ]
+    },
+    {
+      "detail": "AC mode / capability",
+      "feature_id": "ui.swarm.verifier",
+      "kind": "ui",
+      "name": "swarm_verifier \u2014 Swarm \u00b7 Verifier",
+      "source": "gui/frontend/shell/pf-registry.js:36",
+      "surface": "web",
+      "tests": [
+        "tests/test_mode_handoff.py",
+        "tests/test_modes.py",
+        "tests/test_part378_swarm_sequential_contract.py"
+      ]
+    }
+  ],
+  "generated_from": "product source; no model and no invented feature",
+  "repo": "peerforge-adverge-coding",
+  "schema_version": 1,
+  "title": "PeerForge Adverge \u2014 Coding"
+}

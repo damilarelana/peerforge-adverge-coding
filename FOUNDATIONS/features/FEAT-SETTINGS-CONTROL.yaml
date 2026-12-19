@@ -1,0 +1,12 @@
+id: FEAT-SETTINGS-CONTROL
+title: Surface-local settings control
+spec_ref:
+  part: '355'
+invariants:
+- INV-5199
+- INV-5200
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Settings lists its six sections and writes the route; the route writes the
+  control.

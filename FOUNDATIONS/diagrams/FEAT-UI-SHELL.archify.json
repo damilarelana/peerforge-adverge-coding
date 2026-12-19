@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-UI-SHELL",
+  "nodes": [
+    {
+      "id": "FEAT-UI-SHELL",
+      "label": "FEAT-UI-SHELL"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-UI-SHELL",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

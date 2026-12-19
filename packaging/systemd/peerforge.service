@@ -1,0 +1,25 @@
+[Unit]
+Description=PeerForge Adverge service
+Documentation=https://github.com/peerforge/adverge
+After=network-online.target peerforge-rocq4all.service
+Wants=network-online.target peerforge-rocq4all.service
+
+[Service]
+Type=simple
+# The unit runs the tree it is installed beside. `%h/peerforge` is the documented
+# default; override with `systemctl --user edit peerforge` rather than editing this file,
+# so an upgrade does not silently discard the operator's paths.
+WorkingDirectory=%h/peerforge
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/env python3 -m adverge.cli serve --host 127.0.0.1 --port 8765
+Restart=on-failure
+RestartSec=5
+# The service writes only under its own tree: tasks/, ledger/, logs/.
+ReadWritePaths=%h/peerforge
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=default.target

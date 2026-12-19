@@ -1,0 +1,12 @@
+id: FEAT-DECISIONS
+title: Two-layer decision gate
+spec_ref:
+  part: '252'
+invariants:
+- INV-3950
+- INV-3951
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Typed ALLOW/DENY/ABSTAIN decisions with a deterministic first layer and a
+  calibrated second layer.

@@ -1,0 +1,131 @@
+# Active harness pool (Part 363). Only the six harnesses the operator
+# keeps are declared here. AGENT-PURGE records the retired names once in
+# adverge/harnesses/roster.py; they are refused before a spawn.
+#
+# `health_check` must ask the question dispatch will act on. A row whose
+# `command` is a shell wrapper (`zsh -c 'source ~/.zshrc; tool'`) reaches a
+# binary that the wrapper's `source` puts on PATH; a bare `command -v tool`
+# runs in the ambient shell, which does not have that PATH, so it answers 127
+# while the spawn would have succeeded. Under a minimal PATH (a systemd unit,
+# a cron job, the packaged service) that is every wrapper row: measured 127
+# bare against 0 for the wrapped probe and 0 for dispatch. The probes below
+# therefore run in the same wrapper as the command, and
+# `tests/test_part479_health_matches_dispatch.py` refuses a roster that
+# reintroduces the mismatch.
+agents:
+  - id: opencode
+    harness: "opencode"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    max_tokens: 16384
+    command: "opencode run --auto"
+    system_prompt_format: "openai-messages"
+    tool_schema: "openai-functions"
+    context_management: "skill-registry-injection"
+    retry_behavior: "pattern-healing"
+    output_format: "raw-text"
+    health_check: "command -v opencode"
+  - id: pi
+    harness: "pi"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    max_tokens: 16384
+    command: "zsh -c 'source ~/.zshrc; pi'"
+    # The wrapper's inner binary, declared explicitly (the index records it as
+    # the harness identity; a replaced launcher is visible even if zsh is not).
+    executable: "/home/user/.pi/agent/bin/pi"
+    system_prompt_format: "openai-messages"
+    tool_schema: "cli-native"
+    context_management: "session-isolation"
+    retry_behavior: "basic-retry"
+    output_format: "structured-response"
+    health_check: "zsh -c 'source ~/.zshrc; command -v pi'"
+  - id: omp
+    harness: "omp"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    command: "zsh -c 'source ~/.zshrc; omp'"
+    executable: "/home/user/.local/bin/omp"
+    system_prompt_format: "openai-messages"
+    tool_schema: "openai-functions"
+    context_management: "skill-registry-injection"
+    retry_behavior: "basic-retry"
+    output_format: "raw-text"
+    health_check: "zsh -c 'source ~/.zshrc; command -v omp'"
+    config_dir: "~/.omp/"
+    timeout_seconds: 180
+    max_tokens: 16384
+  - id: hermes
+    harness: "hermes"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    max_tokens: 16384
+    command: "zsh -c 'source ~/.zshrc; hermes'"
+    executable: "/home/user/.local/bin/hermes"
+    system_prompt_format: "openai-messages"
+    tool_schema: "openai-functions"
+    context_management: "skill-registry-injection"
+    retry_behavior: "pattern-healing"
+    output_format: "raw-text"
+    health_check: "zsh -c 'source ~/.zshrc; command -v hermes'"
+  - id: dsh
+    harness: "dsh"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    max_tokens: 16384
+    command: "dsh --profile headless"
+    system_prompt_format: "cordis-plugin-messages"
+    tool_schema: "seam-native"
+    context_management: "spatiotemporal-recovery"
+    retry_behavior: "recovery-context-rollback"
+    output_format: "json-stream"
+    health_check: "command -v dsh"
+  - id: prime-agent
+    harness: "prime-agent"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    max_tokens: 16384
+    command: "prime-agent --repl cpython"
+    system_prompt_format: "prime-native"
+    tool_schema: "prime-native"
+    context_management: "simple-truncation"
+    retry_behavior: "basic-backoff"
+    output_format: "json-stream"
+    health_check: "command -v prime-agent || python -m rlm.repl --version"
+    kernel_type: "cpython"
+    async_bash: true
+  - id: ante
+    harness: "ante"
+    api_backend: ""
+    api_base: ""
+    api_key_env: ""
+    max_tokens: 16384
+    # Ante answers headless from stdin. The JSON event stream is filtered to its
+    # AgentMessage payload so the draft is the answer, not the envelope.
+    command: |
+      ante --output-format json -p "$(cat)" 2>/dev/null | python3 -c '
+      import json, sys
+      out = []
+      for line in sys.stdin:
+          try:
+              ev = json.loads(line).get("event", {})
+          except Exception:
+              continue
+          msg = ev.get("AgentMessage")
+          if isinstance(msg, str):
+              out.append(msg)
+      sys.stdout.write("".join(out))
+      '
+    executable: "/home/user/.ante/bin/ante"
+    system_prompt_format: "openai-messages"
+    tool_schema: "cli-native"
+    context_management: "session-isolation"
+    retry_behavior: "basic-retry"
+    output_format: "raw-text"
+    health_check: "command -v ante"

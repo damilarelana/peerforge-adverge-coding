@@ -1,0 +1,80 @@
+[Unit]
+# Source unit for the Coding engine. deploy/install-service.sh installs this
+# file under a host-specific unit name (default: peerforge-adverge-coding) and
+# substitutes the repository path, service user, and port.
+#
+# Several PeerForge-derived engines can be installed on one host. A shared
+# `peerforge.service` or `peerforge-adverge.service` name makes
+# `systemctl restart` ambiguous and lets one tree stop another. Always install
+# under a name that identifies the codebase.
+Description=PeerForge Adverge v9.10 - Coding engine (adversarial convergence)
+Documentation=file:///opt/peerforge-adverge-coding/README.md
+After=network-online.target peerforge-rocq4all.service
+Wants=network-online.target peerforge-rocq4all.service
+
+[Service]
+Type=simple
+User=peerforge
+Group=peerforge
+WorkingDirectory=/opt/peerforge-adverge-coding
+Environment=PYTHONUNBUFFERED=1
+Environment=ADVERGE_HOST=127.0.0.1
+# The documented default is 8765. If another engine already holds it, install
+# with `--port 8766`: the unit is the only place the port is set.
+Environment=ADVERGE_PORT=8765
+# State (the local API key, provider records and trust indexes) lives outside the
+# package tree. /var/lib is the package's state root: the postinst creates it,
+# chowns it to the service user and the unit is the only writer.
+Environment=ADVERGE_STATE_DIR=/var/lib/peerforge-adverge-coding
+# Program discovery: the AutoSim broker is installed once on the host by
+# the research package (/opt/peerforge-autosim, /var/lib/peerforge-autosim,
+# port 8795) and both consoles run as `peerforge`, so this unit points at
+# that shared broker and its apps root instead of shipping a second
+# runtime. Unset means <state>/autosim/apps; the card names either path.
+Environment=PEERFORGE_AUTOSIM_APPS=/var/lib/peerforge/autosim/apps
+# A non-loopback ADVERGE_HOST is refused at startup unless
+# ADVERGE_ALLOW_REMOTE_BIND=1 is also set. `install-service.sh --host <addr>`
+# writes that line only when `--allow-remote-bind` accepts the exposure.
+# API keys are NOT set here: systemd does not expand ${VAR} from the caller's
+# shell. A root-owned 0600 file is read before ExecStart.
+EnvironmentFile=-/etc/peerforge-adverge-coding.env
+# Shared secret keys: the read-only system copy is for this system unit; the
+# operator's canonical copy is ~/.config/peerforge/secrets.env (0600).
+EnvironmentFile=-/etc/peerforge/secrets.env
+# The control plane must be read-only to the service. The state paths below are
+# the only writable roots; the trust files stay under the read-only tree.
+Environment=PEERFORGE_TRUST_PLANE_READ_ONLY=1
+ExecStartPre=/usr/bin/python3 /opt/peerforge-adverge-coding/scripts/verify_trust_plane.py --require-read-only
+ExecStart=/usr/bin/python3 -m adverge.cli serve --host ${ADVERGE_HOST} --port ${ADVERGE_PORT}
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+
+# Hardening. The tree is read-only except for the paths the engine writes.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+# State files are private by default: the provider credential store lives under
+# the writable paths below, so world-readable creation would widen a secret.
+UMask=0077
+ReadWritePaths=/opt/peerforge-adverge-coding/tasks
+ReadWritePaths=/opt/peerforge-adverge-coding/ledger
+ReadWritePaths=/opt/peerforge-adverge-coding/adverge/knowledge
+ReadWritePaths=/opt/peerforge-adverge-coding/adverge/memory
+ReadWritePaths=/var/lib/peerforge-adverge-coding
+ReadWritePaths=/dev/shm
+
+[Install]
+WantedBy=multi-user.target

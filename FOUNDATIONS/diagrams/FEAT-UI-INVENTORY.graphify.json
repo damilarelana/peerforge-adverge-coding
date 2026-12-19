@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-UI-INVENTORY",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-INVENTORY",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

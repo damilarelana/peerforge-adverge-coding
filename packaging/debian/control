@@ -1,0 +1,17 @@
+Package: peerforge-adverge-coding
+Version: 9.10.35
+Section: devel
+Priority: optional
+Architecture: all
+Maintainer: PeerForge <peerforge@localhost>
+Depends: python3 (>= 3.10), systemd, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, python3-fastapi, python3-uvicorn
+Recommends: python3-yaml
+Description: PeerForge Adverge v9.10 - Coding engine
+ Adversarial convergence engine with nine execution modes, an execution
+ ledger, a FastAPI service, and the mission-control web shell.
+ .
+ Installs the application under /opt/peerforge-adverge-coding, a headless
+ launcher and namespaced systemd unit, plus a native GTK/WebKit desktop
+ client (peerforge-adverge-coding-gui) and its application-menu entry. The
+ native client runs the same shell against a managed loopback sidecar, so the
+ service can coexist with other PeerForge-derived engines on the same host.

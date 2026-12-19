@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-SETTINGS-CONTROL",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-SETTINGS-CONTROL",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

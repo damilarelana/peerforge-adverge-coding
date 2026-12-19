@@ -1,0 +1,22 @@
+id,line,owning_part,kind,symbol,behaviour,default_state,test,promotion_ticket,evidence
+STUB-L19151,19151,63,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""skilleval/tier3_live._run_agent: real agent invocation not implemented"
+STUB-L22394,22394,65,declared-stub,,return-empty,declared-fail-closed,,BUILD-TIME,return []  # STUB: AlphaXiv integration — implement per Part 60.A source_router; currently retur
+STUB-L22490,22490,65,declared-stub,,return-empty,declared-fail-closed,,BUILD-TIME,return []  # STUB: ResearchGate scraper — implement per Part 60.A; returns [] until implemented
+STUB-L55618,55618,126,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""audit/comparison._get_samples: AgentsView query not implemented (Part "
+STUB-L59809,59809,130,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""multi_style_critique.run_critique: agent spawn not implemented (Part 1"
+STUB-L76714,76714,200,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""soak_monitor._compute_error_rate: event-log read not implemented (Part"
+STUB-L76986,76986,200,declared-stub,feed_research_pattern_to_plugins,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def feed_research_pattern_to_plugins(pattern: Dict):  # STUB per Part 5.C.2 — implement per Part
+STUB-L79716,79716,205,declared-stub,get_or_create,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def get_or_create(self; path: Path) -> Project:  # STUB per Part 5.C.2 — implement per Part 205;
+STUB-L79720,79720,205,declared-stub,record_run,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def record_run(self; project_id: str; task_result: Dict):  # STUB per Part 5.C.2 — implement per
+STUB-L79724,79724,205,declared-stub,get_metrics,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def get_metrics(self; project_id: str) -> Dict:  # STUB per Part 5.C.2 — implement per Part 205;
+STUB-L94012,94012,216,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise NotImplementedError(""replaced by orchestrator import — see §216.1 pre-allocation"")"
+STUB-L98680,98680,231,interface-stub,_not_ready,raise,declared-fail-closed,,BUILD-TIME,"def _not_ready(self): raise NotImplementedError(""local_jv — STUB per 231.16: endpoint/model not "
+STUB-L99728,99728,233,interface-stub,generate_jit_harness,raise,declared-fail-closed,,BUILD-TIME,"def generate_jit_harness(*a; **kw): raise NotImplementedError(""JIT harness — STUB per 5.C; impor"
+STUB-L120141,120141,309,interface-stub,_ATW2_RE,raise,declared-fail-closed,,BUILD-TIME,"_ATW2_RE = re.compile(r""\b(NotImplementedError|raise NotImplementedError|\.\.\.\s*$)""; re.MULTIL"
+STUB-L125649,125649,313,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,raise NotImplementedError(
+STUB-L150018,150018,340,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,positions: 18 `# STUB` declaration markers and 9 `raise NotImplementedError` /
+STUB-L150019,150019,340,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,`raise StubNotImplemented` bodies. The 45/14 split is not derivable from any
+STUB-L150058,150058,340,declared-placeholder,,deferred,declared-fail-closed,,BUILD-TIME,grep -c 'score = 0.85 # Placeholder' design/specs/peerforge-adverge-v9.9-spec.md  # 0
+STUB-L150268,150268,340,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,§5.C listed it as a `raise NotImplementedError` STUB and 10 modules carried
+STUB-L150269,150269,340,declared-stub,,deferred,declared-fail-closed,,BUILD-TIME,`# STUB: must implement ... (P0-5)`; it was also called as `(ws; mode=0o700)`; which its
+STUB-L150334,150334,340,declared-stub,,deferred,declared-fail-closed,,BUILD-TIME,real body replaces it; the 10 `# STUB: must implement ... (P0-5)` import markers are updated to 

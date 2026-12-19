@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "repo": "peerforge-adverge-coding",
+  "title": "PeerForge Adverge — Coding",
+  "guide": "docs/user-guide/index.html",
+  "cli": [
+    {
+      "label": "adverge",
+      "module": "adverge.cli",
+      "factory": "build_parser"
+    }
+  ],
+  "cli_ast": [],
+  "api": [
+    {
+      "type": "fastapi",
+      "module": "gui.backend.main",
+      "attr": "app"
+    }
+  ],
+  "ui": [
+    {
+      "file": "gui/frontend/shell/pf-registry.js",
+      "pattern": "title:\\s*\"([^\"]+)\"",
+      "after": "var SURFACES = [",
+      "before": "var NOT_FOUND = {",
+      "detail": "top-level surface"
+    },
+    {
+      "file": "gui/frontend/shell/pf-registry.js",
+      "pattern": "\\{\\s*id:\\s*\"(swarm_[^\"]+)\",\\s*label:\\s*\"([^\"]+)\"",
+      "after": "var MODES = [",
+      "before": "var MODE_IDS",
+      "detail": "AC mode / capability"
+    }
+  ],
+  "modes": {
+    "module": "adverge.modes.registry",
+    "attr": "SELECTABLE_MODES"
+  },
+  "capabilities": {
+    "module": "adverge.orchestration.capabilities"
+  },
+  "access": {
+    "server": [
+      "gui/backend/main.py"
+    ],
+    "navigation": [
+      "gui/frontend/shell/pf-shell.js"
+    ]
+  },
+  "man": {
+    "name": "adverge",
+    "section": "1"
+  }
+}

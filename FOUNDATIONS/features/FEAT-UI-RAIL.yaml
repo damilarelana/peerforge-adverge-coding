@@ -1,0 +1,11 @@
+id: FEAT-UI-RAIL
+title: Status bar without a left rail
+spec_ref:
+  part: '351'
+invariants:
+- INV-5193
+- INV-5194
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: At most eight status cells, no ninth, no badge; the rail is removed.

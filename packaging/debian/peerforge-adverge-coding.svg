@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="PeerForge Adverge">
+  <rect width="128" height="128" rx="26" fill="#0b1017"/>
+  <rect x="7" y="7" width="114" height="114" rx="21" fill="none" stroke="#1d2a38" stroke-width="2"/>
+  <path d="M34 98V30h26c15 0 25 9 25 22s-10 22-25 22H50v24z"
+        fill="none" stroke="#3fd0d8" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M50 54h11c6 0 10-3 10-9s-4-9-10-9H50z" fill="#3fd0d8"/>
+  <path d="M84 98l16-68" stroke="#f2b134" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="84" cy="98" r="6" fill="#f2b134"/>
+</svg>

@@ -1,0 +1,11 @@
+id: FEAT-RUN-INPUTS
+title: Run inputs, files and event ledger
+spec_ref:
+  part: '350'
+invariants:
+- INV-5188
+- INV-5189
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: First-route panel, run Files view, and the five-column event ledger.

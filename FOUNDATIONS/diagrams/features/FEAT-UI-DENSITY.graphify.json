@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "FEAT-UI-DENSITY: Density, darker theme, and surface shape",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-UI-DENSITY",
+      "label": "Density, darker theme, and surface shape",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5040",
+      "label": "INV-5040",
+      "type": "other"
+    },
+    {
+      "id": "INV-5041",
+      "label": "INV-5041",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-DENSITY",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-DENSITY",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-DENSITY",
+      "target": "INV-5040",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-UI-DENSITY",
+      "target": "INV-5041",
+      "label": "protected_by"
+    }
+  ]
+}

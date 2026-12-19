@@ -1,0 +1,14 @@
+flowchart TB
+  N["COMP-SHELL<br/>Shell component"]:::focal
+  T0["FEAT-UI-SHELL"]:::other
+  N -->|enables| T0
+  T1["FEAT-UI-DENSITY"]:::other
+  N -->|enables| T1
+  T2["FEAT-UI-SURFACES"]:::other
+  N -->|enables| T2
+  T3["INV-5020"]:::other
+  N -->|protected_by| T3
+  T4["INV-5022"]:::other
+  N -->|protected_by| T4
+  classDef focal fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2;
+  classDef other fill:#1A1A2E,stroke:#BD93F9,stroke-width:2px,color:#F8F8F2;

@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-MEMBERSHIP",
+  "nodes": [
+    {
+      "id": "FEAT-MEMBERSHIP",
+      "label": "FEAT-MEMBERSHIP"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-MEMBERSHIP",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

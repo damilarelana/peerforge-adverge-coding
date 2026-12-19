@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-UI-DENSITY",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-DENSITY",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

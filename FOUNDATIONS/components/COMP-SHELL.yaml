@@ -1,0 +1,13 @@
+id: COMP-SHELL
+title: Shell component
+spec_ref:
+  part: '341'
+invariants:
+- INV-5020
+- INV-5022
+enables_features:
+- FEAT-UI-SHELL
+- FEAT-UI-DENSITY
+- FEAT-UI-SURFACES
+purpose: pf-shell with registry, router, store, page-header sub-view control, status
+  bar, and help drawer; the native client loads the same shell.

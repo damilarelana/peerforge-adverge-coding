@@ -1,0 +1,37 @@
+%% Part 361 §361.5 — eval rigor: slice, denominator, CI, target
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    A["Eval set (JSONL)<br/>each row carries system_slice"]:::ink
+    B{"known_answer_identifiers<br/>non-empty?"}:::violet
+    S["skipped += 1<br/>excluded from n"]:::amber
+    N["n = usable rows<br/>hits = rows with<br/>matched / len(known) ≥ min_recall"]:::cyan
+    P["p = hits / n"]:::cyan
+    C{"n ≥ min_n_for_ci<br/>and 0 < p < 1?"}:::violet
+    CI["se = sqrt(p(1-p)/n)<br/>recall_with_ci = p ± se<br/>point_only = false"]:::cyan
+    PO["recall_se = null<br/>recall_with_ci = null<br/>point_only = true"]:::amber
+    T{"target_metric.enabled?"}:::violet
+    TM["met = abs(measured - target) ≤ tolerance<br/>render met / not met"]:::cyan
+    TD["met = null<br/>render disabled"]:::amber
+    SAT{"saturated and met is false?"}:::violet
+    GO["continue: saturation is not completion"]:::amber
+    STOP["end run"]:::ink
+
+    A --> B
+    B -- no --> S
+    B -- yes --> N
+    N --> P
+    P --> C
+    C -- yes --> CI
+    C -- no --> PO
+    CI --> T
+    PO --> T
+    T -- yes --> TM
+    T -- no --> TD
+    TM --> SAT
+    SAT -- yes --> GO
+    SAT -- no --> STOP
+
+    classDef ink fill:#1A1A2E,stroke:#4DD0E1,color:#F8F8F2
+    classDef cyan fill:#4DD0E1,stroke:#1A1A2E,color:#1A1A2E
+    classDef amber fill:#FFB74D,stroke:#1A1A2E,color:#1A1A2E
+    classDef violet fill:#BD93F9,stroke:#1A1A2E,color:#1A1A2E

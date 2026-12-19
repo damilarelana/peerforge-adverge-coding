@@ -1,0 +1,1199 @@
+{
+  "query_understanding": {
+    "enabled": true,
+    "endpoint": "http://127.0.0.1:11434",
+    "timeout_seconds": 20,
+    "domains": [
+      "general",
+      "software",
+      "media",
+      "data",
+      "infrastructure",
+      "biomedical",
+      "design",
+      "business"
+    ],
+    "medical_domains": [
+      "biomedical",
+      "medicine"
+    ],
+    "subject_keywords": {
+      "biomedical": [
+        "medical",
+        "clinical",
+        "patient",
+        "device",
+        "health",
+        "fda",
+        "trial",
+        "diagnos",
+        "hospital",
+        "biomedical"
+      ],
+      "media": [
+        "animation",
+        "video",
+        "game",
+        "render",
+        "shader",
+        "motion",
+        "3d"
+      ],
+      "data": [
+        "dataset",
+        "pipeline",
+        "etl",
+        "analytics",
+        "csv",
+        "parquet"
+      ],
+      "infrastructure": [
+        "deploy",
+        "docker",
+        "kubernetes",
+        "ci",
+        "server",
+        "database",
+        "infra"
+      ],
+      "software": [
+        "code",
+        "bug",
+        "test",
+        "api",
+        "function",
+        "refactor",
+        "compiler",
+        "type"
+      ],
+      "design": [
+        "ui",
+        "ux",
+        "layout",
+        "accessibility",
+        "theme",
+        "palette"
+      ]
+    },
+    "models": [
+      {
+        "id": "d1-2B",
+        "provider": "ollama",
+        "kind": "ask",
+        "rank": 1,
+        "timeout_seconds": 8
+      },
+      {
+        "id": "decider-2B",
+        "provider": "ollama",
+        "endpoint": "chat",
+        "rank": 2,
+        "timeout_seconds": 20
+      },
+      {
+        "id": "minicpm5-2b:q4",
+        "provider": "ollama",
+        "endpoint": "generate",
+        "rank": 3,
+        "timeout_seconds": 20
+      }
+    ],
+    "use_workflow_model": true,
+    "workflow_timeout_seconds": 30
+  },
+  "schema_version": "6.5",
+  "task_kind": {
+    "domain": "coding",
+    "description": "What this product makes: working code changes with tests. The keyword sets are declared here (not in code) so the deterministic preflight follows this repo's config.",
+    "preflight": "advisory",
+    "in_domain_keywords": [
+      "code",
+      "function",
+      "bug",
+      "test",
+      "tests",
+      "refactor",
+      "repository",
+      "repo",
+      "api",
+      "build",
+      "compile",
+      "type",
+      "lint",
+      "patch",
+      "script",
+      "database",
+      "algorithm",
+      "module",
+      "class",
+      "interface",
+      "endpoint",
+      "dependency",
+      "fix",
+      "implement",
+      "debug",
+      "stack trace",
+      "traceback",
+      "unit test",
+      "regression"
+    ],
+    "out_of_domain_keywords": [
+      "say hello",
+      "hello",
+      "hi there",
+      "weather",
+      "recipe",
+      "poem",
+      "haiku",
+      "joke",
+      "translate",
+      "write a story",
+      "tell me a story",
+      "song",
+      "lyrics",
+      "riddle",
+      "horoscope",
+      "anime",
+      "manga",
+      "supervisor",
+      "job application",
+      "cover letter",
+      "exam",
+      "flashcard"
+    ]
+  },
+  "mode": "swarm_convergence",
+  "modes": {
+    "swarm_solo": {
+      "enabled": true,
+      "agent_selector": "random",
+      "max_timeouts": 1,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_relay": {
+      "enabled": true,
+      "roles": {
+        "generator": "opencode",
+        "tester": "pi",
+        "fixer": "hermes"
+      },
+      "max_rounds": 1,
+      "deprecated": false,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_convergence": {
+      "enabled": true,
+      "min_agents": 2,
+      "max_agents": 4,
+      "convergence": {
+        "max_rounds": 3,
+        "require_all_pass_verification": true,
+        "require_no_new_objections": true
+      },
+      "tiebreaker": {
+        "test_pass_rate_weight": 0.4,
+        "coverage_line_weight": 0.25,
+        "coverage_branch_weight": 0.2,
+        "complexity_penalty_weight": 0.15,
+        "tie_break_order": [
+          "token_count",
+          "submission_time",
+          "agent_id"
+        ]
+      },
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      },
+      "isolation": {
+        "generation_workspace_separate": true,
+        "critique_cannot_read_own_draft": true,
+        "revision_cannot_read_others_revisions": true
+      }
+    },
+    "swarm_sidekick": {
+      "enabled": true,
+      "main_agent": "opencode",
+      "sidekick_agent": "pi",
+      "max_review_rounds": 2,
+      "skip_verification": false,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_verifier": {
+      "enabled": true,
+      "num_generators": 5,
+      "num_verifiers": 1,
+      "verifier_threshold": 0.6,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_reviewer": {
+      "enabled": true,
+      "reviewer": "pi",
+      "max_review_rounds": 2,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_batch": {
+      "enabled": true,
+      "decomposer_agent": "opencode",
+      "subtask_mode": "swarm_solo",
+      "max_subtasks": 10,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_rsi": {
+      "enabled": true,
+      "inner_mode": "swarm_convergence",
+      "outer_mode": "swarm_convergence",
+      "outer_loop": {
+        "max_iterations": 100,
+        "max_outer_rounds": 2,
+        "evaluation_budget": 5.0,
+        "benchmark_source": "champion_challenger_holdout",
+        "task_families": [
+          "api",
+          "cli",
+          "database",
+          "async",
+          "parsing"
+        ],
+        "private_score_weights": {
+          "verification_composite": 0.5,
+          "cost_efficiency": 0.3,
+          "generalization_variance": 0.2
+        },
+        "improvement_threshold": 0.02,
+        "champion_margin": 0.05,
+        "regression_tolerance": 0.0,
+        "min_validation_runs": 3
+      },
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_system": {
+      "enabled": true,
+      "roles": [
+        "orchestrator",
+        "critic",
+        "executor",
+        "verifier",
+        "archivist"
+      ],
+      "max_rounds": 2,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_sequential": {
+      "on_regression": "revert",
+      "on_step_error": "skip",
+      "max_steps": 4,
+      "step_timeout_s": 1800,
+      "verify_timeout_s": 900,
+      "chain_timeout_s": null,
+      "max_concurrent_chains": 4,
+      "require_uniform_backend": true,
+      "on_unknown_acceptance": "accept",
+      "test_tamper": true,
+      "test_roots": [
+        "tests"
+      ],
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    },
+    "swarm_phased": {
+      "enabled": true,
+      "min_agents": 3,
+      "agent_mode": "swarm_solo",
+      "explorers": 3,
+      "team": 4,
+      "rounds": 2,
+      "max_retries": 1,
+      "workers": 3,
+      "verification": {
+        "pytest": {
+          "enabled": true,
+          "required": true
+        },
+        "coverage": {
+          "enabled": true,
+          "line_min": 0.8,
+          "branch_min": 0.7
+        },
+        "canary": {
+          "enabled": true,
+          "count": 2,
+          "must_all_fail": true
+        },
+        "mypy": {
+          "enabled": true,
+          "strict": true
+        },
+        "ruff": {
+          "enabled": true
+        },
+        "assertion_strength": {
+          "enabled": true,
+          "min_average": 2.5
+        },
+        "dead_code_detection": {
+          "enabled": true,
+          "max_lines": 5
+        },
+        "cyclomatic_complexity": {
+          "enabled": true,
+          "complexity_max": 15
+        }
+      }
+    }
+  },
+  "agents": [
+    {
+      "id": "opencode",
+      "harness": "opencode",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "max_tokens": 16384,
+      "command": "opencode run --auto",
+      "system_prompt_format": "openai-messages",
+      "tool_schema": "openai-functions",
+      "context_management": "skill-registry-injection",
+      "retry_behavior": "pattern-healing",
+      "output_format": "raw-text",
+      "health_check": "command -v opencode"
+    },
+    {
+      "id": "pi",
+      "harness": "pi",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "max_tokens": 16384,
+      "command": "zsh -c 'source ~/.zshrc; pi'",
+      "system_prompt_format": "openai-messages",
+      "tool_schema": "cli-native",
+      "context_management": "session-isolation",
+      "retry_behavior": "basic-retry",
+      "output_format": "structured-response",
+      "health_check": "command -v pi"
+    },
+    {
+      "id": "omp",
+      "harness": "omp",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "command": "zsh -c 'source ~/.zshrc; omp'",
+      "system_prompt_format": "openai-messages",
+      "tool_schema": "openai-functions",
+      "context_management": "skill-registry-injection",
+      "retry_behavior": "basic-retry",
+      "output_format": "raw-text",
+      "health_check": "command -v omp",
+      "config_dir": "~/.omp/",
+      "timeout_seconds": 180,
+      "max_tokens": 16384
+    },
+    {
+      "id": "hermes",
+      "harness": "hermes",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "max_tokens": 16384,
+      "command": "zsh -c 'source ~/.zshrc; hermes'",
+      "system_prompt_format": "openai-messages",
+      "tool_schema": "openai-functions",
+      "context_management": "skill-registry-injection",
+      "retry_behavior": "pattern-healing",
+      "output_format": "raw-text",
+      "health_check": "command -v hermes"
+    },
+    {
+      "id": "dsh",
+      "harness": "dsh",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "max_tokens": 16384,
+      "command": "dsh --profile headless",
+      "system_prompt_format": "cordis-plugin-messages",
+      "tool_schema": "seam-native",
+      "context_management": "spatiotemporal-recovery",
+      "retry_behavior": "recovery-context-rollback",
+      "output_format": "json-stream",
+      "health_check": "command -v dsh"
+    },
+    {
+      "id": "prime-agent",
+      "harness": "prime-agent",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "max_tokens": 16384,
+      "command": "prime-agent --repl cpython",
+      "system_prompt_format": "prime-native",
+      "tool_schema": "prime-native",
+      "context_management": "simple-truncation",
+      "retry_behavior": "basic-backoff",
+      "output_format": "json-stream",
+      "health_check": "command -v prime-agent || python -m rlm.repl --version",
+      "kernel_type": "cpython",
+      "async_bash": true
+    },
+    {
+      "id": "ante",
+      "harness": "ante",
+      "api_backend": "",
+      "api_base": "",
+      "api_key_env": "",
+      "command": "ante --output-format json -p \"$(cat)\" 2>/dev/null | python3 -c 'import json,sys\nfor line in sys.stdin:\n    try: ev=json.loads(line).get(\"event\",{})\n    except Exception: continue\n    m=ev.get(\"AgentMessage\")\n    if isinstance(m,str): sys.stdout.write(m)'",
+      "system_prompt_format": "openai-messages",
+      "tool_schema": "cli-native",
+      "context_management": "session-isolation",
+      "retry_behavior": "basic-retry",
+      "output_format": "raw-text",
+      "health_check": "command -v ante",
+      "config_dir": "~/.omp/",
+      "timeout_seconds": 180,
+      "max_tokens": 16384
+    }
+  ],
+  "meta": {
+    "max_cost_per_run": 3.0,
+    "circuit_breaker_multiplier": 2.0,
+    "anonymous_critique": false,
+    "promotion": {
+      "regression_threshold": 0.05,
+      "support_threshold": 0.7,
+      "relevance_threshold": 0.3,
+      "hysteresis_delta": 0.05,
+      "min_validation_runs": 3,
+      "decay_half_life_days": 90
+    },
+    "retrieval_gate": {
+      "enabled": true
+    },
+    "memory_sanitisation": {
+      "enabled": true,
+      "relevance_enabled": true,
+      "recency_enabled": true,
+      "confidence_enabled": true,
+      "recency_days": 30,
+      "confidence_threshold": 0.6
+    },
+    "max_index_age_hours": 24,
+    "contrastive_distillation": {
+      "enabled": false,
+      "min_agents_for_contrast": 2,
+      "store_invariants": true,
+      "store_violations": true
+    },
+    "rsi_meta_tuning": {
+      "enabled": false,
+      "lookback_window": 5,
+      "adjustment_rate": 0.9,
+      "max_budget_multiplier": 1.5,
+      "min_budget_multiplier": 0.5
+    }
+  },
+  "sanity_check": {
+    "enabled": true,
+    "heuristics": {
+      "min_length": 10,
+      "max_repetition_ratio": 0.2,
+      "require_code_blocks": false
+    }
+  },
+  "service": {
+    "host": "localhost",
+    "port": 8765,
+    "workers": 1,
+    "timeout_keep_alive": 30
+  },
+  "deployment": {
+    "profile": "standard",
+    "ram_backed_io": true,
+    "max_concurrent_agents": 4,
+    "cpu_throttle_percent": 80,
+    "memory_floor_mb": 512
+  },
+  "inputs": {
+    "max_file_size_mb": 10,
+    "allowed_mime_types": [
+      "text/plain",
+      "text/markdown",
+      "text/csv",
+      "text/html",
+      "text/css",
+      "text/x-python",
+      "text/x-c++src",
+      "text/x-java",
+      "text/x-rust",
+      "text/x-go",
+      "text/x-js",
+      "text/x-json",
+      "text/x-yaml",
+      "text/x-toml",
+      "image/png",
+      "image/jpeg",
+      "image/gif",
+      "image/webp",
+      "image/svg+xml",
+      "application/pdf",
+      "application/json",
+      "application/x-tar",
+      "application/zip",
+      "application/x-gzip"
+    ],
+    "storage_dir": "tasks"
+  },
+  "explainer": {
+    "enabled": false,
+    "agent": "opencode",
+    "timeout_seconds": 30,
+    "max_excerpt_chars": 1000,
+    "max_objections": 5
+  },
+  "formal_proof": {
+    "enabled": false,
+    "auto_enable": true,
+    "generation_mode": "",
+    "generation_budget": 0.5,
+    "provers": [
+      "rocq4all"
+    ],
+    "timeout_seconds": 30,
+    "required_for_stages": [
+      "literature",
+      "design",
+      "write",
+      "review"
+    ],
+    "ensemble_rule": "all",
+    "main_theorem": "",
+    "expected_statement": "",
+    "receipt_file": "",
+    "artifacts": [],
+    "disallowed_axioms": [
+      "sorryAx"
+    ]
+  },
+  "property_canary": {
+    "enabled": true,
+    "required": false,
+    "seed": 42,
+    "max_examples": 50,
+    "timeout_seconds": 60
+  },
+  "critique_validator": {
+    "enabled": true,
+    "min_evidence_len": 10,
+    "min_suggestion_len": 5
+  },
+  "oscillation_detector": {
+    "enabled": true,
+    "oscillation_threshold": 0.3,
+    "convergence_threshold": 0.2
+  },
+  "complexity_router": {
+    "enabled": true,
+    "bands": {
+      "low": 3,
+      "medium": 8,
+      "high": 15
+    },
+    "mode_map": {
+      "low": "swarm_solo",
+      "medium": "swarm_convergence",
+      "high": "swarm_sidekick"
+    }
+  },
+  "programmatic_harness": {
+    "enabled": false,
+    "timeout_seconds": 300,
+    "max_output_chars": 50000
+  },
+  "runtime_harness_adaptation": {
+    "enabled": false,
+    "allow_prompt_edit": false,
+    "allow_skill_edit": false,
+    "allow_memory_edit": false,
+    "max_adaptations_per_run": 5,
+    "require_verification": true
+  },
+  "subagent_persistence": {
+    "enabled": false,
+    "eviction_timeout_minutes": 30,
+    "max_subagents": 50,
+    "persist_ledger": true
+  },
+  "goal_based_evaluation": {
+    "enabled": false,
+    "max_attempts": 3,
+    "gate_command": "",
+    "retry_on_failure": true
+  },
+  "context_compression": {
+    "enabled": false,
+    "ledger_dir": "ledger/context_compressions",
+    "max_messages_per_summary": 100
+  },
+  "context_compression_training": {
+    "enabled": false,
+    "lookback_window": 5,
+    "adjustment_rate": 0.9,
+    "max_budget_multiplier": 1.5,
+    "min_budget_multiplier": 0.5
+  },
+  "memory_management_agent": {
+    "enabled": false,
+    "tool_set": "file-tools",
+    "interval_minutes": 60
+  },
+  "memory_tool_set": {
+    "default": "file-tools"
+  },
+  "health_checks": {
+    "enabled": true,
+    "max_consecutive_failures": 2,
+    "timeout_seconds": 10,
+    "fallback_chain": []
+  },
+  "counterexample": {
+    "enabled": true,
+    "max_counterexamples": 3
+  },
+  "peak_hours_robustness": {
+    "enabled": false,
+    "windows": []
+  },
+  "discovery_sources": {
+    "enabled": false,
+    "sources": []
+  },
+  "gea_exploration": {
+    "enabled": false
+  },
+  "mda_arc_hda": {
+    "enabled": false
+  },
+  "argus_missions": {
+    "enabled": false
+  },
+  "avo_state": {
+    "enabled": false
+  },
+  "readability_gate": {
+    "enabled": true
+  },
+  "skill_evaluator": {
+    "enabled": false
+  },
+  "swarm_workflow": {
+    "enabled": false
+  },
+  "trace_maze": {
+    "enabled": true
+  },
+  "modularity_contracts": {
+    "enabled": true
+  },
+  "inference_scaling": {
+    "enabled": false
+  },
+  "endurance_mode": {
+    "enabled": false
+  },
+  "dynamic_agent_selection": {
+    "enabled": false
+  },
+  "performance_profiles": {
+    "profile": "balanced"
+  },
+  "routing_overrides": {},
+  "language_guidelines": {
+    "enabled": false
+  },
+  "editorial_diagrams": {
+    "enabled": false
+  },
+  "wiki_integration": {
+    "enabled": true,
+    "max_failing_traces": 5,
+    "max_passing_traces": 3,
+    "max_trace_chars": 15000
+  },
+  "archify": {
+    "enabled": true,
+    "output_dir": "assets/diagrams/archify/",
+    "default_type": "architecture",
+    "default_theme": "dark"
+  },
+  "memory_optimization": {
+    "enabled": true
+  },
+  "explore_phase": {
+    "enabled": true,
+    "num_approaches": 3,
+    "model_override": null
+  },
+  "promote_phase": {
+    "enabled": true,
+    "model_override": null
+  },
+  "ui": {
+    "bulk_links_max": 50,
+    "file_upload_concurrency": 3,
+    "event_page_size": 200,
+    "run_count_home": 6
+  },
+  "retrieval": {
+    "enabled": true,
+    "profile": "default",
+    "profiles": {
+      "default": {
+        "authoritative_domains": [],
+        "excluded_domains": [
+          "sci-hub.se",
+          "libgen.is",
+          "annas-archive.org"
+        ],
+        "weights": {
+          "relevance": 0.4,
+          "evidence_level": 0.25,
+          "recency": 0.15,
+          "authority": 0.2
+        }
+      },
+      "medical": {
+        "authoritative_domains": [
+          "nice.org.uk",
+          "who.int",
+          "fda.gov",
+          "ema.europa.eu",
+          "cdc.gov",
+          "nih.gov",
+          "cochrane.org"
+        ],
+        "excluded_domains": [
+          "sci-hub.se",
+          "libgen.is",
+          "annas-archive.org",
+          "researchgate.net",
+          "reddit.com"
+        ],
+        "weights": {
+          "relevance": 0.35,
+          "evidence_level": 0.25,
+          "recency": 0.15,
+          "authority": 0.15,
+          "citations": 0.1
+        }
+      },
+      "private": {
+        "authoritative_domains": [],
+        "excluded_domains": [],
+        "weights": {
+          "relevance": 0.5,
+          "evidence_level": 0.3,
+          "recency": 0.2
+        }
+      }
+    },
+    "budget": {
+      "max_requests_per_run": 120,
+      "max_fetches_per_run": 80,
+      "max_cost_usd": 0.5,
+      "round_wall_clock_seconds": 120,
+      "session_cap_seconds": 900
+    },
+    "eval": {
+      "enabled": false,
+      "eval_set_path": null,
+      "per_slice_report": true,
+      "min_n_for_ci": 10,
+      "ci_method": "binomial_standard_error"
+    },
+    "performance": {
+      "cpu_microarch": {
+        "enabled": true,
+        "events_x86": [
+          "ld_blocks.store_forward"
+        ],
+        "events_arm": [
+          "ld_blocks_partial"
+        ],
+        "budget_failures_per_million_calls": 50,
+        "platform_relative": true
+      }
+    },
+    "target_metric": {
+      "enabled": false,
+      "name": null,
+      "value": null,
+      "tolerance": 0.0
+    },
+    "compounding": {
+      "observatory": {
+        "enabled": true,
+        "min_samples": 5,
+        "data_dir": "ledger/research/observatory"
+      },
+      "blind_spots": {
+        "enabled": true,
+        "data_dir": "ledger/research/blind_spots",
+        "min_confidence": 0.5,
+        "warn_count": 3,
+        "refuse_count": 5,
+        "refuse_enabled": false
+      },
+      "magero": {
+        "enabled": true,
+        "cycle_length": 10,
+        "state_path": "ledger/research/magero_state.json"
+      }
+    },
+    "network": {
+      "enabled": false,
+      "timeout_seconds": 20
+    }
+  },
+  "limits": {
+    "max_agents": 4,
+    "hard_round_ceiling": 3,
+    "max_queue_depth": 100
+  }
+}

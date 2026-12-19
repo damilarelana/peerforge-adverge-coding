@@ -1,0 +1,172 @@
+#!/bin/sh
+# postinst for peerforge-adverge-coding.
+#
+# Honours DPKG_ROOT: a root/image install (debootstrap, container build) only
+# lays down files; creating a system user and starting a unit belongs to the
+# target system, not to the image. A normal install creates the service user,
+# prepares state, enables the unit, and moves to 8766 if 8765 is already bound.
+set -e
+
+NAME=peerforge-adverge-coding
+ROOT="${DPKG_ROOT:-}"
+APP="$ROOT/opt/$NAME"
+STATE="$ROOT/var/lib/$NAME"
+ENV_FILE="$ROOT/etc/$NAME.env"
+
+mkdir -p "$STATE"
+
+# Keys live outside the package and outside every checkout. Create the file
+# empty and never overwrite it: an upgrade must not clobber the operator's keys.
+SECRETS_DIR="$ROOT/etc/peerforge"
+SECRETS_FILE="$SECRETS_DIR/secrets.env"
+mkdir -p "$SECRETS_DIR" 2>/dev/null || true
+if [ ! -e "$SECRETS_FILE" ]; then
+    ( umask 077
+      {
+        echo "# PeerForge secret keys. One NAME=value per line, for example:"
+        echo "#   DEEPSEEK_API_KEY=..."
+        echo "#   OPENAI_API_KEY=..."
+      } > "$SECRETS_FILE" ) 2>/dev/null || true
+    chmod 0600 "$SECRETS_FILE" 2>/dev/null || true
+fi
+if [ -z "$ROOT" ]; then
+    cat >&2 <<'MESSAGE'
+
+Where to put your keys
+----------------------
+Secret keys never live in a package, a repository or a checkout. Put them in
+the operator's config home, outside every checkout, mode 0600:
+
+    ~/.config/peerforge/secrets.env
+
+one NAME=value per line (for example DEEPSEEK_API_KEY=...). Per-product
+settings live beside it:
+
+    ~/.config/peerforge/env/peerforge-adverge-coding.env
+
+A checkout that runs the CLI reads both at start. This system unit also reads
+the read-only system copy /etc/peerforge/secrets.env (and the product file
+/etc/peerforge-adverge-coding.env). Point PEERFORGE_SECRETS at another file to
+move the shared copy. Nothing under a repository is ever read, and nothing is
+ever written into one.
+
+MESSAGE
+fi
+
+if [ -n "$ROOT" ]; then
+    echo "DPKG_ROOT set ($ROOT): image install; user and unit are not started." >&2
+    exit 0
+fi
+
+if ! getent group peerforge >/dev/null 2>&1; then
+    addgroup --system peerforge >/dev/null
+fi
+if ! getent passwd peerforge >/dev/null 2>&1; then
+    adduser --system --ingroup peerforge --home "$STATE" \
+        --no-create-home --disabled-login peerforge >/dev/null
+fi
+chown -R peerforge:peerforge "$STATE"
+chmod 750 "$STATE"
+
+# The unit names four writable paths, and systemd sets up its mount namespace
+# before ExecStart runs: a path that does not exist is a hard start failure
+# (`status=226/NAMESPACE`, restart counter climbing by the second, the service
+# never up). The engine creates these directories itself, but only after it is
+# allowed to run, so the package has to lay them down — measured on a real
+# install of 9.10.10, where the unit had been crash-looping for days.
+if [ -d "$APP" ]; then
+    for path in tasks ledger adverge/knowledge adverge/memory; do
+        mkdir -p "$APP/$path"
+    done
+    chown -R peerforge:peerforge "$APP/tasks" "$APP/ledger" \
+        "$APP/adverge/knowledge" "$APP/adverge/memory"
+fi
+
+# Stop our own service before asking whether the port is free. On an upgrade the
+# previous instance still holds 8765, so probing first made every upgrade conclude
+# the port was somebody else's and move this engine to 8766 for good — measured
+# upgrading 9.10.12 to 9.10.13, where the only listener on 8765 was the service
+# being replaced. It is restarted below with the answer this probe gives.
+systemctl stop "$NAME.service" >/dev/null 2>&1 || true
+
+if [ ! -f "$ENV_FILE" ]; then
+    if command -v ss >/dev/null 2>&1 && ss -ltn 2>/dev/null | grep -q ':8765 '; then
+        printf '# Port 8765 was bound at install time; this engine uses 8766.\nADVERGE_PORT=8766\n' > "$ENV_FILE"
+        chmod 600 "$ENV_FILE"
+        echo "Port 8765 is in use; $NAME will listen on 8766 (see $ENV_FILE)." >&2
+    fi
+elif grep -qF '# Port 8765 was bound at install time' "$ENV_FILE" 2>/dev/null &&
+     ! ss -ltn 2>/dev/null | grep -q ':8765 '; then
+    # That comment is this script's own mark, so the move was automatic and not an
+    # operator's choice: with our listener stopped, re-check. Anything else in the
+    # file — an API key, an operator's own settings — is kept.
+    tmp="$(mktemp)"
+    sed 's/^ADVERGE_PORT=8766$/ADVERGE_PORT=8765/' "$ENV_FILE" |
+        grep -v '^# Port 8765 was bound at install time' > "$tmp"
+    install -m 600 "$tmp" "$ENV_FILE"
+    rm -f "$tmp"
+    echo "Port 8765 is free again; $NAME returns to its default port." >&2
+fi
+
+update-desktop-database -q "$ROOT/usr/share/applications" >/dev/null 2>&1 || true
+gtk-update-icon-cache -q -t -f "$ROOT/usr/share/icons/hicolor" >/dev/null 2>&1 || true
+
+systemctl daemon-reload >/dev/null 2>&1 || true
+systemctl enable "$NAME.service" >/dev/null 2>&1 || true
+
+if python3 -c 'import fastapi, uvicorn' >/dev/null 2>&1; then
+    systemctl restart "$NAME.service" >/dev/null 2>&1 || \
+        echo "Installed, but $NAME failed to start; see: journalctl -u $NAME" >&2
+else
+    echo "Installed. fastapi/uvicorn are missing, so the service was not started." >&2
+    echo "Install them (for example: python3 -m pip install fastapi uvicorn) and run:" >&2
+    echo "  systemctl start $NAME" >&2
+fi
+
+exit 0
+
+# --- key setup notice (never reads or stores a key) -------------------------
+# The operator asked to be told, once, where keys go and that they can be
+# entered in the app. A package must never carry, read or write key material,
+# and the notice must never turn a successful install into a failure.
+_announce_key_setup() {
+    _uid="${PKEXEC_UID:-}"
+    _user="${SUDO_USER:-}"
+    if [ -z "$_user" ] && [ -n "$_uid" ]; then
+        _user="$(getent passwd "$_uid" | cut -d: -f1)"
+    fi
+    [ -n "$_user" ] || return 0
+    _home="$(getent passwd "$_user" | cut -d: -f6)"
+    # Test seam: the notice is a non-secret first-run hint, so a dry run can
+    # point it at a temporary home without touching the operator's config.
+    [ -n "${_PEERFORGE_NOTICE_HOME:-}" ] && _home="$_PEERFORGE_NOTICE_HOME"
+    [ -n "$_home" ] || return 0
+    _keyfile="$_home/.config/peerforge/secrets.env"
+    _state="not set yet"
+    [ -s "$_keyfile" ] && _state="already present and kept"
+    _message="Provider keys: add them in the app under Settings -> Providers, or put them in $_keyfile (mode 0600). Nothing is packaged. Current state: $_state."
+    _bus="/run/user/$(id -u "$_user" 2>/dev/null)/bus"
+    if [ -S "$_bus" ] && command -v notify-send >/dev/null 2>&1; then
+        runuser -u "$_user" -- env DBUS_SESSION_BUS_ADDRESS="unix:path=$_bus" \
+            notify-send -a "PeerForge" -u normal "PeerForge installed" \
+            "$_message" >/dev/null 2>&1 || true
+    fi
+    install -d -m 0700 -o "$_user" -g "$(id -gn "$_user")" \
+        "$_home/.config/peerforge" 2>/dev/null || true
+    ( umask 077; printf '%s\n' "$_message" \
+        > "$_home/.config/peerforge/key-setup-notice.txt" ) 2>/dev/null || true
+    chown "$_user":"$(id -gn "$_user")" \
+        "$_home/.config/peerforge/key-setup-notice.txt" 2>/dev/null || true
+    chmod 0600 "$_home/.config/peerforge/key-setup-notice.txt" 2>/dev/null || true
+}
+_announce_key_setup
+
+exit 0
+
+# Tell the operator where private data and uploads live. The package itself
+# carries no user content; the guide explains what to upload after install.
+_guide="/opt/peerforge-adverge-coding/docs/UPLOAD_GUIDE.md"
+if [ -f "$_guide" ]; then
+    echo "  Upload guide: $_guide" >&2
+fi
+echo "  Your data and uploads live in your user data directory (not in this package)." >&2

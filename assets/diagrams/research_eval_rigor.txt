@@ -1,0 +1,36 @@
+Part 361 §361.5 — eval rigor (ASCII twin)
+
+  eval set (JSONL, each row carries system_slice)
+        |
+        v
+  known_answer_identifiers non-empty?
+        | no                        | yes
+        v                           v
+   skipped += 1                 n = usable rows
+   excluded from n              hits = rows where matched/len(known) >= min_recall
+                                    |
+                                    v
+                                p = hits / n
+                                    |
+                     n >= min_n_for_ci and 0 < p < 1 ?
+                        | yes                        | no
+                        v                            v
+              se = sqrt(p(1-p)/n)              recall_se = null
+              recall_with_ci = p ± se          recall_with_ci = null
+              point_only = false               point_only = true
+                        \                            /
+                         +-----------+--------------+
+                                     |
+                                     v
+                           target_metric.enabled ?
+                              | yes            | no
+                              v                v
+                 met = |measured-target| <= tol   met = null
+                 render met / not met             render disabled
+
+  saturated and met is false ?  -->  continue (saturation is not completion)
+
+Honesty rules:
+  - n = 0 yields recall = null, not 0. An empty set is no measurement.
+  - A report without `per_slice` is incomplete, not 0% recall.
+  - No measured recall value exists in this build; the mechanism is complete.

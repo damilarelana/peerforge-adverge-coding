@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-UI-INVENTORY",
+  "nodes": [
+    {
+      "id": "FEAT-UI-INVENTORY",
+      "label": "FEAT-UI-INVENTORY"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-UI-INVENTORY",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+Part 361 §361.3 — four-stage research retrieval cascade (ASCII twin)
+
+  research sub-query
+        |
+        v
+  +------------------------------+
+  | Stage 1  MEMORY              |  local graph + episodic memory + ledger
+  | hit: verdict=ok, text >= 200 |
+  +------------------------------+
+     | hit                     | miss
+     v                         v
+  record              +------------------------------+
+                      | Stage 2  IDENTIFIER / URL     |  doi: pmid: pmcid: nct:
+                      | 25 req/s ceiling              |
+                      +------------------------------+
+                          | hit                | unresolved
+                          v                    v
+                       record         +------------------------------+
+                                      | Stage 3  SCHOLARLY            |
+                                      | PubMed, Europe PMC, OpenAlex, |
+                                      | Crossref, ClinicalTrials,     |
+                                      | openFDA                       |
+                                      +------------------------------+
+                                         | any ok            | all fail
+                                         v                   v
+                              +---------------------+   +------------------+
+                              | PARTIAL             |   | Stage 4 WEB      |
+                              | stop at Stage 3     |   | only now         |
+                              | partial=true        |   +------------------+
+                              | failing adapters    |      | hit      | miss
+                              | named               |      v          v
+                              +---------------------+   record    all_sources_failed
+                                         |                          (no draft)
+                                         v
+                                    SourceRegistry
+
+Rule E205: a Stage-3 partial is never a Stage-4 trigger. Firing Stage 4 after a
+partial doubles cost and poisons the compounding patterns.

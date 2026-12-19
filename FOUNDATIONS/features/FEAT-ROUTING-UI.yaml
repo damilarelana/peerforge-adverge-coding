@@ -1,0 +1,10 @@
+id: FEAT-ROUTING-UI
+title: Routing table and inline route editor
+spec_ref:
+  part: '352'
+invariants:
+- INV-5196
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: The provider matrix is one four-column table with a single presentation.

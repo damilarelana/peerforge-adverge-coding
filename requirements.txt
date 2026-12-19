@@ -1,0 +1,9 @@
+# Runtime dependencies for PeerForge Adverge Coding.
+# Versions are what this build was verified against; the .deb only Recommends
+# the Debian packages and reports the dependency instead of failing install.
+fastapi==0.136.1
+# TestClient pairs starlette's transport with httpx; starlette < 0.40 passes
+# `app=` to httpx.Client, which httpx >= 0.28 removed. Pin both.
+starlette==0.52.1
+uvicorn==0.46.0
+pydantic==2.13.3
