@@ -1,0 +1,126 @@
+stubs:
+- id: STUB-L19151
+  spec_marker: 'raise StubNotImplemented("skilleval/tier3_live._run_agent: real agent
+    invocation not implemented (Part 65/5.C.2)")'
+  owning_part: 63
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L22394
+  spec_marker: 'return []  # STUB: AlphaXiv integration — implement per Part 60.A
+    source_router; currently returns [] (fail-open, not simulated scores)'
+  owning_part: 65
+  kind: declared-stub
+  behaviour: return-empty
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L22490
+  spec_marker: 'return []  # STUB: ResearchGate scraper — implement per Part 60.A;
+    returns [] until implemented'
+  owning_part: 65
+  kind: declared-stub
+  behaviour: return-empty
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L55618
+  spec_marker: 'raise StubNotImplemented("audit/comparison._get_samples: AgentsView
+    query not implemented (Part 126/5.C.2)")'
+  owning_part: 126
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L59809
+  spec_marker: 'raise StubNotImplemented("multi_style_critique.run_critique: agent
+    spawn not implemented (Part 130/5.C.2; Part 309 §F-05)")'
+  owning_part: 130
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L76714
+  spec_marker: 'raise StubNotImplemented("soak_monitor._compute_error_rate: event-log
+    read not implemented (Part 200/5.C.2)")'
+  owning_part: 200
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L76986
+  spec_marker: 'def feed_research_pattern_to_plugins(pattern: Dict):  # STUB per Part
+    5.C.2 — implement per Part 60; disabled until research discovery enabled; T-STUB-02'
+  owning_part: 200
+  kind: declared-stub
+  behaviour: deferred
+  default_state: declared-fail-closed
+  test: T-STUB-02
+  promotion_ticket: BUILD-TIME
+- id: STUB-L79716
+  spec_marker: 'def get_or_create(self, path: Path) -> Project:  # STUB per Part 5.C.2
+    — implement per Part 205; disabled by default (cockpit behind feature flag); T-STUB-02'
+  owning_part: 205
+  kind: declared-stub
+  behaviour: deferred
+  default_state: declared-fail-closed
+  test: T-STUB-02
+  promotion_ticket: BUILD-TIME
+- id: STUB-L79720
+  spec_marker: 'def record_run(self, project_id: str, task_result: Dict):  # STUB
+    per Part 5.C.2 — implement per Part 205; T-STUB-02'
+  owning_part: 205
+  kind: declared-stub
+  behaviour: deferred
+  default_state: declared-fail-closed
+  test: T-STUB-02
+  promotion_ticket: BUILD-TIME
+- id: STUB-L79724
+  spec_marker: 'def get_metrics(self, project_id: str) -> Dict:  # STUB per Part 5.C.2
+    — implement per Part 205; T-STUB-02'
+  owning_part: 205
+  kind: declared-stub
+  behaviour: deferred
+  default_state: declared-fail-closed
+  test: T-STUB-02
+  promotion_ticket: BUILD-TIME
+- id: STUB-L94012
+  spec_marker: raise NotImplementedError("replaced by orchestrator import — see §216.1
+    pre-allocation")
+  owning_part: 216
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L98680
+  spec_marker: 'def _not_ready(self): raise NotImplementedError("local_jv — STUB per
+    231.16: endpoint/model not configured; use deterministic or typesafe_jev")'
+  owning_part: 231
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L99728
+  spec_marker: 'def generate_jit_harness(*a, **kw): raise NotImplementedError("JIT
+    harness — STUB per 5.C; import-safe")'
+  owning_part: 233
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME
+- id: STUB-L125649
+  spec_marker: raise NotImplementedError(
+  owning_part: 313
+  kind: interface-stub
+  behaviour: raise
+  default_state: declared-fail-closed
+  test: ''
+  promotion_ticket: BUILD-TIME

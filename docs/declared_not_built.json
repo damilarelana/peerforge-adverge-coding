@@ -1,0 +1,2310 @@
+{
+  "built_as_named": 888,
+  "by_kind": {
+    "capability": 17,
+    "doc": 121,
+    "test": 148
+  },
+  "by_state": {
+    "absent": 6,
+    "doc_absent": 121,
+    "forbidden": 7,
+    "superseded": 4,
+    "test_absent": 148
+  },
+  "declared_paths": 1174,
+  "entries": [
+    {
+      "kind": "capability",
+      "line": 117749,
+      "part": "303",
+      "path": "adverge/cli/install.py",
+      "state": "superseded",
+      "why": "the capability is adverge/install.py: a module and a package of the same name are one directory entry, and every caller imports adverge/cli.py"
+    },
+    {
+      "kind": "capability",
+      "line": 73543,
+      "part": "144",
+      "path": "adverge/events.py",
+      "state": "superseded",
+      "why": "package-wins: adverge/events/ \u2014 Part 144's `emit_event` now exists there (v9.11), with the scope required rather than guessed; the module path is what is superseded, not the symbol"
+    },
+    {
+      "kind": "capability",
+      "line": 13459,
+      "part": "137",
+      "path": "adverge/harnesses/cline_adapter.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 13460,
+      "part": "137",
+      "path": "adverge/harnesses/devin_adapter.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 97140,
+      "part": "229",
+      "path": "adverge/harnesses/devin_contract_adapter.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 3098,
+      "part": "5",
+      "path": "adverge/ledger.py",
+      "state": "superseded",
+      "why": "package-wins: adverge/ledger/ (Part 5.y collision rule)"
+    },
+    {
+      "kind": "capability",
+      "line": 154064,
+      "part": "348",
+      "path": "adverge/membership/withdrawals.json",
+      "state": "absent",
+      "why": "parent exists: adverge/membership/"
+    },
+    {
+      "kind": "capability",
+      "line": 47,
+      "part": "2",
+      "path": "adverge/modes/endurance_ac.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 134004,
+      "part": "166",
+      "path": "adverge/modes/forkflush_ac.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 70155,
+      "part": "4",
+      "path": "adverge/modes/research_ac.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 99959,
+      "part": "236",
+      "path": "adverge/modes/team_ac.py",
+      "state": "forbidden",
+      "why": "the specification says this path must not exist"
+    },
+    {
+      "kind": "capability",
+      "line": 238,
+      "part": "3",
+      "path": "adverge/orchestrator.py",
+      "state": "superseded",
+      "why": "package-wins: adverge/orchestrator/ (Part 5.y)"
+    },
+    {
+      "kind": "doc",
+      "line": 146939,
+      "part": "337",
+      "path": "docs/CRITIQUE_QUALITY.md",
+      "state": "doc_absent",
+      "why": "declared in Part 337; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 145134,
+      "part": "335",
+      "path": "docs/GPU_OBSERVABILITY.md",
+      "state": "doc_absent",
+      "why": "declared in Part 335; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 144735,
+      "part": "335",
+      "path": "docs/PCIe_DISCIPLINE.md",
+      "state": "doc_absent",
+      "why": "declared in Part 335; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 125829,
+      "part": "316",
+      "path": "docs/PLACEHOLDERS.md",
+      "state": "doc_absent",
+      "why": "declared in Part 316; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 146940,
+      "part": "337",
+      "path": "docs/SPEC_FIDELITY.md",
+      "state": "doc_absent",
+      "why": "declared in Part 337; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 125845,
+      "part": "316",
+      "path": "docs/STUBS.md",
+      "state": "doc_absent",
+      "why": "declared in Part 316; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 138538,
+      "part": "321",
+      "path": "docs/agent_scale_primitive.md",
+      "state": "doc_absent",
+      "why": "declared in Part 321; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 148853,
+      "part": "340",
+      "path": "docs/agent_scale_primitives.md",
+      "state": "doc_absent",
+      "why": "declared in Part 340; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 33743,
+      "part": "71",
+      "path": "docs/agentic-optimization.md",
+      "state": "doc_absent",
+      "why": "declared in Part 71; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 117755,
+      "part": "303",
+      "path": "docs/ai-agent-generation-rules.md",
+      "state": "doc_absent",
+      "why": "declared in Part 303; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 149393,
+      "part": "340",
+      "path": "docs/anti_fomo_brutality.md",
+      "state": "doc_absent",
+      "why": "declared in Part 340; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 48759,
+      "part": "120",
+      "path": "docs/archify_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 120; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 140732,
+      "part": "333",
+      "path": "docs/architecture_v96.md",
+      "state": "doc_absent",
+      "why": "declared in Part 333; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119100,
+      "part": "1",
+      "path": "docs/audit/anchor_matrix.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 125386,
+      "part": "313",
+      "path": "docs/audit/api_inventory.json",
+      "state": "doc_absent",
+      "why": "declared in Part 313; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123477,
+      "part": "16",
+      "path": "docs/audit/benchmark_preregistration.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119106,
+      "part": "1",
+      "path": "docs/audit/broker_scope.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123478,
+      "part": "16",
+      "path": "docs/audit/citations.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119105,
+      "part": "1",
+      "path": "docs/audit/compaction_visibility.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123475,
+      "part": "16",
+      "path": "docs/audit/execugraph_api.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123480,
+      "part": "16",
+      "path": "docs/audit/exit_codes.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123479,
+      "part": "16",
+      "path": "docs/audit/fcer_sinks.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123474,
+      "part": "16",
+      "path": "docs/audit/hermes_adapter.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123648,
+      "part": "310",
+      "path": "docs/audit/host_headless_matrix.json",
+      "state": "doc_absent",
+      "why": "declared in Part 310; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123476,
+      "part": "16",
+      "path": "docs/audit/host_headless_matrix.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119107,
+      "part": "1",
+      "path": "docs/audit/ib_compliance.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119101,
+      "part": "1",
+      "path": "docs/audit/invariant_ids.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119110,
+      "part": "1",
+      "path": "docs/audit/kv_contract.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119109,
+      "part": "1",
+      "path": "docs/audit/ledger_schema.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119111,
+      "part": "1",
+      "path": "docs/audit/llama_kv.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123471,
+      "part": "16",
+      "path": "docs/audit/paper_path_ownership.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119102,
+      "part": "1",
+      "path": "docs/audit/part_numbers.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119104,
+      "part": "1",
+      "path": "docs/audit/prompt_construction.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119103,
+      "part": "1",
+      "path": "docs/audit/repl_namespace.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119108,
+      "part": "1",
+      "path": "docs/audit/resume_semantics.md",
+      "state": "doc_absent",
+      "why": "declared in Part 1; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123472,
+      "part": "16",
+      "path": "docs/audit/routing_surface.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 123473,
+      "part": "16",
+      "path": "docs/audit/sandbox_scope.md",
+      "state": "doc_absent",
+      "why": "declared in Part 16; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 138598,
+      "part": "323",
+      "path": "docs/autoenvscaling_analysis.md",
+      "state": "doc_absent",
+      "why": "declared in Part 323; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 78496,
+      "part": "202",
+      "path": "docs/blind_spot_intelligence.md",
+      "state": "doc_absent",
+      "why": "declared in Part 202; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 97215,
+      "part": "229",
+      "path": "docs/citations.md",
+      "state": "doc_absent",
+      "why": "declared in Part 229; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 79499,
+      "part": "205",
+      "path": "docs/cockpit.md",
+      "state": "doc_absent",
+      "why": "declared in Part 205; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 90401,
+      "part": "212",
+      "path": "docs/continuity_addendum.md",
+      "state": "doc_absent",
+      "why": "declared in Part 212; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 58164,
+      "part": "128",
+      "path": "docs/convergent_review.md",
+      "state": "doc_absent",
+      "why": "declared in Part 128; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 102542,
+      "part": "250",
+      "path": "docs/decision_layer.md",
+      "state": "doc_absent",
+      "why": "declared in Part 250; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 34999,
+      "part": "72",
+      "path": "docs/delta-mem-integration.md",
+      "state": "doc_absent",
+      "why": "declared in Part 72; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 138621,
+      "part": "330",
+      "path": "docs/derived_data_primitive.md",
+      "state": "doc_absent",
+      "why": "declared in Part 330; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 41931,
+      "part": "113",
+      "path": "docs/diagram_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 113; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 65275,
+      "part": "135",
+      "path": "docs/diagram_style_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 135; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 60373,
+      "part": "130",
+      "path": "docs/discovery_culture.md",
+      "state": "doc_absent",
+      "why": "declared in Part 130; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 54744,
+      "part": "125",
+      "path": "docs/dynamic_tuning.md",
+      "state": "doc_absent",
+      "why": "declared in Part 125; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 106585,
+      "part": "296",
+      "path": "docs/edge_case_hardening_207.md",
+      "state": "doc_absent",
+      "why": "declared in Part 296; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 126048,
+      "part": "317",
+      "path": "docs/enforcement_contract.md",
+      "state": "doc_absent",
+      "why": "declared in Part 317; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 97217,
+      "part": "229",
+      "path": "docs/evaluation_harness.md",
+      "state": "doc_absent",
+      "why": "declared in Part 229; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 140721,
+      "part": "333",
+      "path": "docs/fmrc_counterfactual.md",
+      "state": "doc_absent",
+      "why": "declared in Part 333; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 130855,
+      "part": "165",
+      "path": "docs/focus_sentinel_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 165; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 135299,
+      "part": "166",
+      "path": "docs/fork_and_flush_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 166; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 134015,
+      "part": "166",
+      "path": "docs/forkflush.md",
+      "state": "doc_absent",
+      "why": "declared in Part 166; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 106065,
+      "part": "296",
+      "path": "docs/formal_proof_gate.md",
+      "state": "doc_absent",
+      "why": "declared in Part 296; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 117032,
+      "part": "302",
+      "path": "docs/future/remote_providers.md",
+      "state": "doc_absent",
+      "why": "declared in Part 302; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 68179,
+      "part": "140",
+      "path": "docs/graphify_integration.md",
+      "state": "doc_absent",
+      "why": "declared in Part 140; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 92822,
+      "part": "215",
+      "path": "docs/habitat_learnings.md",
+      "state": "doc_absent",
+      "why": "declared in Part 215; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127344,
+      "part": "319",
+      "path": "docs/hardening/audit/check_invariant_canon.py",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127329,
+      "part": "319",
+      "path": "docs/hardening/audit/extract_hooks.py",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127315,
+      "part": "319",
+      "path": "docs/hardening/audit/extract_inv_requires.py",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127337,
+      "part": "319",
+      "path": "docs/hardening/audit/extract_ownership.py",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127307,
+      "part": "319",
+      "path": "docs/hardening/audit/extract_part_refs.py",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127322,
+      "part": "319",
+      "path": "docs/hardening/audit/extract_supersedes.py",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127333,
+      "part": "319",
+      "path": "docs/hardening/audit/findings/hook_hub.json",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127318,
+      "part": "319",
+      "path": "docs/hardening/audit/findings/inv_cycles.json",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127348,
+      "part": "319",
+      "path": "docs/hardening/audit/findings/invariant_canon_drift.json",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127340,
+      "part": "319",
+      "path": "docs/hardening/audit/findings/ownership_conflicts.json",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127311,
+      "part": "319",
+      "path": "docs/hardening/audit/findings/part_cycles.json",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127325,
+      "part": "319",
+      "path": "docs/hardening/audit/findings/precedence_cycles.json",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 127103,
+      "part": "319",
+      "path": "docs/hardening/circular-dependency-plan.md",
+      "state": "doc_absent",
+      "why": "declared in Part 319; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 138643,
+      "part": "331",
+      "path": "docs/harness_refinements.md",
+      "state": "doc_absent",
+      "why": "declared in Part 331; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 83709,
+      "part": "209",
+      "path": "docs/honest_competence_layer.md",
+      "state": "doc_absent",
+      "why": "declared in Part 209; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 85385,
+      "part": "209",
+      "path": "docs/honest_competence_layer_addendum.md",
+      "state": "doc_absent",
+      "why": "declared in Part 209; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 125352,
+      "part": "312",
+      "path": "docs/host_headless_matrix.md",
+      "state": "doc_absent",
+      "why": "declared in Part 312; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 119709,
+      "part": "3",
+      "path": "docs/host_integration.md",
+      "state": "doc_absent",
+      "why": "declared in Part 3; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 107597,
+      "part": "296",
+      "path": "docs/integration_234_235_236.md",
+      "state": "doc_absent",
+      "why": "declared in Part 296; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 125352,
+      "part": "312",
+      "path": "docs/integration_directions.md",
+      "state": "doc_absent",
+      "why": "declared in Part 312; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 98146,
+      "part": "230",
+      "path": "docs/jev_native_v8.21.2.md",
+      "state": "doc_absent",
+      "why": "declared in Part 230; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 61114,
+      "part": "131",
+      "path": "docs/latency_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 131; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 47510,
+      "part": "119",
+      "path": "docs/local_inference.md",
+      "state": "doc_absent",
+      "why": "declared in Part 119; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 75241,
+      "part": "199",
+      "path": "docs/local_inference_llamacpp.md",
+      "state": "doc_absent",
+      "why": "declared in Part 199; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 57263,
+      "part": "127",
+      "path": "docs/luvus_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 127; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 79049,
+      "part": "204",
+      "path": "docs/magero_cycle.md",
+      "state": "doc_absent",
+      "why": "declared in Part 204; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 61790,
+      "part": "132",
+      "path": "docs/maintainability_index.md",
+      "state": "doc_absent",
+      "why": "declared in Part 132; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 2744,
+      "part": "4",
+      "path": "docs/math_notation_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 4; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 69541,
+      "part": "141",
+      "path": "docs/matrix_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 141; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 91608,
+      "part": "213",
+      "path": "docs/mcp_self_hosting.md",
+      "state": "doc_absent",
+      "why": "declared in Part 213; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 49963,
+      "part": "122",
+      "path": "docs/memory_optimization.md",
+      "state": "doc_absent",
+      "why": "declared in Part 122; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 140848,
+      "part": "334",
+      "path": "docs/odx_cfr_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 334; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 95456,
+      "part": "226",
+      "path": "docs/omni_union_v8.19.md",
+      "state": "doc_absent",
+      "why": "declared in Part 226; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 64835,
+      "part": "134",
+      "path": "docs/optimization_logging.md",
+      "state": "doc_absent",
+      "why": "declared in Part 134; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 121017,
+      "part": "5",
+      "path": "docs/paper_grounding_gate.md",
+      "state": "doc_absent",
+      "why": "declared in Part 5; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 117484,
+      "part": "308",
+      "path": "docs/part234_capstone.md",
+      "state": "doc_absent",
+      "why": "declared in Part 308; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 117485,
+      "part": "308",
+      "path": "docs/part235_hygiene.md",
+      "state": "doc_absent",
+      "why": "declared in Part 308; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 117486,
+      "part": "308",
+      "path": "docs/part236_gaps.md",
+      "state": "doc_absent",
+      "why": "declared in Part 308; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 77041,
+      "part": "200",
+      "path": "docs/pattern_observatory.md",
+      "state": "doc_absent",
+      "why": "declared in Part 200; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 108795,
+      "part": "297",
+      "path": "docs/peer_contract_grounding.md",
+      "state": "doc_absent",
+      "why": "declared in Part 297; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 97213,
+      "part": "229",
+      "path": "docs/perf_measurement_protocol.md",
+      "state": "doc_absent",
+      "why": "declared in Part 229; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 36320,
+      "part": "73",
+      "path": "docs/persistent-agency.md",
+      "state": "doc_absent",
+      "why": "declared in Part 73; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 144861,
+      "part": "335",
+      "path": "docs/profiling/GENERIC_GPU_RECIPE.md",
+      "state": "doc_absent",
+      "why": "declared in Part 335; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 120317,
+      "part": "4",
+      "path": "docs/progressive_filter.md",
+      "state": "doc_absent",
+      "why": "declared in Part 4; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 164641,
+      "part": "388",
+      "path": "docs/qa/LIVE_MODES_2026-11-23.json",
+      "state": "doc_absent",
+      "why": "declared in Part 388; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 164643,
+      "part": "388",
+      "path": "docs/qa/LIVE_SEQ_2026-11-23.md",
+      "state": "doc_absent",
+      "why": "declared in Part 388; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 125352,
+      "part": "312",
+      "path": "docs/receipt_protocol.md",
+      "state": "doc_absent",
+      "why": "declared in Part 312; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 139723,
+      "part": "333",
+      "path": "docs/reroute.md",
+      "state": "doc_absent",
+      "why": "declared in Part 333; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 96361,
+      "part": "227",
+      "path": "docs/research_graph_v8.21.md",
+      "state": "doc_absent",
+      "why": "declared in Part 227; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 106584,
+      "part": "296",
+      "path": "docs/retrieval_reranker.md",
+      "state": "doc_absent",
+      "why": "declared in Part 296; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 108794,
+      "part": "297",
+      "path": "docs/rsi_regularization.md",
+      "state": "doc_absent",
+      "why": "declared in Part 297; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 81297,
+      "part": "206",
+      "path": "docs/security_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 206; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 129286,
+      "part": "165",
+      "path": "docs/sentinel.md",
+      "state": "doc_absent",
+      "why": "declared in Part 165; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 132519,
+      "part": "165",
+      "path": "docs/sentinel_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 165; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 69874,
+      "part": "4",
+      "path": "docs/skill_state.md",
+      "state": "doc_absent",
+      "why": "declared in Part 4; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 121340,
+      "part": "7",
+      "path": "docs/spec_hygiene.md",
+      "state": "doc_absent",
+      "why": "declared in Part 7; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 73554,
+      "part": "144",
+      "path": "docs/swarm_graph_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 144; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 114376,
+      "part": "209",
+      "path": "docs/tirx_integration.md",
+      "state": "doc_absent",
+      "why": "declared in Part 209; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 86672,
+      "part": "210",
+      "path": "docs/unified_pattern_layer.md",
+      "state": "doc_absent",
+      "why": "declared in Part 210; not written"
+    },
+    {
+      "kind": "doc",
+      "line": 136660,
+      "part": "328",
+      "path": "docs/validators_guide.md",
+      "state": "doc_absent",
+      "why": "declared in Part 328; not written"
+    },
+    {
+      "kind": "capability",
+      "line": 117745,
+      "part": "303",
+      "path": "packages/dsh-adverge/cordis.patch.yml",
+      "state": "absent",
+      "why": "same Node/Dsh bundle (Part 239 \u00a7307.8)"
+    },
+    {
+      "kind": "capability",
+      "line": 117744,
+      "part": "303",
+      "path": "packages/dsh-adverge/package.json",
+      "state": "absent",
+      "why": "the Node/Dsh bundle is declared by Part 239 \u00a7307.8 and not built: this tree ships the Python engine and the web UI, and a half-built Node package would be a second, untested surface. Closing it means building the bundle and its own test harness, not adding five files."
+    },
+    {
+      "kind": "capability",
+      "line": 117748,
+      "part": "303",
+      "path": "packages/dsh-adverge/src/config.ts",
+      "state": "absent",
+      "why": "same Node/Dsh bundle (Part 239 \u00a7307.8)"
+    },
+    {
+      "kind": "capability",
+      "line": 117746,
+      "part": "303",
+      "path": "packages/dsh-adverge/src/index.ts",
+      "state": "absent",
+      "why": "same Node/Dsh bundle (Part 239 \u00a7307.8)"
+    },
+    {
+      "kind": "capability",
+      "line": 117747,
+      "part": "303",
+      "path": "packages/dsh-adverge/src/tools.ts",
+      "state": "absent",
+      "why": "same Node/Dsh bundle (Part 239 \u00a7307.8)"
+    },
+    {
+      "kind": "test",
+      "line": 107602,
+      "part": "296",
+      "path": "tests/decision/test_calibration.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 107600,
+      "part": "296",
+      "path": "tests/decision/test_loop_stop.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 107598,
+      "part": "296",
+      "path": "tests/decision/test_primitives.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 107599,
+      "part": "296",
+      "path": "tests/decision/test_router.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 107601,
+      "part": "296",
+      "path": "tests/decision/test_trace_verify.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 163047,
+      "part": "379",
+      "path": "tests/part378_swarm_sequential_contract.py",
+      "state": "test_absent",
+      "why": "declared in Part 379; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 55819,
+      "part": "126",
+      "path": "tests/test_ablation_auditor.py",
+      "state": "test_absent",
+      "why": "declared in Part 126; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 128131,
+      "part": "324",
+      "path": "tests/test_agent_artifacts.py",
+      "state": "test_absent",
+      "why": "declared in Part 324; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 138538,
+      "part": "321",
+      "path": "tests/test_agent_scale.py",
+      "state": "test_absent",
+      "why": "declared in Part 321; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 148854,
+      "part": "340",
+      "path": "tests/test_agent_scale_primitives.py",
+      "state": "test_absent",
+      "why": "declared in Part 340; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 53900,
+      "part": "124",
+      "path": "tests/test_agentsview.py",
+      "state": "test_absent",
+      "why": "declared in Part 124; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 146944,
+      "part": "337",
+      "path": "tests/test_attribution_decomposition.py",
+      "state": "test_absent",
+      "why": "declared in Part 337; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 138598,
+      "part": "323",
+      "path": "tests/test_autoenvscaling_adaptations.py",
+      "state": "test_absent",
+      "why": "declared in Part 323; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 64192,
+      "part": "133",
+      "path": "tests/test_benchmark.py",
+      "state": "test_absent",
+      "why": "declared in Part 133; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 78497,
+      "part": "202",
+      "path": "tests/test_blind_spots.py",
+      "state": "test_absent",
+      "why": "declared in Part 202; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155899,
+      "part": "349",
+      "path": "tests/test_bulk_links.py",
+      "state": "test_absent",
+      "why": "declared in Part 349; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122979,
+      "part": "16",
+      "path": "tests/test_canonical.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122983,
+      "part": "16",
+      "path": "tests/test_ci_scripts.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 121339,
+      "part": "7",
+      "path": "tests/test_clm.py",
+      "state": "test_absent",
+      "why": "declared in Part 7; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122985,
+      "part": "16",
+      "path": "tests/test_clm_writer.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 82025,
+      "part": "208",
+      "path": "tests/test_closure.py",
+      "state": "test_absent",
+      "why": "declared in Part 208; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 79500,
+      "part": "205",
+      "path": "tests/test_cockpit.py",
+      "state": "test_absent",
+      "why": "declared in Part 205; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 52862,
+      "part": "123",
+      "path": "tests/test_compaction.py",
+      "state": "test_absent",
+      "why": "declared in Part 123; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 58163,
+      "part": "128",
+      "path": "tests/test_convergent_review.py",
+      "state": "test_absent",
+      "why": "declared in Part 128; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 145147,
+      "part": "335",
+      "path": "tests/test_cpu_phase_timer.py",
+      "state": "test_absent",
+      "why": "declared in Part 335; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 146941,
+      "part": "337",
+      "path": "tests/test_critique_diversity.py",
+      "state": "test_absent",
+      "why": "declared in Part 337; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102547,
+      "part": "250",
+      "path": "tests/test_decision_benchmark.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102543,
+      "part": "250",
+      "path": "tests/test_decision_cache.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 60374,
+      "part": "130",
+      "path": "tests/test_discovery.py",
+      "state": "test_absent",
+      "why": "declared in Part 130; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 138444,
+      "part": "329",
+      "path": "tests/test_dormant_hooks_adapter.py",
+      "state": "test_absent",
+      "why": "declared in Part 329; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 106588,
+      "part": "296",
+      "path": "tests/test_edge_case_hardening_207.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102546,
+      "part": "250",
+      "path": "tests/test_evidence_reducer.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 126533,
+      "part": "317",
+      "path": "tests/test_execution_integrity.py",
+      "state": "test_absent",
+      "why": "declared in Part 317; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 136663,
+      "part": "328",
+      "path": "tests/test_explore_unknowns.py",
+      "state": "test_absent",
+      "why": "declared in Part 328; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155075,
+      "part": "348",
+      "path": "tests/test_failure_codes.py",
+      "state": "test_absent",
+      "why": "declared in Part 348; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 138559,
+      "part": "322",
+      "path": "tests/test_fault_injection.py",
+      "state": "test_absent",
+      "why": "declared in Part 322; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 121337,
+      "part": "7",
+      "path": "tests/test_fcer.py",
+      "state": "test_absent",
+      "why": "declared in Part 7; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 130857,
+      "part": "165",
+      "path": "tests/test_focus_anchor.py",
+      "state": "test_absent",
+      "why": "declared in Part 165; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 130859,
+      "part": "165",
+      "path": "tests/test_focus_redirect.py",
+      "state": "test_absent",
+      "why": "declared in Part 165; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 130860,
+      "part": "165",
+      "path": "tests/test_focus_rsi_guard.py",
+      "state": "test_absent",
+      "why": "declared in Part 165; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 128417,
+      "part": "325",
+      "path": "tests/test_focus_sentinel.py",
+      "state": "test_absent",
+      "why": "declared in Part 325; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 130858,
+      "part": "165",
+      "path": "tests/test_focus_window.py",
+      "state": "test_absent",
+      "why": "declared in Part 165; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 132784,
+      "part": "326",
+      "path": "tests/test_fork_and_flush.py",
+      "state": "test_absent",
+      "why": "declared in Part 326; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 135300,
+      "part": "166",
+      "path": "tests/test_fork_budget.py",
+      "state": "test_absent",
+      "why": "declared in Part 166; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 135303,
+      "part": "166",
+      "path": "tests/test_fork_park.py",
+      "state": "test_absent",
+      "why": "declared in Part 166; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 135302,
+      "part": "166",
+      "path": "tests/test_fork_runner.py",
+      "state": "test_absent",
+      "why": "declared in Part 166; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 135301,
+      "part": "166",
+      "path": "tests/test_fork_selector.py",
+      "state": "test_absent",
+      "why": "declared in Part 166; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 134016,
+      "part": "166",
+      "path": "tests/test_forkflush.py",
+      "state": "test_absent",
+      "why": "declared in Part 166; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 74172,
+      "part": "4",
+      "path": "tests/test_freetoken.py",
+      "state": "test_absent",
+      "why": "declared in Part 4; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 128417,
+      "part": "325",
+      "path": "tests/test_goal_alignment.py",
+      "state": "test_absent",
+      "why": "declared in Part 325; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 68180,
+      "part": "140",
+      "path": "tests/test_graphify_research.py",
+      "state": "test_absent",
+      "why": "declared in Part 140; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 92928,
+      "part": "215",
+      "path": "tests/test_habitat_learnings.py",
+      "state": "test_absent",
+      "why": "declared in Part 215; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 138643,
+      "part": "331",
+      "path": "tests/test_harness_refine.py",
+      "state": "test_absent",
+      "why": "declared in Part 331; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 83710,
+      "part": "209",
+      "path": "tests/test_hcl.py",
+      "state": "test_absent",
+      "why": "declared in Part 209; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 85386,
+      "part": "209",
+      "path": "tests/test_hcl_addendum.py",
+      "state": "test_absent",
+      "why": "declared in Part 209; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 128131,
+      "part": "324",
+      "path": "tests/test_hillclimb.py",
+      "state": "test_absent",
+      "why": "declared in Part 324; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122977,
+      "part": "16",
+      "path": "tests/test_host_enforcement.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122698,
+      "part": "16",
+      "path": "tests/test_host_integration.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 107606,
+      "part": "296",
+      "path": "tests/test_integration_234_235_236.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 127052,
+      "part": "318",
+      "path": "tests/test_integrity.py",
+      "state": "test_absent",
+      "why": "declared in Part 318; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 138444,
+      "part": "329",
+      "path": "tests/test_jev_local_adapter.py",
+      "state": "test_absent",
+      "why": "declared in Part 329; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 128131,
+      "part": "324",
+      "path": "tests/test_lang_abstraction.py",
+      "state": "test_absent",
+      "why": "declared in Part 324; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 136662,
+      "part": "328",
+      "path": "tests/test_language_idioms.py",
+      "state": "test_absent",
+      "why": "declared in Part 328; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 61115,
+      "part": "131",
+      "path": "tests/test_latency.py",
+      "state": "test_absent",
+      "why": "declared in Part 131; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122984,
+      "part": "16",
+      "path": "tests/test_ledger.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 146945,
+      "part": "337",
+      "path": "tests/test_lens_assigner.py",
+      "state": "test_absent",
+      "why": "declared in Part 337; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 75242,
+      "part": "199",
+      "path": "tests/test_local_inference.py",
+      "state": "test_absent",
+      "why": "declared in Part 199; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155077,
+      "part": "348",
+      "path": "tests/test_loss_policy.py",
+      "state": "test_absent",
+      "why": "declared in Part 348; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 57264,
+      "part": "127",
+      "path": "tests/test_luvus.py",
+      "state": "test_absent",
+      "why": "declared in Part 127; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 79050,
+      "part": "204",
+      "path": "tests/test_magero_cycle.py",
+      "state": "test_absent",
+      "why": "declared in Part 204; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 61791,
+      "part": "132",
+      "path": "tests/test_maintainability.py",
+      "state": "test_absent",
+      "why": "declared in Part 132; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 106586,
+      "part": "296",
+      "path": "tests/test_mandatory_proof_gate.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 43036,
+      "part": "117",
+      "path": "tests/test_math_rendering.py",
+      "state": "test_absent",
+      "why": "declared in Part 117; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 69543,
+      "part": "141",
+      "path": "tests/test_matrix_ui.py",
+      "state": "test_absent",
+      "why": "declared in Part 141; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155079,
+      "part": "348",
+      "path": "tests/test_membership_hook.py",
+      "state": "test_absent",
+      "why": "declared in Part 348; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155078,
+      "part": "348",
+      "path": "tests/test_membership_store.py",
+      "state": "test_absent",
+      "why": "declared in Part 348; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 49962,
+      "part": "122",
+      "path": "tests/test_memory_optimization.py",
+      "state": "test_absent",
+      "why": "declared in Part 122; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 69542,
+      "part": "141",
+      "path": "tests/test_model_discovery.py",
+      "state": "test_absent",
+      "why": "declared in Part 141; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 64191,
+      "part": "133",
+      "path": "tests/test_model_profiles.py",
+      "state": "test_absent",
+      "why": "declared in Part 133; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122978,
+      "part": "16",
+      "path": "tests/test_obedience_scanner.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102549,
+      "part": "250",
+      "path": "tests/test_ood_regression.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 64836,
+      "part": "134",
+      "path": "tests/test_optimization_logging.py",
+      "state": "test_absent",
+      "why": "declared in Part 134; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 121018,
+      "part": "5",
+      "path": "tests/test_paper_grounding.py",
+      "state": "test_absent",
+      "why": "declared in Part 5; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117509,
+      "part": "308",
+      "path": "tests/test_part234_capstone.py",
+      "state": "test_absent",
+      "why": "declared in Part 308; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117510,
+      "part": "308",
+      "path": "tests/test_part235_hygiene.py",
+      "state": "test_absent",
+      "why": "declared in Part 308; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117511,
+      "part": "308",
+      "path": "tests/test_part236_gaps.py",
+      "state": "test_absent",
+      "why": "declared in Part 308; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117512,
+      "part": "308",
+      "path": "tests/test_part237_provenance.py",
+      "state": "test_absent",
+      "why": "declared in Part 308; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117513,
+      "part": "308",
+      "path": "tests/test_part238_stub_audit.py",
+      "state": "test_absent",
+      "why": "declared in Part 308; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117514,
+      "part": "308",
+      "path": "tests/test_part239_crypto.py",
+      "state": "test_absent",
+      "why": "declared in Part 308; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 117756,
+      "part": "303",
+      "path": "tests/test_part239_packaging.py",
+      "state": "test_absent",
+      "why": "declared in Part 303; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102075,
+      "part": "249",
+      "path": "tests/test_part249.py",
+      "state": "test_absent",
+      "why": "declared in Part 249; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102878,
+      "part": "252",
+      "path": "tests/test_part252_split.py",
+      "state": "test_absent",
+      "why": "declared in Part 252; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 149534,
+      "part": "340",
+      "path": "tests/test_part332_vtp.py",
+      "state": "test_absent",
+      "why": "declared in Part 340; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 140674,
+      "part": "333",
+      "path": "tests/test_part333_fmrc.py",
+      "state": "test_absent",
+      "why": "declared in Part 333; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 140846,
+      "part": "334",
+      "path": "tests/test_part334_odx_cfr.py",
+      "state": "test_absent",
+      "why": "declared in Part 334; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 149690,
+      "part": "340",
+      "path": "tests/test_part335_observability_v1.py",
+      "state": "test_absent",
+      "why": "declared in Part 340; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 149690,
+      "part": "340",
+      "path": "tests/test_part337_spec_fidelity_v1.py",
+      "state": "test_absent",
+      "why": "declared in Part 340; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 148068,
+      "part": "338",
+      "path": "tests/test_part338_autoenvscaling.py",
+      "state": "test_absent",
+      "why": "declared in Part 338; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 148289,
+      "part": "339",
+      "path": "tests/test_part339_diverse_harness.py",
+      "state": "test_absent",
+      "why": "declared in Part 339; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 148497,
+      "part": "340",
+      "path": "tests/test_part340_scion.py",
+      "state": "test_absent",
+      "why": "declared in Part 340; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 164269,
+      "part": "386",
+      "path": "tests/test_part392_harness_lease.py",
+      "state": "test_absent",
+      "why": "declared in Part 386; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 44090,
+      "part": "118",
+      "path": "tests/test_pattern_harvesting.py",
+      "state": "test_absent",
+      "why": "declared in Part 118; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 77042,
+      "part": "200",
+      "path": "tests/test_pattern_observatory.py",
+      "state": "test_absent",
+      "why": "declared in Part 200; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 145148,
+      "part": "335",
+      "path": "tests/test_pcie_audit.py",
+      "state": "test_absent",
+      "why": "declared in Part 335; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122991,
+      "part": "16",
+      "path": "tests/test_perf.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 108798,
+      "part": "297",
+      "path": "tests/test_pgc_contract.py",
+      "state": "test_absent",
+      "why": "declared in Part 297; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 58683,
+      "part": "129",
+      "path": "tests/test_ponytail.py",
+      "state": "test_absent",
+      "why": "declared in Part 129; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155898,
+      "part": "349",
+      "path": "tests/test_preflight.py",
+      "state": "test_absent",
+      "why": "declared in Part 349; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 145149,
+      "part": "335",
+      "path": "tests/test_profiling_gate.py",
+      "state": "test_absent",
+      "why": "declared in Part 335; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 120318,
+      "part": "4",
+      "path": "tests/test_progressive_filter.py",
+      "state": "test_absent",
+      "why": "declared in Part 4; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122980,
+      "part": "16",
+      "path": "tests/test_provenance.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 163675,
+      "part": "382",
+      "path": "tests/test_provider_catalog_contract.py",
+      "state": "test_absent",
+      "why": "declared in Part 382; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 121338,
+      "part": "7",
+      "path": "tests/test_quorum.py",
+      "state": "test_absent",
+      "why": "declared in Part 7; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 119708,
+      "part": "3",
+      "path": "tests/test_receipts.py",
+      "state": "test_absent",
+      "why": "declared in Part 3; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 139798,
+      "part": "333",
+      "path": "tests/test_reroute_actions.py",
+      "state": "test_absent",
+      "why": "declared in Part 333; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 139799,
+      "part": "333",
+      "path": "tests/test_reroute_engine.py",
+      "state": "test_absent",
+      "why": "declared in Part 333; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 139797,
+      "part": "333",
+      "path": "tests/test_reroute_policies.py",
+      "state": "test_absent",
+      "why": "declared in Part 333; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 139800,
+      "part": "333",
+      "path": "tests/test_reroute_replay.py",
+      "state": "test_absent",
+      "why": "declared in Part 333; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 139796,
+      "part": "333",
+      "path": "tests/test_reroute_signals.py",
+      "state": "test_absent",
+      "why": "declared in Part 333; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 106587,
+      "part": "296",
+      "path": "tests/test_retrieval_reranker.py",
+      "state": "test_absent",
+      "why": "declared in Part 296; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 145145,
+      "part": "335",
+      "path": "tests/test_roofline_observatory.py",
+      "state": "test_absent",
+      "why": "declared in Part 335; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 155076,
+      "part": "348",
+      "path": "tests/test_route_circuit.py",
+      "state": "test_absent",
+      "why": "declared in Part 348; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 108797,
+      "part": "297",
+      "path": "tests/test_rsi_grading.py",
+      "state": "test_absent",
+      "why": "declared in Part 297; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 165879,
+      "part": "401",
+      "path": "tests/test_rsi_mode.py",
+      "state": "test_absent",
+      "why": "declared in Part 401; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 108796,
+      "part": "297",
+      "path": "tests/test_rsi_regularizers.py",
+      "state": "test_absent",
+      "why": "declared in Part 297; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 81268,
+      "part": "206",
+      "path": "tests/test_security.py",
+      "state": "test_absent",
+      "why": "declared in Part 206; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 131486,
+      "part": "165",
+      "path": "tests/test_sentinel_astra.py",
+      "state": "test_absent",
+      "why": "declared in Part 165; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 132521,
+      "part": "165",
+      "path": "tests/test_sentinel_signals.py",
+      "state": "test_absent",
+      "why": "declared in Part 165; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 70227,
+      "part": "4",
+      "path": "tests/test_session_orchestrator.py",
+      "state": "test_absent",
+      "why": "declared in Part 4; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 146942,
+      "part": "337",
+      "path": "tests/test_severity_calibrator.py",
+      "state": "test_absent",
+      "why": "declared in Part 337; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 164674,
+      "part": "388",
+      "path": "tests/test_shared_artefact.py",
+      "state": "test_absent",
+      "why": "declared in Part 388; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102544,
+      "part": "250",
+      "path": "tests/test_skill_selector.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 69875,
+      "part": "4",
+      "path": "tests/test_skill_state.py",
+      "state": "test_absent",
+      "why": "declared in Part 4; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 153338,
+      "part": "347",
+      "path": "tests/test_source_fetch.py",
+      "state": "test_absent",
+      "why": "declared in Part 347; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 153339,
+      "part": "347",
+      "path": "tests/test_sources_digest.py",
+      "state": "test_absent",
+      "why": "declared in Part 347; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 153337,
+      "part": "347",
+      "path": "tests/test_sources_store.py",
+      "state": "test_absent",
+      "why": "declared in Part 347; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 146943,
+      "part": "337",
+      "path": "tests/test_spec_fidelity.py",
+      "state": "test_absent",
+      "why": "declared in Part 337; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 121102,
+      "part": "6",
+      "path": "tests/test_ste_compliance.py",
+      "state": "test_absent",
+      "why": "declared in Part 6; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102545,
+      "part": "250",
+      "path": "tests/test_sufficiency_gate.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 73555,
+      "part": "144",
+      "path": "tests/test_swarm_graph.py",
+      "state": "test_absent",
+      "why": "declared in Part 144; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 64193,
+      "part": "133",
+      "path": "tests/test_swarm_system.py",
+      "state": "test_absent",
+      "why": "declared in Part 133; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 102548,
+      "part": "250",
+      "path": "tests/test_threshold_calibration.py",
+      "state": "test_absent",
+      "why": "declared in Part 250; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122982,
+      "part": "16",
+      "path": "tests/test_timeutil.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 114377,
+      "part": "209",
+      "path": "tests/test_tirx.py",
+      "state": "test_absent",
+      "why": "declared in Part 209; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 152481,
+      "part": "343",
+      "path": "tests/test_unified_v99.py",
+      "state": "test_absent",
+      "why": "declared in Part 343; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 86876,
+      "part": "210",
+      "path": "tests/test_upl.py",
+      "state": "test_absent",
+      "why": "declared in Part 210; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 136661,
+      "part": "328",
+      "path": "tests/test_validators.py",
+      "state": "test_absent",
+      "why": "declared in Part 328; the suite does not carry it"
+    },
+    {
+      "kind": "test",
+      "line": 122986,
+      "part": "16",
+      "path": "tests/test_worker_registry.py",
+      "state": "test_absent",
+      "why": "declared in Part 16; the suite does not carry it"
+    }
+  ],
+  "not_built": 286,
+  "note": "scanned: adverge/, packages/, packaging/, docs/, tests/ by declared file path; a directory or a symbol reference is not a build artefact",
+  "scanned_at": "2026-12-07T20:49:08",
+  "spec": "peerforge-adverge-v9.10-spec.md"
+}

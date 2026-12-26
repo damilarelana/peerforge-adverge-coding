@@ -1,0 +1,87 @@
+[
+  {
+    "file": "01-overview.png",
+    "route": "/#/overview/home",
+    "note": "Overview surface"
+  },
+  {
+    "file": "02-work.png",
+    "route": "/#/work/swarm_convergence",
+    "note": "Work surface: submit checklist and composer"
+  },
+  {
+    "file": "03-runs.png",
+    "route": "/#/runs/all",
+    "note": "Runs table"
+  },
+  {
+    "file": "04-review.png",
+    "route": "/#/review/queue",
+    "note": "Review surface"
+  },
+  {
+    "file": "05-quality.png",
+    "route": "/#/quality/invariants",
+    "note": "Quality surface"
+  },
+  {
+    "file": "06-cost.png",
+    "route": "/#/cost/today",
+    "note": "Cost surface"
+  },
+  {
+    "file": "07-sources.png",
+    "route": "/#/sources/library",
+    "note": "Sources surface"
+  },
+  {
+    "file": "08-settings.png",
+    "route": "/#/settings/appearance",
+    "note": "Settings surface"
+  },
+  {
+    "file": "09-not-found.png",
+    "route": "/#/no-such-surface",
+    "note": "The router's not-found surface"
+  },
+  {
+    "file": "10-help-drawer.png",
+    "route": "/#/work/swarm_solo",
+    "note": "Help dialog, opened from the shell"
+  },
+  {
+    "file": "11-provider-delete.png",
+    "route": "/#/settings/providers",
+    "note": "Provider delete confirmation accepted; QA Temp gone, DeepSeek remains"
+  },
+  {
+    "file": "12-source-delete.png",
+    "route": "/#/sources/library",
+    "note": "Source delete confirmation accepted; the throwaway row is gone"
+  },
+  {
+    "file": "13-settings-clear.png",
+    "route": "/#/settings/data",
+    "note": "Clear-local-data confirmation accepted"
+  },
+  {
+    "file": "14-run-live.png",
+    "route": "/#/work/swarm_solo",
+    "note": "AC run started from the UI in http mode: completed, final/stage_output.md, 1/2 checks"
+  },
+  {
+    "file": "15-runs-live.png",
+    "route": "/#/runs/all",
+    "note": "The live UI run in the ledger, completed with a real output"
+  },
+  {
+    "file": "16-hardware-envelope.png",
+    "route": "/#/settings/providers",
+    "note": "Hardware envelope on Connections: six measured tiers, output-token unit, provenance disclosures"
+  },
+  {
+    "file": "17-in-app-dialog.png",
+    "route": "/#/settings/providers",
+    "note": "In-app delete dialog: product title, record name, explicit Delete provider action, Cancel focused for a destructive action"
+  }
+]

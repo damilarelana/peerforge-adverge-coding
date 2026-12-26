@@ -1,0 +1,10 @@
+flowchart TB
+  N["FEAT-UI-INVENTORY<br/>Closed frontend inventory"]:::focal
+  T0["COMP-SHELL"]:::other
+  N -->|enabled_by| T0
+  T1["COMP-OBSERVABILITY"]:::other
+  N -->|enabled_by| T1
+  T2["INV-5198"]:::other
+  N -->|protected_by| T2
+  classDef focal fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2;
+  classDef other fill:#1A1A2E,stroke:#BD93F9,stroke-width:2px,color:#F8F8F2;

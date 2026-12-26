@@ -1,0 +1,3190 @@
+/* PeerForge Adverge — shell stylesheet.
+ *
+ * Part 341 §341.17.11 built the frame. Part 362 — THE OPERATOR CONSOLE —
+ * owns the visual language in this file: density, status, and the three-pane
+ * grammar restored from the four reference operator screens.
+ *
+ * Design rules that are enforced here rather than described somewhere else:
+ *
+ *   - Colour comes from custom properties on :root. No surface may hard-code a
+ *     hex value; the contract verifier greps for stray colour literals in
+ *     surface modules (Part 341 §341.11.4).
+ *   - The build palette is Part 362 §362.3.1: blue #58A6FF, ok #3FB950,
+ *     warn #F1FA8C, danger #F85149, on #0F0F1A with #151520 panels, #1A1A2E
+ *     raised surfaces, #30363D hairlines, and #F8F8F2 text.
+ *   - The default font is monospace. A proportional body was the 2026
+ *     regression that broke every numeric column.
+ *   - Corners are 2–3 px. No pill badges.
+ *   - Every interactive element has a visible :focus-visible ring. Removing it
+ *     without a replacement is the single most common accessibility regression.
+ *   - Every input, select, textarea, and option sets an explicit background and
+ *     colour; the platform palette is never allowed to paint a white dropdown
+ *     under white text.
+ *   - Respect prefers-reduced-motion, and also the in-app override, because a
+ *     user may need to reduce motion on a machine whose OS setting they cannot
+ *     change.
+ *   - Contrast: every foreground/background pair in the token set is at least
+ *     4.5:1 for body text and 3:1 for large text and UI borders (Part 362
+ *     §362.3.2).
+ */
+
+/* BEGIN CANONICAL-TYPE-SCALE v1 — generated from gui/tokens/pf-tokens.css */
+/* CANONICAL-TYPE-SCALE v1 — the shared PeerForge type ramp.
+ *
+ * This file is byte-identical in all five applications (research, coding,
+ * job-search, supervisor-prep, study-prep). It defines only prefixed
+ * `--pf-c-*` values so it never overrides an app's local token block; each
+ * application maps its own role names onto these tokens.
+ *
+ * The ramp is closed: 9, 10, 11, 12, 13, 14, 16, 18, 20, 21, 22 px. A surface
+ * may choose a role (label, control, body, title, …) or a density step
+ * (compact body = 12, comfortable body = 13). It may not invent a size.
+ *
+ * Roles:
+ *   micro        9   tracked uppercase labels, counts
+ *   label       10   field labels, dense secondary copy, data
+ *   control     11   inputs, buttons, card titles
+ *   small       12   secondary prose, compact density body
+ *   body        13   default prose and table text
+ *   title       14   panel and section titles
+ *   subhead     16   subheads, display values inside a card
+ *   page-title  18   page headings and the display tier
+ *   kpi         20   headline measures
+ *   hero        21   the one largest heading on a page
+ *   display     22   legacy page display (rare)
+ *
+ * Changing a value here is a cross-application design decision. The
+ * conformance test in every repository pins this header and the values.
+ */
+:root {
+  --pf-c-micro: 9px;
+  --pf-c-label: 10px;
+  --pf-c-control: 11px;
+  --pf-c-card-title: 11px;
+  --pf-c-small: 12px;
+  --pf-c-body: 13px;
+  --pf-c-title: 14px;
+  --pf-c-subhead: 16px;
+  --pf-c-page-title: 18px;
+  --pf-c-kpi: 20px;
+  --pf-c-hero: 21px;
+  --pf-c-display: 22px;
+  --pf-c-data: 10px;
+}
+/* END CANONICAL-TYPE-SCALE v1 */
+
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+  --pf-cyan: #58A6FF;
+  --pf-amber: #F1FA8C;
+  --pf-violet: #BD93F9;
+  --pf-teal: #39D2C0;
+  --pf-bg: #0F0F1A;
+  --pf-panel: #151520;
+  --pf-fg: #F8F8F2;
+
+  --pf-bg-raised: #1A1A2E;
+  --pf-bg-sunken: #0B0B12;
+  --pf-bg-hover: #1B1B30;
+  --pf-border: #30363D;
+  --pf-border-strong: #3D444D;
+
+  --pf-muted: #8B949E;
+  --pf-dim: #7D8590;
+  --pf-ok: #3FB950;
+  --pf-warn: var(--pf-amber);
+  --pf-danger: #F85149;
+
+  --pf-radius: 3px;
+  --pf-radius-sm: 2px;
+  --pf-gap: 8px;
+  --pf-gap-lg: 12px;
+  --pf-pad: 10px;
+  --pf-rail-w: 232px;
+  --pf-inspector-w: 344px;
+  --pf-header-h: 34px;
+  --pf-status-h: 22px;
+
+  /* Part 362 §362.3.3 — type and space scale. Everything is monospace and
+   * tabular. Density changes size and row height; it never reduces a hit area
+   * below 24x24 CSS px (Part 341 §341.11). The default is the working density:
+   * 11px prose, 10px data, 9px micro-labels, and a 24px data row. */
+  --pf-fs-body: var(--pf-c-body);
+  --pf-fs-control: var(--pf-c-control);
+  --pf-fs-data: var(--pf-c-data);
+  --pf-fs-micro: var(--pf-c-micro);
+  --pf-ls-micro: 0.08em;
+  --pf-fs-title: var(--pf-c-title);
+  --pf-fs-display: var(--pf-c-page-title);
+  --pf-lh-body: 1.45;
+  --pf-row-compact: 21px;
+  --pf-row: 24px;
+  --pf-row-comfortable: 26px;
+  --pf-space-1: 4px;
+  --pf-space-2: 6px;
+  --pf-space-3: 10px;
+  --pf-space-4: 14px;
+  --pf-space-5: 20px;
+  --pf-space-6: 28px;
+
+  --pf-font: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --pf-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --pf-text: var(--pf-fs-body);
+  --pf-text-sm: var(--pf-fs-data);
+  --pf-text-lg: var(--pf-fs-title);
+
+  --pf-dur: 120ms;
+  --pf-ease: cubic-bezier(0.2, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --pf-bg: #F6F6FA;
+  --pf-panel: #FFFFFF;
+  --pf-fg: #1A1A2E;
+  --pf-bg-raised: #FFFFFF;
+  --pf-bg-sunken: #ECECF2;
+  --pf-bg-hover: #E4E4EE;
+  --pf-border: #C9C9D8;
+  --pf-border-strong: #A0A0B8;
+  --pf-muted: #4A4A60;
+  /* C-03: 4.48:1 on the sunken light surface (#ECECF2) was below AA for the
+   * micro labels and the breadcrumb separator. #62627A is 5.03:1 on #ECECF2,
+   * 5.49:1 on the light page background, and still visibly lighter than
+   * --pf-muted (7.32:1) so the tertiary ramp is unchanged. */
+  --pf-dim: #62627A;
+  --pf-cyan: #0B5FBF;
+  --pf-amber: #6E5200;
+  --pf-violet: #5B3D9E;
+  --pf-ok: #1F6B3A;
+  --pf-danger: #B3261E;
+  --pf-teal: #0A6E66;
+  color-scheme: light;
+}
+
+:root[data-density="compact"] {
+  --pf-gap: 6px;
+  --pf-gap-lg: 10px;
+  --pf-pad: 8px;
+  --pf-row: var(--pf-row-compact);
+  --pf-fs-body: var(--pf-c-small);
+  --pf-fs-data: var(--pf-c-micro);
+  --pf-fs-micro: var(--pf-c-micro);
+}
+
+:root[data-density="comfortable"] {
+  --pf-gap: 8px;
+  --pf-gap-lg: 12px;
+  --pf-pad: 10px;
+  --pf-row: 24px;
+  --pf-fs-body: var(--pf-c-body);
+  --pf-fs-data: var(--pf-c-data);
+  --pf-fs-micro: var(--pf-c-micro);
+}
+
+/* The Settings → Appearance contrast control must change something real.
+ * It raises secondary text and borders to the strongest published tokens
+ * rather than inventing new colours. */
+:root[data-contrast="more"] {
+  --pf-muted: var(--pf-fg);
+  --pf-dim: var(--pf-muted);
+  --pf-border: var(--pf-border-strong);
+  --pf-border-strong: var(--pf-cyan);
+}
+
+/* --------------------------------------------------------------- reset-ish */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--pf-bg);
+  color: var(--pf-fg);
+  font-family: var(--pf-font);
+  font-size: var(--pf-fs-body);
+  line-height: var(--pf-lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { margin: 0 0 var(--pf-gap); line-height: 1.25; font-weight: 600; }
+h1 { font-size: var(--pf-fs-display); }
+h2 { font-size: var(--pf-fs-display); }
+h3 { font-size: var(--pf-fs-title); }
+p { margin: 0 0 var(--pf-gap); }
+
+a { color: var(--pf-cyan); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--pf-violet); }
+
+code, pre, kbd { font-family: var(--pf-mono); font-size: var(--pf-fs-data); }
+
+/* ------------------------------------------------------------- focus rings */
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 2px solid var(--pf-cyan);
+  outline-offset: 2px;
+  border-radius: var(--pf-radius-sm);
+}
+
+.pf-surface-host:focus-visible,
+.pf-surface-host:focus {
+  outline: none;
+}
+
+/* Keyboard users get a ring on the container when it receives programmatic
+ * focus, but pointer users never see it. */
+.pf-shell:focus-within .pf-surface-host:focus {
+  box-shadow: inset 0 0 0 1px var(--pf-border);
+}
+
+/* ------------------------------------------------------------------- shell */
+.pf-shell {
+  display: grid;
+  grid-template-rows: var(--pf-header-h) minmax(0, 1fr) var(--pf-status-h);
+  grid-template-areas:
+    "header"
+    "body"
+    "status";
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Part 362 §362.4 — rail · focus. The inspector is surface-local so a surface
+ * can carry a selection-scoped context pane; the rail is shell-owned. */
+.pf-shell__body {
+  grid-area: body;
+  display: grid;
+  grid-template-columns: var(--pf-rail-w) minmax(0, 1fr) var(--pf-inspector-w);
+  min-height: 0;
+  min-width: 0;
+}
+
+:root[data-inspector="closed"] .pf-shell__body {
+  grid-template-columns: var(--pf-rail-w) minmax(0, 1fr);
+}
+:root[data-inspector="closed"] .pf-inspector { display: none; }
+
+@media (max-width: 1280px) {
+  .pf-shell__body { grid-template-columns: var(--pf-rail-w) minmax(0, 1fr); }
+  .pf-inspector { display: none; }
+  [data-testid="inspector-toggle"] { display: none; }
+}
+
+.pf-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  min-height: var(--pf-header-h);
+  background: var(--pf-bg);
+  border-bottom: 1px solid var(--pf-border);
+  overflow: hidden;
+}
+
+.pf-header__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--pf-fg);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.pf-brand__mark { color: var(--pf-cyan); font-size: var(--pf-fs-body); line-height: 1; }
+.pf-brand__name { font-size: var(--pf-fs-data); letter-spacing: 0.02em; }
+.pf-brand__version {
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.02em;
+  color: var(--pf-dim);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  padding: 0 4px;
+}
+
+/* The breadcrumb is the only place the shell states where you are in one
+ * line: app / surface · sub. */
+.pf-crumb {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+}
+/* C-03: the separator is text, so it takes the tertiary text token (>=4.5:1 in
+ * both themes) rather than --pf-border-strong, which measured 2.37:1 on the
+ * light header. */
+.pf-crumb__sep { color: var(--pf-dim); }
+.pf-crumb__here { color: var(--pf-fg); }
+
+/* Centre context facts: label above value, no boxes, no pills. */
+.pf-context {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  margin-left: 10px;
+  min-width: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.pf-context__cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  line-height: 1.15;
+}
+.pf-context__label {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  white-space: nowrap;
+}
+.pf-context__value {
+  font-size: var(--pf-fs-data);
+  color: var(--pf-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-context__cell[data-tone="ok"] .pf-context__value { color: var(--pf-ok); }
+.pf-context__cell[data-tone="warn"] .pf-context__value { color: var(--pf-warn); }
+.pf-context__cell[data-tone="fail"] .pf-context__value { color: var(--pf-danger); }
+.pf-context__cell[data-tone="teal"] .pf-context__value { color: var(--pf-teal); }
+
+.pf-header__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.pf-header__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  padding: 0 6px;
+  border: 0;
+  border-left: 1px solid var(--pf-border);
+  border-radius: 0;
+  background: transparent;
+  white-space: nowrap;
+  align-self: stretch;
+}
+
+.pf-header__state-text { font-weight: 600; }
+.pf-header__updated { color: var(--pf-dim); font-family: var(--pf-mono); font-size: var(--pf-fs-micro); }
+.pf-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-dim);
+  flex: 0 0 auto;
+}
+.pf-dot[data-state="live"] { background: var(--pf-ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-ok) 18%, transparent); }
+.pf-dot[data-state="polling"] { background: var(--pf-amber); }
+.pf-dot[data-state="offline"] { background: var(--pf-danger); }
+.pf-dot[data-state="unknown"] { background: var(--pf-dim); }
+
+/* Header shortcuts are text, not a second navigation. */
+.pf-shortcuts { display: inline-flex; align-items: center; gap: 2px; }
+.pf-shortcut {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: var(--pf-fs-micro);
+  padding: 3px 6px;
+  min-height: 24px;
+  box-sizing: border-box;
+  border-radius: var(--pf-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pf-shortcut:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+.pf-shortcut[data-active="true"] { color: var(--pf-cyan); border-color: var(--pf-border); background: var(--pf-panel); }
+
+/* Part 362 §362.4.2 — the rail is the full navigation. */
+.pf-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: var(--pf-panel);
+  border-right: 1px solid var(--pf-border);
+  overflow: hidden;
+}
+.pf-rail__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 8px 6px;
+  scrollbar-width: thin;
+}
+.pf-rail__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 5px;
+  padding: 0 4px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+}
+.pf-rail__label span { letter-spacing: 0; text-transform: none; font-size: var(--pf-fs-micro); }
+.pf-rail__rule { margin: 8px 0; border: 0; border-top: 1px solid var(--pf-border); }
+.pf-rail__foot {
+  flex: 0 0 auto;
+  padding: 6px 10px 8px;
+  border-top: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.pf-rail__foot b { color: var(--pf-muted); font-weight: 500; }
+
+.pf-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pf-nav__item {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num label badge"
+    ". hint hint";
+  gap: 0 6px;
+  align-items: baseline;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: var(--pf-fs-body);
+  line-height: 1.35;
+  padding: 4px 6px;
+  min-height: 24px;
+  border-radius: var(--pf-radius-sm);
+  cursor: pointer;
+  transition: background var(--pf-dur) var(--pf-ease), color var(--pf-dur) var(--pf-ease);
+}
+
+.pf-nav__item:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+
+.pf-nav__item[data-active="true"],
+.pf-nav__item[aria-current="page"] {
+  background: var(--pf-panel);
+  color: var(--pf-fg);
+  border-color: var(--pf-border);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--pf-cyan);
+}
+
+.pf-nav__num {
+  grid-area: num;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  font-variant-numeric: tabular-nums;
+}
+.pf-nav__item[data-active="true"] .pf-nav__num { color: var(--pf-cyan); }
+.pf-nav__label { grid-area: label; color: inherit; }
+.pf-nav__hint {
+  grid-area: hint;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-nav__badge { grid-area: badge; font-size: var(--pf-fs-micro); color: var(--pf-dim); }
+.pf-nav__badge[data-tone="warn"] { color: var(--pf-warn); }
+.pf-nav__badge[data-tone="fail"] { color: var(--pf-danger); }
+.pf-nav__badge[data-tone="ok"] { color: var(--pf-ok); }
+
+.pf-nav__item:focus-visible { outline-offset: 1px; }
+
+.pf-nav__item--ghost { margin-left: 0; color: var(--pf-dim); display: inline-flex; grid-template-columns: none; grid-template-areas: none; }
+
+/* Rail facts: one label left, one value right, one hairline per row. This is
+ * the dense replacement for a row of stat pills. */
+.pf-facts { display: flex; flex-direction: column; margin: 0; border-top: 1px solid var(--pf-border); }
+.pf-fact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 1px 4px;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  line-height: 1.65;
+}
+.pf-fact__key { color: var(--pf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-fact__value { color: var(--pf-fg); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.pf-fact[data-tone="ok"] .pf-fact__value { color: var(--pf-ok); }
+.pf-fact[data-tone="warn"] .pf-fact__value { color: var(--pf-warn); }
+.pf-fact[data-tone="fail"] .pf-fact__value { color: var(--pf-danger); }
+.pf-fact[data-tone="teal"] .pf-fact__value { color: var(--pf-teal); }
+
+.pf-surface-host {
+  grid-area: auto;
+  overflow: auto;
+  padding: 10px 12px 30px;
+  min-height: 0;
+  min-width: 0;
+  background: var(--pf-bg);
+  scrollbar-width: thin;
+}
+
+/* -------------------------------------------------------------- primitives */
+.pf-btn {
+  appearance: none;
+  font: inherit;
+  font-size: var(--pf-fs-control);
+  line-height: 1.2;
+  padding: 4px 8px;
+  min-height: 24px;
+  box-sizing: border-box;
+  border-radius: var(--pf-radius-sm);
+  border: 1px solid var(--pf-border-strong);
+  background: var(--pf-panel);
+  color: var(--pf-fg);
+  cursor: pointer;
+  transition: background var(--pf-dur) var(--pf-ease), border-color var(--pf-dur) var(--pf-ease);
+}
+
+.pf-btn:hover:not([disabled]):not([aria-disabled="true"]) { background: var(--pf-bg-hover); border-color: var(--pf-cyan); color: var(--pf-cyan); }
+
+.pf-btn:active:not([disabled]):not([aria-disabled="true"]) {
+  background: var(--pf-bg-sunken);
+  border-color: var(--pf-cyan);
+}
+
+.pf-btn[disabled],
+.pf-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+
+.pf-btn[aria-busy="true"],
+.pf-btn[aria-busy="true"][disabled],
+.pf-btn[aria-busy="true"][aria-disabled="true"] { cursor: progress; }
+.pf-btn[aria-busy="true"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.4em;
+  vertical-align: -0.08em;
+  border: 1px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pf-spin 0.8s linear infinite;
+}
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+
+/* Primary is an outlined blue action, not a filled slab: the reference console
+ * keeps the background dark so three actions in a row do not become three
+ * competing blocks of colour. */
+.pf-btn--primary {
+  background: color-mix(in srgb, var(--pf-cyan) 12%, transparent);
+  border-color: var(--pf-cyan);
+  color: var(--pf-cyan);
+  font-weight: 600;
+}
+
+.pf-btn--primary:hover:not([disabled]):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--pf-cyan) 20%, transparent);
+  color: var(--pf-fg);
+}
+
+.pf-btn--danger {
+  background: color-mix(in srgb, var(--pf-danger) 8%, transparent);
+  border-color: color-mix(in srgb, var(--pf-danger) 70%, transparent);
+  color: var(--pf-danger);
+}
+.pf-btn--danger:hover:not([disabled]):not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--pf-danger) 18%, transparent);
+  border-color: var(--pf-danger);
+  color: var(--pf-fg);
+}
+
+.pf-btn--ghost { background: transparent; border-color: transparent; color: var(--pf-muted); }
+.pf-btn--ghost:hover:not([disabled]):not([aria-disabled="true"]) { background: var(--pf-bg-hover); color: var(--pf-fg); }
+
+/* Lower-left progress dock — page/view context always, measured progress only
+ * from real payloads. It lives in the rail below the scroll area and above the
+ * existing footer so the footer keeps its route and version lines. */
+.pf-progress-dock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 10px 7px;
+  border-top: 1px solid var(--pf-border);
+  background: var(--pf-bg-raised);
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  line-height: 1.35;
+}
+.pf-progress-dock[data-state="live"] { border-top-color: var(--pf-cyan); }
+.pf-progress-dock__head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.pf-progress-dock__spinner {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border: 1px solid var(--pf-border-strong);
+  border-top-color: var(--pf-cyan);
+  border-radius: 50%;
+  animation: pf-spin 0.8s linear infinite;
+}
+.pf-progress-dock__dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--pf-dim);
+}
+.pf-progress-dock[data-state="live"] .pf-progress-dock__dot { background: var(--pf-cyan); }
+.pf-progress-dock[data-state="ok"] .pf-progress-dock__dot { background: var(--pf-ok); }
+.pf-progress-dock[data-state="warn"] .pf-progress-dock__dot { background: var(--pf-warn); }
+.pf-progress-dock[data-state="fail"] .pf-progress-dock__dot { background: var(--pf-danger); }
+.pf-progress-dock__context {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pf-fg);
+  font-size: var(--pf-fs-micro);
+}
+.pf-progress-dock__state {
+  margin-left: auto;
+  flex: 0 0 auto;
+  max-width: 52%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+.pf-progress-dock__state[data-tone="live"] { color: var(--pf-cyan); }
+.pf-progress-dock__state[data-tone="ok"] { color: var(--pf-ok); }
+.pf-progress-dock__state[data-tone="warn"] { color: var(--pf-warn); }
+.pf-progress-dock__state[data-tone="fail"] { color: var(--pf-danger); }
+.pf-progress-dock__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+}
+.pf-progress-dock__count {
+  flex: 0 0 auto;
+  color: var(--pf-fg);
+  font-size: var(--pf-fs-data);
+  font-variant-numeric: tabular-nums;
+}
+.pf-progress-dock__stage {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+}
+.pf-progress-dock__elapsed {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--pf-dim);
+  font-size: var(--pf-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+.pf-progress-dock__track {
+  position: relative;
+  height: 4px;
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  overflow: hidden;
+}
+.pf-progress-dock__segments {
+  display: flex;
+  gap: 1px;
+  height: 100%;
+}
+.pf-progress-dock__segment {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-border);
+  transition: background var(--pf-dur) var(--pf-ease);
+}
+.pf-progress-dock__segment[data-kind="done"] { background: var(--pf-ok); }
+.pf-progress-dock__segment[data-kind="running"] {
+  background: var(--pf-cyan);
+  animation: pf-run-pulse 1.4s ease-in-out infinite;
+}
+.pf-progress-dock__segment[data-kind="failed"] { background: var(--pf-danger); }
+.pf-progress-dock__segment[data-kind="stopped"] { background: var(--pf-warn); }
+.pf-progress-dock__segment[data-kind="pending"] { background: var(--pf-border); }
+.pf-progress-dock__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--pf-cyan);
+}
+
+/* Every control declares both halves of its contrast pair. `option` is not
+ * optional: WebKit and GTK paint the popup list with the platform palette when
+ * it is absent, which is how white-on-white dropdowns happen. */
+.pf-input,
+.pf-select,
+.pf-textarea {
+  font: inherit;
+  font-size: var(--pf-fs-control);
+  line-height: 1.35;
+  color: var(--pf-fg);
+  background: var(--pf-bg-sunken);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+  padding: 3px 6px;
+  min-height: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] .pf-input,
+:root[data-theme="light"] .pf-select,
+:root[data-theme="light"] .pf-textarea { color-scheme: light; }
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: var(--pf-fg);
+  background: var(--pf-bg-sunken);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+}
+
+select option,
+select optgroup {
+  background: var(--pf-bg-raised);
+  color: var(--pf-fg);
+}
+
+select option:checked,
+select option:hover {
+  background: var(--pf-bg-hover);
+  color: var(--pf-fg);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+select:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--pf-fg);
+  -webkit-box-shadow: 0 0 0 1000px var(--pf-bg-sunken) inset;
+  caret-color: var(--pf-fg);
+  transition: background-color 9999s ease-out 0s;
+}
+
+input::placeholder,
+textarea::placeholder { color: var(--pf-dim); opacity: 1; }
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--pf-cyan);
+  width: 12px;
+  height: 12px;
+  min-height: 0;
+  border: 1px solid var(--pf-border-strong);
+}
+
+.pf-select { min-height: 24px; }
+
+.pf-input:focus-visible,
+.pf-select:focus-visible,
+.pf-textarea:focus-visible { border-color: var(--pf-cyan); }
+
+.pf-textarea { min-height: 78px; resize: vertical; line-height: var(--pf-lh-body); padding: 4px 6px; }
+.pf-input--narrow { max-width: 260px; }
+.pf-select--narrow { max-width: 420px; }
+
+/* Part 362 §362.5.4 — a field can carry its own health. The ring is drawn
+ * inside so the control never changes size when its state changes. */
+.pf-input[data-health],
+.pf-select[data-health],
+.pf-textarea[data-health] {
+  box-shadow: inset 0 0 0 1px var(--pf-border-strong);
+}
+.pf-input[data-health="ok"],
+.pf-select[data-health="ok"],
+.pf-textarea[data-health="ok"] {
+  border-color: color-mix(in srgb, var(--pf-ok) 70%, var(--pf-border-strong));
+  background: color-mix(in srgb, var(--pf-ok) 7%, var(--pf-bg-sunken));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pf-ok) 50%, transparent);
+}
+.pf-input[data-health="warn"],
+.pf-select[data-health="warn"],
+.pf-textarea[data-health="warn"] {
+  border-color: color-mix(in srgb, var(--pf-warn) 55%, var(--pf-border-strong));
+  background: color-mix(in srgb, var(--pf-warn) 7%, var(--pf-bg-sunken));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pf-warn) 42%, transparent);
+}
+.pf-input[data-health="fail"],
+.pf-select[data-health="fail"],
+.pf-textarea[data-health="fail"] {
+  border-color: color-mix(in srgb, var(--pf-danger) 70%, var(--pf-border-strong));
+  background: color-mix(in srgb, var(--pf-danger) 8%, var(--pf-bg-sunken));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pf-danger) 55%, transparent);
+}
+.pf-input[data-health="unknown"],
+.pf-select[data-health="unknown"],
+.pf-textarea[data-health="unknown"] { border-style: dashed; }
+
+.pf-field { display: flex; flex-direction: column; gap: 2px; margin-bottom: var(--pf-gap); min-width: 0; }
+.pf-field__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 600;
+}
+.pf-field__state { font-size: var(--pf-fs-micro); letter-spacing: 0.04em; color: var(--pf-dim); white-space: nowrap; }
+.pf-field__state[data-health="ok"] { color: var(--pf-ok); }
+.pf-field__state[data-health="warn"] { color: var(--pf-warn); }
+.pf-field__state[data-health="fail"] { color: var(--pf-danger); }
+.pf-field__hint { font-size: var(--pf-fs-micro); color: var(--pf-dim); line-height: 1.4; }
+.pf-field__error { font-size: var(--pf-fs-micro); color: var(--pf-danger); line-height: 1.4; }
+.pf-field[data-health="fail"] .pf-field__label { color: var(--pf-danger); }
+.pf-field[data-health="warn"] .pf-field__label { color: var(--pf-warn); }
+/* A field inside a grid is spaced by the grid, not by its own bottom margin. */
+.pf-grid > .pf-field { margin-bottom: 0; }
+
+.pf-card {
+  background: var(--pf-bg-raised);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: var(--pf-pad);
+}
+
+.pf-card + .pf-card { margin-top: var(--pf-gap); }
+.pf-card--simple { max-width: 880px; }
+.pf-card--wide { width: 100%; max-width: 1180px; margin-inline: auto; }
+
+.pf-card__title {
+  font-size: var(--pf-fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.pf-toolbar { align-items: flex-start; }
+.pf-toolbar__fields { flex: 1 1 auto; min-width: 0; }
+.pf-toolbar__fields .pf-input { width: min(360px, 100%); flex: 0 1 360px; }
+.pf-toolbar__fields .pf-select { width: auto; min-width: 160px; flex: 0 0 auto; }
+.pf-card__meta { font-size: var(--pf-fs-micro); color: var(--pf-dim); }
+
+.pf-stack { display: flex; flex-direction: column; gap: var(--pf-gap); }
+.pf-row { display: flex; align-items: center; gap: var(--pf-gap); flex-wrap: wrap; }
+.pf-row--between { justify-content: space-between; }
+.pf-grid { display: grid; gap: var(--pf-gap); }
+.pf-grid > *, .pf-stack > * { min-width: 0; }
+.pf-grid--2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pf-grid--top { align-items: start; }
+.pf-grid--split { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); align-items: start; }
+@media (max-width: 1180px) {
+  .pf-grid--split { grid-template-columns: minmax(0, 1fr); }
+}
+.pf-grid--3 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.pf-grid--4 { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+
+/* Part 362 §362.5.3 — a status word with colour, not a boxed badge: no
+ * frame, no fill, no shout. The word is always present and the tone lives only
+ * on the text colour. */
+.pf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--pf-fs-micro);
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--pf-muted);
+  white-space: nowrap;
+}
+
+.pf-badge--ok { color: var(--pf-ok); }
+.pf-badge--warn { color: var(--pf-warn); }
+.pf-badge--danger { color: var(--pf-danger); }
+.pf-badge--info { color: var(--pf-cyan); }
+.pf-badge--muted { color: var(--pf-dim); }
+.pf-badge--accent { color: var(--pf-violet); }
+
+.pf-kpi { display: flex; flex-direction: column; gap: 0; }
+.pf-kpi__value {
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.pf-kpi__label {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  font-weight: 600;
+}
+.pf-kpi__sub { font-size: var(--pf-fs-micro); color: var(--pf-muted); }
+
+/* ------------------------------------------------------------------ tables */
+.pf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--pf-fs-data);
+  line-height: 1.35;
+}
+
+.pf-table th,
+.pf-table td {
+  text-align: left;
+  padding: 2px 8px;
+  border-bottom: 1px solid var(--pf-border);
+  height: var(--pf-row);
+  vertical-align: middle;
+  /* A dense operator table keeps a row one line. The scroll container takes
+   * the overflow; stacking cells is what makes a narrow window look broken. */
+  white-space: nowrap;
+}
+
+.pf-table th {
+  font-size: var(--pf-fs-micro);
+  font-weight: 600;
+  color: var(--pf-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  position: sticky;
+  top: 0;
+  height: 20px;
+  background: var(--pf-bg);
+  border-bottom: 1px solid var(--pf-border-strong);
+  z-index: 1;
+}
+
+.pf-table tbody tr:hover { background: var(--pf-bg-hover); }
+.pf-table tbody tr[data-selected="true"] { background: var(--pf-bg-raised); }
+.pf-table td.pf-num {
+  display: table-cell;
+  text-align: right;
+  font-family: var(--pf-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A row with a purpose uses the two-line first cell from the reference
+ * console: name at body size, purpose at micro size and muted. */
+.pf-cell__name { display: block; color: var(--pf-fg); }
+.pf-cell__sub {
+  display: block;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60ch;
+}
+.pf-cell__code {
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Workbench and dashboard tables: one more row per screen without shrinking
+ * prose. The dense variant is opt-in so forms and simple pages stay quiet. */
+.pf-table--dense { line-height: 1.3; }
+.pf-table--dense th,
+.pf-table--dense td { padding: 1px 6px; height: var(--pf-row-compact); }
+/* The header is the widest thing in a narrow numeric column (DURATION, CHECKS),
+ * so its tracking is the first place to buy width back before a column is
+ * removed or a value is hidden. */
+.pf-table--dense th { letter-spacing: 0.05em; }
+.pf-table--dense th { height: 18px; }
+
+/* Compact inspector grammar: label left, value right, one rule per fact. */
+.pf-kv { display: flex; flex-direction: column; margin: 0; border-top: 1px solid var(--pf-border); }
+.pf-kv__row {
+  display: grid;
+  grid-template-columns: minmax(74px, 40%) minmax(0, 1fr);
+  gap: var(--pf-space-2);
+  align-items: baseline;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+}
+.pf-kv__key {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  font-weight: 600;
+}
+.pf-kv__value {
+  margin: 0;
+  text-align: right;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-data);
+  color: var(--pf-fg);
+  overflow-wrap: anywhere;
+}
+.pf-kv__footer { margin: 5px 0 0; font-size: var(--pf-fs-micro); color: var(--pf-dim); line-height: 1.5; }
+
+.pf-table-scroll {
+  overflow: auto;
+  max-height: 60vh;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  scrollbar-width: thin;
+}
+
+/* ------------------------------------------------------------ empty states */
+.pf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 32px 20px;
+  color: var(--pf-dim);
+  text-align: center;
+  border: 1px dashed var(--pf-border);
+  border-radius: var(--pf-radius);
+}
+
+.pf-empty__title { font-weight: 600; color: var(--pf-muted); }
+
+/* ------------------------------------------------------------------ drawer */
+.pf-drawer__backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 16, 0.62);
+  z-index: 90;
+}
+
+.pf-drawer__backdrop[hidden],
+.pf-drawer[hidden] { display: none; }
+
+.pf-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(680px, 92vw);
+  background: var(--pf-bg-raised);
+  border-left: 1px solid var(--pf-border-strong);
+  z-index: 91;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pf-gap-lg);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.pf-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf-gap);
+  margin-bottom: var(--pf-gap);
+}
+
+.pf-drawer__title { margin: 0; font-size: var(--pf-fs-display); }
+
+.pf-drawer__columns {
+  display: grid;
+  grid-template-columns: minmax(140px, 30%) 1fr;
+  gap: var(--pf-gap-lg);
+  min-height: 0;
+}
+
+.pf-drawer__nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.pf-drawer__topic {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: var(--pf-fs-body);
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--pf-radius-sm);
+  background: transparent;
+  color: var(--pf-muted);
+  cursor: pointer;
+}
+
+.pf-drawer__topic:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+
+.pf-drawer__topic[aria-selected="true"] {
+  background: var(--pf-bg-sunken);
+  color: var(--pf-cyan);
+  border-color: var(--pf-border-strong);
+  font-weight: 600;
+}
+
+.pf-drawer__body { min-width: 0; }
+.pf-drawer__heading { margin-top: 0; }
+.pf-drawer__ref { font-size: var(--pf-fs-data); color: var(--pf-dim); margin-top: var(--pf-gap); }
+
+/* ------------------------------------------------------------ status bar */
+.pf-statusbar__runtime { margin-left: auto; font-size: var(--pf-fs-micro);
+  color: var(--pf-muted); border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm); padding: 0 8px; white-space: nowrap;
+  cursor: default; }
+.pf-statusbar__runtime[hidden] { display: none; }
+.pf-statusbar {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  min-height: var(--pf-status-h);
+  background: var(--pf-panel);
+  border-top: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  font-family: var(--pf-mono);
+  color: var(--pf-dim);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.pf-statusbar__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-statusbar__cell[data-warn="true"] { color: var(--pf-warn); }
+.pf-statusbar__cell[data-ok="false"] { color: var(--pf-warn); }
+.pf-statusbar__cell[data-connection="offline"] { color: var(--pf-danger); }
+.pf-statusbar__cell[data-connection="live"] { color: var(--pf-ok); }
+.pf-statusbar__cell[data-connection="polling"] { color: var(--pf-amber); }
+.pf-statusbar__cell--live { color: var(--pf-muted); margin-left: auto; }
+/* A flex rule outranks the UA [hidden] rule; without this the conditional
+   providers chip would never disappear. */
+.pf-statusbar__cell[hidden] { display: none; }
+a.pf-statusbar__cell { color: inherit; text-decoration: none; }
+a.pf-statusbar__cell:hover,
+a.pf-statusbar__cell:focus-visible { text-decoration: underline; }
+
+/* ------------------------------------------------------------ error card */
+.pf-error {
+  border: 1px solid var(--pf-danger);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg-raised);
+  padding: var(--pf-gap-lg);
+  max-width: 760px;
+}
+
+.pf-error__title { color: var(--pf-danger); margin-top: 0; }
+.pf-error__where { font-family: var(--pf-mono); font-size: var(--pf-fs-data); color: var(--pf-dim); }
+.pf-error__message { font-family: var(--pf-mono); font-size: var(--pf-fs-data); white-space: pre-wrap; }
+.pf-error__actions { display: flex; gap: var(--pf-gap); margin: var(--pf-gap) 0; }
+.pf-error__detail summary { cursor: pointer; color: var(--pf-muted); font-size: var(--pf-fs-data); }
+
+.pf-error__stack {
+  background: var(--pf-bg-sunken);
+  border-radius: var(--pf-radius-sm);
+  padding: var(--pf-gap);
+  overflow: auto;
+  max-height: 260px;
+  font-size: var(--pf-fs-data);
+  color: var(--pf-muted);
+}
+
+.pf-boot-error {
+  max-width: 720px;
+  margin: 64px auto;
+  padding: 24px;
+  border: 1px solid var(--pf-danger);
+  border-radius: var(--pf-radius);
+  font-family: var(--pf-mono);
+}
+
+.pf-boot-error h1 { color: var(--pf-danger); font-size: var(--pf-fs-display); }
+
+/* ------------------------------------------------------------- utilities */
+.pf-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pf-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--pf-cyan);
+  /* C-03: #0B0B14 on the light accent was 3.17:1. The page token is the
+   * inverse of the accent in both themes, so dark text on the dark-theme
+   * accent and near-white text on the light-theme accent both pass AA
+   * (7.53:1 and 5.72:1) without introducing a second ramp. */
+  color: var(--pf-bg);
+  padding: 10px 16px;
+  border-radius: 0 0 var(--pf-radius) 0;
+  font-weight: 600;
+}
+
+.pf-skip-link:focus { left: 0; }
+
+.pf-muted { color: var(--pf-muted); }
+.pf-dim { color: var(--pf-dim); }
+.pf-mono { font-family: var(--pf-mono); }
+/* A cell whose content is prose or a list of tokens, not a figure: it wraps
+ * instead of widening the table past its pane (Part 375). Measured on the
+ * Settings → Appearance pair, whose value columns alone overflowed a 270 px
+ * pane by 442 px and 130 px with the table's default nowrap. */
+.pf-table td.pf-wrap, .pf-table th.pf-wrap { white-space: normal; overflow-wrap: anywhere; }
+.pf-nowrap { white-space: nowrap; }
+.pf-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-num {
+  display: inline-block;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* A number that carries a verdict: the runs list shows `0/4` beside a status it
+   contradicts, and the colour is what makes the contradiction visible without a
+   second badge in a dense row. */
+.pf-num[data-tone="ok"] { color: var(--pf-ok); }
+.pf-num[data-tone="warn"] { color: var(--pf-warn); }
+.pf-num[data-tone="fail"] { color: var(--pf-danger); }
+
+/* The one-word verdict on a run's deliverable. It uses the same colour
+   language as .pf-num because it answers the same kind of question: a
+   placeholder is not a result, so it reads in the danger colour. */
+.pf-outcome { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: var(--pf-fs-body); }
+/* Why it stopped sits under the outcome word (Part 373). 22ch keeps the column
+ * inside its share at 1440 px; the whole sentence is the title. */
+/* The why-line is capped at 22ch, but a cap without clipping is not a cap: the
+ * text kept painting past the column and over the next cell. It truncates with
+ * an ellipsis now, and the full sentence is the span's title. */
+.pf-outcome__why { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }
+
+/* A sub-line inside a dense cell obeys the cell, not the table: without
+ * clipping it painted past its column and collided with the next one. The
+ * full value stays in the node's title. */
+.pf-table--dense .pf-cell__sub:not(.pf-runs-step) {
+  display: block;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-outcome[data-tone="ok"] { color: var(--pf-ok); }
+.pf-outcome[data-tone="warn"] { color: var(--pf-warn); }
+.pf-outcome[data-tone="fail"] { color: var(--pf-danger); }
+.pf-outcome[data-tone="muted"] { color: var(--pf-dim); }
+
+/* The runs list has one line for "where is it"; at a 1440 px window that line
+   is what pushes Cost off the right edge. Clipped with the full text as its
+   title, so nothing is lost and no column is removed. */
+.pf-runs-step {
+  display: block;
+  max-width: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-progress {
+  height: 3px;
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  overflow: hidden;
+}
+
+.pf-progress__bar { height: 100%; background: var(--pf-cyan); transition: width var(--pf-dur) var(--pf-ease); }
+.pf-progress__bar[data-over="true"] { background: var(--pf-warn); }
+.pf-progress__bar[data-over="full"] { background: var(--pf-danger); }
+
+.pf-surface-host[data-autofocus] { outline: none; }
+
+/* ---------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* In-app override, because a user may not control the OS setting. */
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1200px) {
+  .pf-header { gap: var(--pf-gap); }
+  .pf-header__updated { display: none; }
+  .pf-nav__item { padding: 4px 5px; }
+}
+
+@media (max-width: 1060px) {
+  .pf-header { gap: 6px; padding: 0 6px; }
+  .pf-header__brand { flex: 0 0 auto; }
+  .pf-header__right { order: 2; margin-left: auto; }
+}
+
+@media (max-width: 860px) {
+  .pf-header { gap: 6px; padding: 0 6px; }
+  .pf-header__brand { flex: 0 0 auto; }
+  .pf-header__right { order: 2; margin-left: auto; }
+  .pf-header__updated { display: none; }
+  .pf-surface-host { padding: 8px; }
+  .pf-drawer__columns { grid-template-columns: 1fr; }
+  .pf-drawer { width: 100vw; }
+  .pf-statusbar { gap: 8px; }
+  .pf-statusbar__cell--live { display: none; }
+  .pf-page__updated { margin-left: 0; }
+  .pf-chart__row { grid-template-columns: minmax(72px, 30%) 1fr auto; }
+}
+
+@media (max-width: 560px) {
+  .pf-nav__item { padding: 3px 5px; font-size: var(--pf-fs-body); }
+  .pf-grid--2,
+  .pf-grid--3,
+  .pf-grid--4 { grid-template-columns: 1fr; }
+  .pf-statusbar { overflow-x: auto; }
+  /* The status bar keeps its highest-value cells on a phone: route, queue,
+   * spend and the agent pool. Persistence and connection are repeated by the
+   * header; leaving them in produces a clipped line that hides the rest. */
+  .pf-statusbar__cell[data-cell="persistence"],
+  .pf-statusbar__cell[data-cell="connection"],
+  .pf-statusbar__cell[data-cell="mode"] { display: none; }
+  .pf-page__head { gap: 6px; }
+  .pf-page__updated { font-size: var(--pf-fs-micro); }
+}
+
+/* ------------------------------------------------------------------ print */
+@media print {
+  .pf-header,
+  .pf-statusbar,
+  .pf-nav,
+  .pf-drawer,
+  .pf-drawer__backdrop,
+  .pf-skip-link { display: none !important; }
+
+  .pf-shell { display: block; height: auto; overflow: visible; }
+  .pf-surface-host { overflow: visible; padding: 0; }
+
+  body { background: #FFFFFF; color: #000000; }
+  .pf-card,
+  .pf-table-scroll { border-color: #999999; }
+  a { color: #000000; text-decoration: underline; }
+}
+
+/* ------------------------------------------------- surface workbench */
+/* Scope | Focus | Context. The header is still the only global navigation and
+ * the surface host is still the only scroll container. The context pane is
+ * selection-scoped; it is not a permanent app-wide inspector. */
+.pf-workbench {
+  display: grid;
+  grid-template-columns: minmax(190px, 232px) minmax(0, 1fr) minmax(260px, var(--pf-inspector-w));
+  gap: var(--pf-gap-lg);
+  align-items: start;
+}
+.pf-workbench__scope,
+.pf-workbench__context {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-width: 0;
+  max-height: calc(100vh - var(--pf-header-h) - var(--pf-status-h) - 18px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.pf-workbench__focus { min-width: 0; }
+.pf-workbench--two { grid-template-columns: minmax(190px, 232px) minmax(0, 1fr); }
+
+.pf-pane {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-panel);
+  padding: 8px 9px;
+  min-width: 0;
+}
+.pf-pane__title {
+  margin: 0 0 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 600;
+}
+.pf-pane__note {
+  margin: 0 0 5px;
+  font-size: var(--pf-fs-micro);
+  line-height: 1.5;
+  color: var(--pf-dim);
+}
+.pf-pane__rule {
+  margin: 6px 0;
+  border: 0;
+  border-top: 1px solid var(--pf-border);
+}
+.pf-scope .pf-toolbar,
+.pf-scope .pf-toolbar__fields {
+  flex-direction: column;
+  align-items: stretch;
+}
+.pf-scope .pf-input,
+.pf-scope .pf-select,
+.pf-scope .pf-field { width: 100%; max-width: none; }
+.pf-scope .pf-select { min-width: 0; }
+.pf-scope .pf-row { align-items: stretch; }
+.pf-scope .pf-filters { flex-direction: column; align-items: stretch; }
+.pf-scope .pf-filters .pf-input,
+.pf-scope .pf-filters .pf-select { width: 100%; min-width: 0; flex: none; }
+.pf-scope .pf-toolbar__fields { flex: none; }
+.pf-scope .pf-toolbar__fields .pf-input,
+.pf-scope .pf-toolbar__fields .pf-select {
+  width: 100%;
+  min-width: 0;
+  flex: none;
+  height: auto;
+}
+.pf-scope .pf-providers__tabs {
+  flex-direction: column;
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+.pf-scope .pf-tab {
+  width: 100%;
+  text-align: left;
+  border-bottom: 0;
+  border-left: 2px solid transparent;
+  border-radius: var(--pf-radius-sm);
+  padding: 6px 9px;
+}
+.pf-scope .pf-tab:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+.pf-scope .pf-tab--active {
+  background: var(--pf-bg-sunken);
+  border-left-color: var(--pf-cyan);
+  color: var(--pf-cyan);
+}
+.pf-context .pf-kv { border-top: 0; }
+.pf-context .pf-kv__row { padding: 5px 0; }
+
+@media (max-width: 1320px) {
+  .pf-workbench { grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); }
+  .pf-workbench__context {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+@media (max-width: 900px) {
+  .pf-workbench,
+  .pf-workbench--two { grid-template-columns: minmax(0, 1fr); }
+  .pf-workbench__scope,
+  .pf-workbench__context { position: static; }
+}
+
+/* ------------------------------------------------ Part 347 §347.3 regions */
+/* First-run orientation is an invitation, not a dashboard region. The left
+ * accent is the same cue the sibling mission-control "next action" line uses. */
+[data-region="overview-orientation"] { border-left: 2px solid var(--pf-cyan); }
+
+/* A region answers three questions in one order: what is this (header with a
+ * count), what does it affect (one purpose sentence), what can I do here
+ * (at most two actions). Part 362 §362.5 renders a region as a ruled section,
+ * not a card in a card: the hairline is the separation. */
+.pf-region {
+  border: 0;
+  border-top: 1px solid var(--pf-border);
+  border-radius: 0;
+  background: transparent;
+  padding: 7px 0 10px;
+}
+.pf-page > .pf-region:first-of-type { border-top: 0; padding-top: 0; }
+
+.pf-region__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--pf-space-2);
+  flex-wrap: wrap;
+  min-height: 18px;
+}
+.pf-region__head .pf-micro { color: var(--pf-muted); }
+
+/* The next-actions region carries a pulsing accent dot instead of an
+ * uppercase "NEXT" label; it has no tooltip and stops under reduced motion. */
+.pf-region__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-cyan);
+  animation: pf-step-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-region__dot { animation: none; }
+}
+:root[data-reduced-motion="true"] .pf-region__dot { animation: none; }
+
+.pf-region__count {
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-region__actions {
+  margin-left: auto;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.pf-purpose {
+  margin: 2px 0 8px;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  max-width: 92ch;
+  line-height: 1.5;
+}
+
+.pf-region__footer {
+  margin: 7px 0 0;
+  padding-top: 5px;
+  border-top: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------- page header */
+/* One pattern on every surface: a micro surface·sub label, the noun, one state
+ * word, and the time of the last measured read. */
+.pf-page { gap: 6px; }
+.pf-page__eyebrow {
+  display: block;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  margin-bottom: 1px;
+}
+.pf-page__head {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  flex-wrap: wrap;
+  min-height: 24px;
+}
+.pf-page__title {
+  margin: 0;
+  font-size: var(--pf-fs-display);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.pf-page__subtitle {
+  margin: 0;
+  font-size: var(--pf-fs-title);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--pf-muted);
+}
+.pf-page__actions { margin-left: auto; display: inline-flex; gap: 4px; }
+.pf-page__nav { display: inline-flex; align-items: center; min-width: 0; }
+.pf-page__nav .pf-subnav { border-bottom: 0; padding-bottom: 0; }
+.pf-page__nav .pf-subnav__more { margin-left: var(--pf-space-1); }
+.pf-page__updated {
+  margin-left: auto;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  white-space: nowrap;
+}
+.pf-page__actions + .pf-page__updated { margin-left: var(--pf-space-2); }
+.pf-page__purpose {
+  margin: 0;
+  color: var(--pf-muted);
+  font-size: var(--pf-fs-micro);
+  max-width: 92ch;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------- charts */
+/* A chart is a measured series with a table fallback next to it. It never
+ * carries the only copy of a fact and it is never canvas-only. */
+.pf-chart { display: flex; flex-direction: column; gap: 5px; }
+.pf-chart__row {
+  display: grid;
+  grid-template-columns: minmax(90px, 26%) 1fr auto;
+  align-items: center;
+  gap: var(--pf-space-2);
+}
+.pf-chart__label { font-size: var(--pf-fs-micro); color: var(--pf-muted); font-family: var(--pf-mono); }
+.pf-chart__track {
+  position: relative;
+  display: block;
+  height: 7px;
+  background: var(--pf-bg-sunken);
+  border-radius: var(--pf-radius-sm);
+  overflow: hidden;
+}
+.pf-chart__fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--pf-cyan);
+  border-radius: inherit;
+}
+.pf-chart__fill[data-state="ok"] { background: var(--pf-ok); }
+.pf-chart__fill[data-state="warn"] { background: var(--pf-warn); }
+.pf-chart__fill[data-state="fail"] { background: var(--pf-danger); }
+.pf-chart__fill[data-state="unknown"] { background: var(--pf-border-strong); }
+.pf-chart__value { font-family: var(--pf-mono); font-size: var(--pf-fs-micro); color: var(--pf-muted); white-space: nowrap; }
+
+/* ------------------------------------------------------------- timeline */
+.pf-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.pf-timeline__item {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  padding: 4px 0;
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-timeline__item:last-child { border-bottom: 0; }
+.pf-timeline__dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pf-border-strong); flex: 0 0 auto;
+}
+.pf-timeline__dot[data-state="completed"] { background: var(--pf-ok); }
+.pf-timeline__dot[data-state="active"] { background: var(--pf-cyan); }
+.pf-timeline__dot[data-state="failed"], .pf-timeline__dot[data-state="error"] { background: var(--pf-danger); }
+.pf-timeline__name { font-family: var(--pf-mono); font-size: var(--pf-fs-data); min-width: 160px; }
+.pf-output {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--pf-space-3);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  font-size: var(--pf-fs-data);
+  white-space: pre-wrap;
+}
+
+/* Micro-label: uppercase, tracked, never a sentence. */
+.pf-micro {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-ls-micro);
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  font-weight: 650;
+}
+
+/* ------------------------------------------- Part 349 §349.4 situation band */
+/* One region, eight cells, no card per cell and no nested scroll. Cell values
+ * are tabular so a ticking queue does not shimmer. Part 362 §362.5.1 adds the
+ * health top-border and the 6 % warn tint. */
+.pf-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  background: var(--pf-bg-sunken);
+}
+
+.pf-band__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 8px 5px;
+  border-right: 1px solid var(--pf-border);
+  border-top: 2px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.pf-band__cell:last-child { border-right: 0; }
+.pf-band__cell:hover { background: var(--pf-bg-hover); }
+.pf-band__cell:hover .pf-band__value,
+.pf-band__cell:focus-visible .pf-band__value { text-decoration: underline; }
+.pf-band__value {
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  /* A status word is longer than a number: `winner_selected` at display size
+     used to paint over the next cell. It wraps instead of overflowing — the size
+     stays the token's size and the cell keeps its own edge, where an ellipsis
+     would cut the one word that says what the run did. */
+  overflow-wrap: anywhere;
+}
+.pf-band__state { font-size: var(--pf-fs-micro); color: var(--pf-muted); line-height: 1.35; }
+.pf-band__cell[data-warn="true"] .pf-band__value { color: var(--pf-warn); }
+.pf-band__cell[data-tone="ok"] { border-top-color: var(--pf-ok); }
+.pf-band__cell[data-tone="warn"] { border-top-color: var(--pf-warn); background: color-mix(in srgb, var(--pf-warn) 6%, transparent); }
+.pf-band__cell[data-tone="fail"] { border-top-color: var(--pf-danger); background: color-mix(in srgb, var(--pf-danger) 6%, transparent); }
+.pf-band__cell[data-tone="ok"] .pf-band__value { color: var(--pf-fg); }
+.pf-band__cell[data-tone="ok"] .pf-band__state { color: var(--pf-ok); }
+.pf-band__cell[data-tone="fail"] .pf-band__value { color: var(--pf-danger); }
+.pf-band__cell[data-tone="warn"] .pf-band__value { color: var(--pf-warn); }
+.pf-band__note {
+  margin: 0;
+  padding: 5px 9px;
+  border-top: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-warn);
+}
+
+/* ------------------------------------------ Part 351 §351.3 review queue */
+/* The selection gutter is 24 px and is not a data column. */
+.pf-gutter { width: 24px; text-align: center; padding-left: 0; padding-right: 0; }
+.pf-table tr[data-selected="true"] { background: var(--pf-bg-sunken); }
+.pf-table tr[data-focused="true"] { outline: 1px solid var(--pf-cyan); outline-offset: -1px; }
+
+.pf-bulkbar {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  flex-wrap: wrap;
+  padding-top: var(--pf-space-2);
+}
+
+/* Two clicks, no modal: the count is named before it happens. */
+.pf-confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-2);
+  margin-left: auto;
+  color: var(--pf-warn);
+}
+
+/* ---------------------------------------- Part 349 §349.8 ingest stages */
+/* Three stages, all visible, state marked from the data. Not a tablist. */
+.pf-stage-strip {
+  display: flex;
+  gap: var(--pf-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.pf-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--pf-space-2) var(--pf-space-3);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  min-width: 180px;
+}
+
+.pf-stage[data-state="current"] { border-color: var(--pf-cyan); }
+/* The active step is marked by a quiet pulsing dot inside the chip; no
+ * "next" word and no tooltip. */
+.pf-stage[data-state="current"]::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-cyan);
+  animation: pf-step-pulse 1.4s ease-in-out infinite;
+}
+@keyframes pf-step-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-stage[data-state="current"]::before { animation: none; }
+}
+:root[data-reduced-motion="true"] .pf-stage[data-state="current"]::before { animation: none; }
+.pf-stage[data-state="done"] { color: var(--pf-muted); }
+.pf-stage__num { color: var(--pf-cyan); }
+.pf-stage__label {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-ls-micro);
+  text-transform: uppercase;
+  color: var(--pf-dim);
+}
+.pf-stage__hint { font-size: var(--pf-fs-data); color: var(--pf-dim); }
+
+/* -------------------------------- surface-local sub-views */
+/* A segmented control, not a second navigation. The primary views stay on
+ * the first paint; the rest are one disclosure away. */
+.pf-subnav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+/* The tab set owns only tabs (C-01); the overflow disclosure is a sibling. */
+.pf-subnav__tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.pf-subnav .pf-tab { padding: 4px 9px; font-size: var(--pf-fs-data); }
+
+.pf-subnav-more { position: relative; margin-left: auto; }
+
+.pf-subnav__more {
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--pf-radius-sm);
+}
+.pf-subnav__more::-webkit-details-marker { display: none; }
+.pf-subnav__more:hover { color: var(--pf-fg); background: var(--pf-bg-hover); }
+.pf-subnav-more[open] .pf-subnav__more {
+  color: var(--pf-cyan);
+  border-color: var(--pf-border-strong);
+  background: var(--pf-bg-sunken);
+}
+
+.pf-subnav__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  min-width: 176px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--pf-bg-raised);
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.pf-subnav__menu .pf-tab {
+  width: 100%;
+  text-align: left;
+  border-bottom: 0;
+  border-radius: var(--pf-radius-sm);
+  padding: 5px 9px;
+}
+.pf-subnav__menu .pf-tab:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+
+/* -------------------------------------------- Part 352 providers section */
+/* Three views behind one tab control; the tabs are a surface-local control,
+ * not a second navigation. */
+.pf-providers__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  border-bottom: 1px solid var(--pf-border);
+  margin-bottom: var(--pf-space-3);
+}
+
+.pf-tab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--pf-dim);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: var(--pf-fs-data);
+  cursor: pointer;
+}
+
+.pf-tab--active { color: var(--pf-text); border-bottom-color: var(--pf-cyan); }
+
+.pf-providers__state[data-warn="true"] { color: var(--pf-warn); }
+.pf-providers__state[data-result="fail"] { color: var(--pf-danger); }
+.pf-providers__state[data-result="warn"] { color: var(--pf-warn); }
+.pf-providers__state[data-result="unknown"] { color: var(--pf-dim); }
+
+.pf-providers__editor td { background: var(--pf-bg-sunken); }
+
+.pf-code {
+  display: block;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-data);
+  background: var(--pf-bg-sunken);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: var(--pf-space-2) var(--pf-space-3);
+  overflow-x: auto;
+}
+
+/* A notice is a sentence with a link, never a red dot with a tooltip. */
+.pf-notice { font-size: var(--pf-fs-data); color: var(--pf-warn); }
+.pf-notice[data-kind="blocking"] { color: var(--pf-danger); }
+
+/* Provenance is part of the value: five permitted kinds, no others, shown as
+ * a colour-only word rather than a boxed tag. */
+.pf-prov {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--pf-muted);
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pf-prov[data-kind="derived"] { color: var(--pf-violet); }
+.pf-prov[data-kind="remote"] { color: var(--pf-cyan); }
+.pf-prov[data-kind="config"] { color: var(--pf-muted); }
+.pf-prov[data-kind="missing"] { color: var(--pf-dim); }
+
+/* Disclosure: a button that names what it opens, remembered per key. */
+.pf-disclosure { display: flex; flex-direction: column; gap: var(--pf-space-2); }
+.pf-disclosure__body { border-left: 2px solid var(--pf-border); padding-left: var(--pf-space-3); }
+
+/* One popover for the whole document. It never carries the only copy of a
+ * fact, and the text is mirrored into aria-describedby. */
+.pf-hint-popover {
+  position: fixed;
+  z-index: 60;
+  max-width: 280px;
+  padding: var(--pf-space-2) 10px;
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  color: var(--pf-fg);
+  font-size: var(--pf-fs-data);
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+/* -------------------------------------------- Part 347 §347.5 ingestion */
+.pf-lanes { display: inline-flex; gap: var(--pf-space-1); flex-wrap: wrap; }
+.pf-lanes .pf-btn { padding: 4px 10px; font-size: var(--pf-fs-data); }
+.pf-lanes .pf-btn--primary {
+  background: var(--pf-bg-hover);
+  color: var(--pf-cyan);
+  border-color: var(--pf-border-strong);
+}
+.pf-lanes .pf-btn--primary:hover:not([disabled]):not([aria-disabled="true"]) {
+  background: var(--pf-bg-hover);
+  border-color: var(--pf-cyan);
+}
+
+.pf-dropzone {
+  display: flex;
+  max-width: 900px;
+  flex-direction: column;
+  gap: var(--pf-space-1);
+  align-items: center;
+  justify-content: center;
+  min-height: 88px;
+  padding: var(--pf-space-4);
+  border: 1px dashed var(--pf-border-strong);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg-sunken);
+  cursor: pointer;
+  text-align: center;
+}
+
+.pf-dropzone:hover,
+.pf-dropzone:focus-visible { border-color: var(--pf-cyan); }
+.pf-dropzone[data-dragover="true"] { border-color: var(--pf-cyan); background: var(--pf-bg-hover); }
+.pf-dropzone__title { font-size: var(--pf-fs-body); color: var(--pf-fg); }
+.pf-dropzone__hint { font-size: var(--pf-fs-data); color: var(--pf-dim); }
+
+.pf-filters { display: flex; gap: var(--pf-space-2); flex-wrap: wrap; align-items: center; }
+.pf-filters .pf-input { flex: 1 1 220px; }
+.pf-filters .pf-select { flex: 0 0 auto; width: auto; min-width: 150px; }
+
+.pf-notes { margin: 0; padding-left: var(--pf-space-4); display: flex; flex-direction: column; gap: var(--pf-space-1); }
+.pf-notes__item { font-size: var(--pf-fs-data); color: var(--pf-muted); }
+/* The Overview orientation is four short facts, not a prose list. Two columns
+ * on a desktop surface keep it to two lines and leave the run table above the
+ * fold; narrow windows fall back to one column. */
+@media (min-width: 900px) {
+  .pf-notes--split {
+    display: block;
+    column-count: 2;
+    column-gap: var(--pf-space-4);
+  }
+  .pf-notes--split .pf-notes__item { break-inside: avoid; }
+}
+
+.pf-check { display: inline-flex; align-items: center; gap: var(--pf-space-2); font-size: var(--pf-fs-data); color: var(--pf-muted); }
+
+.pf-refs { display: flex; flex-direction: column; gap: var(--pf-space-2); margin: 0 0 var(--pf-gap); }
+
+.pf-chips { display: inline-flex; gap: var(--pf-space-2); flex-wrap: wrap; }
+
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 260px;
+  padding: 2px 6px;
+  border: 1px solid var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  color: var(--pf-fg);
+  font: inherit;
+  font-size: var(--pf-fs-data);
+}
+button.pf-chip { cursor: pointer; }
+button.pf-chip:hover { border-color: var(--pf-cyan); color: var(--pf-cyan); }
+button.pf-chip--active {
+  background: color-mix(in srgb, var(--pf-cyan) 12%, transparent);
+  border-color: var(--pf-cyan);
+  color: var(--pf-cyan);
+}
+
+.pf-chip__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pf-chip__remove {
+  border: 0;
+  background: transparent;
+  color: var(--pf-dim);
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: var(--pf-fs-body);
+  line-height: 1;
+}
+
+.pf-chip__remove:hover { color: var(--pf-danger); }
+
+.pf-picker {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg-sunken);
+  padding: var(--pf-pad);
+}
+
+/* Data cells that carry a value the operator may copy use the mono stack. */
+.pf-table td, .pf-kpi__value { font-variant-numeric: tabular-nums; }
+
+/* A flat error sits inside a region, so it marks itself with a rule rather
+ * than a second border. The sentence and the retry are the payload. */
+.pf-error { border-left: 2px solid var(--pf-danger); padding-left: var(--pf-space-3); }
+
+/* =========================================================================
+ * PART 362 — OPERATOR CONSOLE COMPONENTS
+ *
+ * The reference console is not a card dashboard. It is a ruled instrument:
+ * a label, a value, a hairline, and a status word. Everything below is one of
+ * those four things composed. A new visual idea needs a Part 362 edit, not a
+ * one-off rule here.
+ * ========================================================================= */
+
+/* --------------------------------------------------------------- section */
+.pf-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 16px;
+  margin-bottom: 4px;
+}
+.pf-section-head__meta {
+  margin-left: auto;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.04em;
+  color: var(--pf-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pf-section-head__actions { display: inline-flex; gap: 4px; align-items: center; }
+.pf-divider { border: 0; border-top: 1px solid var(--pf-border); margin: 7px 0; }
+
+/* --------------------------------------------------------------- toolbar */
+.pf-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.pf-toolbar__fields { display: flex; align-items: center; gap: 4px; flex: 1 1 auto; flex-wrap: wrap; }
+.pf-toolbar .pf-select { width: auto; min-width: 118px; }
+.pf-toolbar .pf-input { width: auto; flex: 1 1 220px; min-width: 140px; }
+.pf-toolbar .pf-spacer { flex: 1 1 auto; }
+.pf-search { position: relative; display: inline-flex; flex: 1 1 220px; min-width: 140px; }
+.pf-search .pf-input { padding-left: 18px; }
+.pf-search::before {
+  content: "⌕";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: var(--pf-fs-data);
+  color: var(--pf-dim);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------- inspector */
+.pf-insp { display: flex; flex-direction: column; gap: 0; }
+.pf-insp__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 4px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+}
+.pf-insp__section {
+  padding: 6px 0 7px;
+  border-bottom: 1px solid var(--pf-border);
+  min-width: 0;
+}
+.pf-insp__section:last-child { border-bottom: 0; }
+.pf-insp__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 2px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  font-weight: 600;
+}
+.pf-insp__title span { letter-spacing: 0; text-transform: none; color: var(--pf-dim); font-weight: 400; }
+.pf-insp__body {
+  margin: 0;
+  font-size: var(--pf-fs-micro);
+  line-height: 1.55;
+  color: var(--pf-muted);
+  overflow-wrap: anywhere;
+}
+.pf-insp__body b { color: var(--pf-fg); font-weight: 500; }
+.pf-insp__body code { color: var(--pf-warn); font-size: var(--pf-fs-micro); }
+.pf-insp__kv { display: flex; flex-direction: column; }
+.pf-insp__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 1px 0;
+  font-size: var(--pf-fs-micro);
+  border-bottom: 1px solid color-mix(in srgb, var(--pf-border) 55%, transparent);
+}
+.pf-insp__row:last-child { border-bottom: 0; }
+.pf-insp__key { color: var(--pf-dim); overflow: hidden; text-overflow: ellipsis; }
+.pf-insp__value {
+  color: var(--pf-fg);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.pf-insp__value[data-tone="ok"] { color: var(--pf-ok); }
+.pf-insp__value[data-tone="warn"] { color: var(--pf-warn); }
+.pf-insp__value[data-tone="fail"] { color: var(--pf-danger); }
+.pf-insp__value[data-tone="teal"] { color: var(--pf-teal); }
+.pf-insp__code {
+  margin: 3px 0 0;
+  padding: 4px 5px;
+  max-height: 160px;
+  overflow: auto;
+  background: var(--pf-bg-sunken);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  font-size: var(--pf-fs-micro);
+  line-height: 1.45;
+  color: var(--pf-muted);
+  white-space: pre-wrap;
+}
+/* --------------------------------------------------------- health checks */
+.pf-health { display: flex; flex-direction: column; }
+.pf-health__row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 12px;
+  gap: 6px;
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--pf-border);
+  font-size: var(--pf-fs-data);
+  line-height: 1.4;
+}
+.pf-health__row:last-child { border-bottom: 0; }
+.pf-health__mark {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  white-space: nowrap;
+}
+.pf-health__mark[data-tone="ok"] { color: var(--pf-ok); }
+.pf-health__mark[data-tone="warn"] { color: var(--pf-warn); }
+.pf-health__mark[data-tone="fail"] { color: var(--pf-danger); }
+.pf-health__label { color: var(--pf-fg); overflow-wrap: anywhere; }
+.pf-health__meta {
+  color: var(--pf-dim);
+  font-size: var(--pf-fs-micro);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 36ch;
+}
+.pf-health__row[data-tone="fail"] .pf-health__label,
+.pf-health__row[data-tone="fail"] .pf-health__meta { color: var(--pf-danger); }
+.pf-health__row[data-tone="warn"] .pf-health__label { color: var(--pf-warn); }
+.pf-health__chev { color: var(--pf-border-strong); font-size: var(--pf-fs-micro); text-align: right; }
+
+/* ---------------------------------------------------------- event ledger */
+.pf-ledger { display: flex; flex-direction: column; border-top: 1px solid var(--pf-border); }
+.pf-ledger__row {
+  display: grid;
+  grid-template-columns: 58px 48px 112px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: baseline;
+  padding: 2px 6px 2px 4px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--pf-border) 55%, transparent);
+  font-size: var(--pf-fs-data);
+  line-height: 1.45;
+  color: var(--pf-fg);
+  text-align: left;
+  background: transparent;
+  width: 100%;
+}
+.pf-ledger__row:hover { background: var(--pf-bg-hover); }
+.pf-ledger__row[data-severity="warn"] { border-left-color: var(--pf-warn); }
+.pf-ledger__row[data-severity="error"],
+.pf-ledger__row[data-severity="fail"] { border-left-color: var(--pf-danger); }
+.pf-ledger__time { color: var(--pf-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-ledger__sev { justify-self: start; }
+.pf-ledger__type { color: var(--pf-cyan); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-ledger__msg { color: var(--pf-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-ledger__ref { color: var(--pf-dim); font-size: var(--pf-fs-micro); white-space: nowrap; }
+.pf-ledger__more { color: var(--pf-dim); font-size: var(--pf-fs-micro); }
+
+/* ------------------------------------------------------ job / runbook */
+.pf-job {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  padding: 5px 6px;
+}
+.pf-job[data-tone="fail"] { border-color: color-mix(in srgb, var(--pf-danger) 55%, var(--pf-border)); }
+.pf-job[data-tone="ok"] { border-color: color-mix(in srgb, var(--pf-ok) 45%, var(--pf-border)); }
+.pf-job__head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.pf-job__head b { font-size: var(--pf-fs-data); font-weight: 600; color: var(--pf-fg); }
+.pf-job__cmd {
+  margin-top: 2px;
+  font-family: var(--pf-mono);
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-muted);
+  overflow-wrap: anywhere;
+}
+.pf-job__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  font-variant-numeric: tabular-nums;
+}
+.pf-job__log {
+  margin: 5px 0 0;
+  max-height: 150px;
+  overflow: auto;
+  padding: 4px 5px;
+  background: var(--pf-bg-sunken);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  font-size: var(--pf-fs-micro);
+  line-height: 1.5;
+  color: var(--pf-muted);
+  white-space: pre-wrap;
+}
+
+.pf-runbook { display: flex; flex-direction: column; border-top: 1px solid var(--pf-border); }
+.pf-recipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 8px;
+  padding: 4px 2px 5px;
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-recipe:last-child { border-bottom: 0; }
+.pf-recipe__head { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.pf-recipe__head b { font-size: var(--pf-fs-data); font-weight: 600; color: var(--pf-fg); }
+.pf-recipe__desc { grid-column: 1; margin: 0; font-size: var(--pf-fs-micro); line-height: 1.45; color: var(--pf-muted); }
+.pf-recipe__tags { grid-column: 1; display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; }
+.pf-recipe__cmd {
+  grid-column: 1;
+  margin: 1px 0 0;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  overflow-wrap: anywhere;
+}
+.pf-recipe__actions { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+
+/* --------------------------------------------------------- data flow */
+.pf-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 4px; }
+.pf-flow__node {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 7px 5px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-bg-sunken);
+  min-width: 0;
+}
+.pf-flow__label { font-size: var(--pf-fs-micro); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pf-dim); }
+.pf-flow__value {
+  font-size: var(--pf-fs-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--pf-fg);
+  font-variant-numeric: tabular-nums;
+}
+.pf-flow__sub { font-size: var(--pf-fs-micro); color: var(--pf-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-flow__node[data-tone="ok"] { border-color: color-mix(in srgb, var(--pf-ok) 55%, var(--pf-border)); }
+.pf-flow__node[data-tone="ok"] .pf-flow__value { color: var(--pf-ok); }
+.pf-flow__node[data-tone="warn"] { border-color: color-mix(in srgb, var(--pf-warn) 45%, var(--pf-border)); }
+.pf-flow__node[data-tone="warn"] .pf-flow__value { color: var(--pf-warn); }
+.pf-flow__node[data-tone="fail"] { border-color: color-mix(in srgb, var(--pf-danger) 60%, var(--pf-border)); }
+.pf-flow__node[data-tone="fail"] .pf-flow__value { color: var(--pf-danger); }
+
+/* --------------------------------------------------------------- tree */
+.pf-tree { display: flex; flex-direction: column; border-top: 1px solid var(--pf-border); }
+.pf-tree__row {
+  display: grid;
+  grid-template-columns: 14px 14px minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: baseline;
+  padding: 1px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pf-border) 55%, transparent);
+  font-size: var(--pf-fs-data);
+  text-align: left;
+  background: transparent;
+  color: var(--pf-fg);
+  width: 100%;
+}
+.pf-tree__row:hover { background: var(--pf-bg-hover); }
+.pf-tree__row[data-selected="true"] { background: var(--pf-bg-raised); box-shadow: inset 2px 0 0 var(--pf-cyan); }
+.pf-tree__box { width: 12px; height: 12px; margin: 0; }
+.pf-tree__icon { color: var(--pf-dim); text-align: center; font-size: var(--pf-fs-micro); }
+.pf-tree__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-tree__name[data-dir="true"] { color: var(--pf-cyan); }
+.pf-tree__meta { color: var(--pf-dim); font-size: var(--pf-fs-micro); white-space: nowrap; display: flex; gap: 5px; align-items: baseline; }
+
+/* ------------------------------------------------------------- sparkline */
+.pf-spark { display: block; width: 100%; height: 34px; }
+.pf-spark rect { fill: var(--pf-cyan); opacity: 0.7; }
+.pf-spark rect[data-tone="warn"] { fill: var(--pf-warn); opacity: 0.85; }
+.pf-spark rect[data-tone="fail"] { fill: var(--pf-danger); opacity: 0.9; }
+.pf-spark__axis { display: flex; justify-content: space-between; font-size: var(--pf-fs-micro); color: var(--pf-dim); }
+
+/* --------------------------------------------------------------- misc */
+.pf-code { white-space: pre-wrap; word-break: break-word; }
+.pf-linkish {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--pf-cyan);
+  font: inherit;
+  font-size: var(--pf-fs-micro);
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pf-linkish:hover { color: var(--pf-fg); }
+.pf-key { color: var(--pf-warn); font-size: var(--pf-fs-micro); }
+.pf-nowrap { white-space: nowrap; }
+.pf-mono { font-family: var(--pf-mono); }
+.pf-dim { color: var(--pf-dim); }
+.pf-muted { color: var(--pf-muted); }
+
+/* The empty state is two facts and one action, not a decorative illustration. */
+.pf-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px 10px;
+  color: var(--pf-dim);
+  text-align: left;
+  border: 1px dashed var(--pf-border-strong);
+  border-radius: var(--pf-radius-sm);
+  font-size: var(--pf-fs-data);
+}
+.pf-empty b { color: var(--pf-fg); font-weight: 600; }
+.pf-empty__title { font-weight: 600; color: var(--pf-muted); }
+
+/* Drawer and modal share the panel colour and a 1 px rule. */
+.pf-drawer { background: var(--pf-panel); }
+.pf-modal { background: var(--pf-panel); border-radius: var(--pf-radius); }
+
+/* Ingest stage strip is a runbook header, not a wizard. */
+.pf-stage-strip { gap: 4px; }
+.pf-stage { padding: 4px 7px; min-width: 150px; border-radius: var(--pf-radius-sm); }
+
+/* --------------------------------------------------- rail responsiveness */
+@media (max-width: 1180px) {
+  :root { --pf-rail-w: 204px; --pf-inspector-w: 300px; }
+  .pf-context { gap: 10px; }
+  .pf-context__cell:nth-child(n+5) { display: none; }
+}
+@media (max-width: 980px) {
+  .pf-shell__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .pf-rail {
+    flex-direction: row;
+    align-items: stretch;
+    border-right: 0;
+    border-bottom: 1px solid var(--pf-border);
+    max-height: 96px;
+    overflow: hidden;
+  }
+  .pf-rail__scroll {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 6px;
+  }
+  .pf-rail__label,
+  .pf-rail__foot,
+  .pf-rail__rule,
+  .pf-facts { display: none; }
+  .pf-nav { flex-direction: row; gap: 2px; }
+  .pf-nav__item {
+    width: auto;
+    grid-template-columns: 16px auto;
+    grid-template-areas: "num label";
+    white-space: nowrap;
+    padding: 3px 6px;
+  }
+  .pf-nav__hint,
+  .pf-nav__badge { display: none; }
+  .pf-context { display: none; }
+  .pf-workbench,
+  .pf-workbench--two { grid-template-columns: minmax(0, 1fr); }
+  .pf-workbench__scope,
+  .pf-workbench__context { position: static; max-height: none; }
+}
+@media (max-width: 720px) {
+  .pf-shortcuts { display: none; }
+  .pf-header__brand .pf-brand__name { display: none; }
+  .pf-crumb { max-width: 42vw; }
+  .pf-statusbar { gap: 6px; }
+  .pf-statusbar__cell--live { display: none; }
+}
+
+/* Part 362 — stat cells and the running tone. */
+.pf-kpi[data-tone], .pf-kpi__link[data-tone] { padding-top: 3px; }
+.pf-kpi { padding-top: 3px; border-top: 2px solid transparent; }
+.pf-kpi[data-tone="ok"] { border-top-color: var(--pf-ok); }
+.pf-kpi[data-tone="warn"] { border-top-color: var(--pf-warn); }
+.pf-kpi[data-tone="fail"], .pf-kpi[data-tone="danger"] { border-top-color: var(--pf-danger); }
+.pf-kpi[data-tone="teal"] { border-top-color: var(--pf-teal); }
+.pf-kpi[data-tone="ok"] .pf-kpi__value { color: var(--pf-ok); }
+.pf-kpi[data-tone="warn"] .pf-kpi__value { color: var(--pf-warn); }
+.pf-kpi[data-tone="fail"] .pf-kpi__value, .pf-kpi[data-tone="danger"] .pf-kpi__value { color: var(--pf-danger); }
+.pf-kpi[data-tone="teal"] .pf-kpi__value { color: var(--pf-teal); }
+.pf-kpi--link { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.pf-kpi--link:hover .pf-kpi__value { text-decoration: underline; }
+.pf-badge--teal { color: var(--pf-teal); }
+
+/* Home is a situation board: measures above, runs and next actions side by
+ * side below. It is two columns, not a stack of cards. */
+.pf-home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr);
+  gap: var(--pf-gap-lg);
+  align-items: start;
+}
+.pf-home-split > .pf-region { border-top: 1px solid var(--pf-border); padding-top: 7px; }
+@media (max-width: 1100px) {
+  .pf-home-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* Settings scope list — the surface-local twin of the global rail. */
+.pf-set-scope { display: flex; flex-direction: column; gap: 1px; }
+.pf-set-scope__item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-areas: "num label" ". hint";
+  gap: 0 5px;
+  width: 100%;
+  text-align: left;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  border-radius: var(--pf-radius-sm);
+  background: transparent;
+  color: var(--pf-muted);
+  font: inherit;
+  font-size: var(--pf-fs-body);
+  cursor: pointer;
+}
+.pf-set-scope__item:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+.pf-set-scope__item.is-active {
+  background: var(--pf-bg-raised);
+  border-color: var(--pf-border);
+  border-left-color: var(--pf-cyan);
+  color: var(--pf-fg);
+}
+.pf-set-scope__num { grid-area: num; color: var(--pf-dim); font-size: var(--pf-fs-micro); font-variant-numeric: tabular-nums; }
+.pf-set-scope__item.is-active .pf-set-scope__num { color: var(--pf-cyan); }
+.pf-set-scope__label { grid-area: label; font-weight: 600; }
+.pf-set-scope__hint { grid-area: hint; font-size: var(--pf-fs-micro); color: var(--pf-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ------------------------------------------------ Part 362 §362.5.8 inspector */
+/* The persistent right pane: provenance, boundary, scope, flow, health, and
+ * the latest measured read. It is not a card pile; each section is a 9 px
+ * label followed by key/value rows or one short prose block. */
+.pf-inspector {
+  border-left: 1px solid var(--pf-border);
+  background: var(--pf-panel);
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 0 9px 18px;
+}
+
+.pf-inspector__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 0 4px;
+  border-bottom: 1px solid var(--pf-border);
+  background: var(--pf-panel);
+}
+.pf-inspector__title {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-ls-micro);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 650;
+}
+.pf-inspector__eyebrow { font-size: var(--pf-fs-micro); color: var(--pf-dim); }
+.pf-inspector__close {
+  margin-left: auto;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--pf-dim);
+  font: inherit;
+  font-size: var(--pf-fs-data);
+  line-height: 1;
+  cursor: pointer;
+}
+.pf-inspector__close:hover,
+.pf-inspector__close:focus-visible { color: var(--pf-cyan); }
+.pf-inspector__body { display: flex; flex-direction: column; gap: 7px; padding-top: 6px; }
+
+.pf-insp__section {
+  border-top: 1px solid var(--pf-border);
+  padding-top: 5px;
+}
+.pf-insp__section:first-child { border-top: 0; padding-top: 0; }
+.pf-insp__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 3px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-ls-micro);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 650;
+}
+.pf-insp__title span:last-child { color: var(--pf-dim); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.pf-insp__prose {
+  margin: 0;
+  font-size: var(--pf-fs-data);
+  line-height: var(--pf-lh-body);
+  color: var(--pf-muted);
+}
+.pf-insp__note { margin: 4px 0 0; font-size: var(--pf-fs-micro); color: var(--pf-dim); line-height: 1.45; }
+.pf-insp__kv { border-top: 0; }
+.pf-insp__row { padding: 2px 0; }
+.pf-insp__key { font-size: var(--pf-fs-micro); }
+.pf-insp__value { font-size: var(--pf-fs-micro); }
+
+.pf-insp__flow { display: flex; flex-direction: column; gap: 0; }
+.pf-insp__flow-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 4px;
+  align-items: baseline;
+  padding: 2px 4px;
+  border-left: 2px solid transparent;
+  color: var(--pf-muted);
+  text-decoration: none;
+  font-size: var(--pf-fs-micro);
+}
+.pf-insp__flow-item:hover { background: var(--pf-bg-hover); color: var(--pf-fg); }
+.pf-insp__flow-item[data-current="true"] {
+  background: var(--pf-bg-raised);
+  border-left-color: var(--pf-cyan);
+  color: var(--pf-fg);
+}
+.pf-insp__flow-num { color: var(--pf-dim); font-variant-numeric: tabular-nums; }
+.pf-insp__flow-item[data-current="true"] .pf-insp__flow-num { color: var(--pf-cyan); }
+.pf-insp__flow-state { color: var(--pf-dim); font-size: var(--pf-fs-micro); }
+.pf-insp__flow-item[data-current="true"] .pf-insp__flow-state { color: var(--pf-cyan); }
+
+/* ------------------------------------------------ Part 362 §362.5.9 band */
+.pf-band--compact .pf-band__cell { padding: 3px 7px 4px; }
+.pf-band--compact .pf-band__value { font-size: var(--pf-fs-title); }
+.pf-band--compact .pf-micro { font-size: var(--pf-fs-micro); }
+
+/* ------------------------------------------- Part 362 §362.5.10 data flow */
+.pf-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+  background: var(--pf-bg-sunken);
+}
+.pf-flow__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+  padding: 5px 8px 6px;
+  border-left: 1px solid var(--pf-border);
+  border-top: 2px solid transparent;
+  color: inherit;
+  text-decoration: none;
+}
+.pf-flow__stage:first-child { border-left: 0; }
+.pf-flow__stage[data-tone="ok"] { border-top-color: var(--pf-ok); }
+.pf-flow__stage[data-tone="warn"] { border-top-color: var(--pf-warn); background: color-mix(in srgb, var(--pf-warn) 6%, transparent); }
+.pf-flow__stage[data-tone="fail"] { border-top-color: var(--pf-danger); background: color-mix(in srgb, var(--pf-danger) 6%, transparent); }
+.pf-flow__stage[data-tone="teal"] { border-top-color: var(--pf-teal); }
+.pf-flow__stage[data-tone="muted"] { border-top-color: var(--pf-border-strong); }
+.pf-flow__stage:hover { background: var(--pf-bg-hover); }
+.pf-flow__label {
+  font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-ls-micro);
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-flow__value {
+  font-size: var(--pf-fs-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.pf-flow__stage[data-tone="fail"] .pf-flow__value { color: var(--pf-danger); }
+.pf-flow__stage[data-tone="warn"] .pf-flow__value { color: var(--pf-warn); }
+.pf-flow__sub { font-size: var(--pf-fs-micro); color: var(--pf-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-flow__stage[data-edge="in"]::before {
+  content: "›";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  padding: 0 1px;
+  background: var(--pf-bg-sunken);
+  color: var(--pf-dim);
+  font-size: var(--pf-fs-data);
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  .pf-flow { grid-auto-flow: row; grid-auto-columns: auto; }
+  .pf-flow__stage { border-left: 0; border-top: 1px solid var(--pf-border); }
+  .pf-flow__stage[data-edge="in"]::before { content: ""; }
+}
+
+/* --------------------------------------- Part 362 §362.5.11 event timeline */
+.pf-timeline-chart {
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-bg-sunken);
+  padding: 6px 8px 4px;
+}
+.pf-timeline-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 58px;
+  border-bottom: 1px solid var(--pf-border);
+}
+.pf-bar {
+  flex: 1 1 0;
+  min-width: 1px;
+  background: var(--pf-border-strong);
+  opacity: 0.85;
+}
+.pf-bar[data-tone="ok"] { background: var(--pf-ok); }
+.pf-bar[data-tone="warn"] { background: var(--pf-warn); }
+.pf-bar[data-tone="fail"] { background: var(--pf-danger); }
+.pf-bar[data-tone="muted"] { background: var(--pf-border); }
+.pf-timeline-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dense two-column centre used by the observability board. */
+.pf-console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: var(--pf-gap-lg);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .pf-console-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------- Part 363 provider records and routes */
+.pf-provider-list { display: flex; flex-direction: column; gap: 6px; }
+.pf-provider-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) 88px 96px auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 9px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-panel);
+}
+.pf-provider-card:hover { border-color: var(--pf-border-strong); }
+.pf-provider-card__main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pf-provider-card__name { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.pf-provider-card__name b { font-size: var(--pf-fs-body); font-weight: 600; color: var(--pf-fg); }
+.pf-provider-card__name .pf-micro { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-provider-card__meta {
+  font-size: var(--pf-fs-micro);
+  color: var(--pf-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-provider-card__models { font-size: var(--pf-fs-micro); color: var(--pf-muted); white-space: nowrap; }
+.pf-provider-card__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--pf-fs-micro);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pf-dim);
+  white-space: nowrap;
+}
+.pf-provider-card__key[data-health="ok"] { color: var(--pf-ok); }
+.pf-provider-card__key[data-health="fail"] { color: var(--pf-danger); }
+.pf-provider-card__actions { display: flex; justify-content: flex-end; gap: 4px; }
+
+.pf-dot[data-tone="ok"] { background: var(--pf-ok); }
+.pf-dot[data-tone="warn"] { background: var(--pf-warn); }
+.pf-dot[data-tone="fail"] { background: var(--pf-danger); }
+.pf-dot[data-tone="muted"], .pf-dot[data-tone="unknown"] { background: var(--pf-dim); }
+
+.pf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  background: var(--pf-panel);
+}
+.pf-form__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pf-form__head h3 { margin: 0; font-size: var(--pf-fs-title); }
+.pf-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2px 12px;
+}
+.pf-form__grid .pf-field { margin-bottom: 4px; }
+.pf-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  border-top: 1px solid var(--pf-border);
+  padding-top: 8px;
+}
+.pf-form__section { border-top: 1px solid var(--pf-border); padding-top: 8px; }
+.pf-form__section h4 { margin: 0 0 2px; font-size: var(--pf-fs-data); font-weight: 600; color: var(--pf-muted); }
+.pf-seg { display: flex; gap: 2px; border-bottom: 1px solid var(--pf-border); }
+.pf-seg .pf-tab { padding: 4px 9px; }
+.pf-secret { display: flex; align-items: center; gap: 6px; }
+.pf-secret .pf-input { flex: 1; min-width: 0; }
+.pf-model-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.pf-model-tools .pf-input[type="search"] { max-width: 230px; }
+.pf-model-list { display: flex; flex-direction: column; border-top: 1px solid var(--pf-border); }
+.pf-model-row {
+  display: grid;
+  grid-template-columns: 14px minmax(150px, 1.2fr) minmax(130px, 1fr) 24px 24px 24px 46px;
+  gap: 4px;
+  align-items: center;
+  padding: 3px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--pf-border) 55%, transparent);
+}
+.pf-model-row__grip { color: var(--pf-dim); font-size: var(--pf-fs-micro); letter-spacing: -2px; user-select: none; }
+.pf-input--mono { font-family: var(--pf-mono); }
+.pf-btn--icon { padding: 2px 5px; min-width: 22px; text-align: center; }
+.pf-checkbox { width: 13px; height: 13px; margin: 0; accent-color: var(--pf-cyan); }
+.pf-checkfield {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--pf-fs-data);
+  color: var(--pf-muted);
+  white-space: nowrap;
+}
+.pf-route-table td { vertical-align: middle; }
+.pf-route-table { table-layout: auto; }
+.pf-route-table th, .pf-route-table td { padding-left: 5px; padding-right: 5px; }
+.pf-route-table td:first-child { min-width: 116px; }
+.pf-route-table td:nth-child(2) { width: 26px; text-align: center; }
+.pf-route-table .pf-select { min-width: 118px; max-width: 142px; font-size: var(--pf-fs-data); }
+.pf-route-table .pf-input { min-width: 118px; max-width: 178px; }
+/* A control inside the dense row is smaller than the row's own text, never
+ * larger; the table sets 10px data text, so a chip or button in it is micro. */
+.pf-route-table .pf-btn, .pf-route-table .pf-chip { font-size: var(--pf-fs-micro); }
+.pf-route-table td:last-child { white-space: nowrap; text-align: right; }
+.pf-route-table .pf-cell__sub { display: inline-flex; align-items: center; gap: 4px; }
+.pf-stack--tight { gap: 2px; }
+
+/* Part 363 §363.18 — one saved list, two subsets. The record column shows the
+ * curated set as chips and offers each set through a select; the editor below
+ * the form ticks saved rows. Every rule here restates an existing token: a
+ * select inside a dense row keeps the base `.pf-select` 24 px control floor
+ * (Part 341 §341.11 rule 9 / Part 347 §347.3.1: density changes row height,
+ * never hit area), and chips or buttons in a row are one step smaller than the
+ * row's text. */
+.pf-model-sets { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.pf-model-set {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: var(--pf-fs-micro);
+}
+.pf-model-set > .pf-micro { font-size: var(--pf-fs-micro); letter-spacing: 0; }
+.pf-model-set .pf-select {
+  width: auto;
+  min-width: 92px;
+  max-width: 168px;
+  padding: 2px 6px;
+  font-size: var(--pf-fs-data);
+}
+.pf-model-set .pf-chip { padding: 2px 6px; font-size: var(--pf-fs-data); max-width: 150px; }
+.pf-model-set .pf-hint, .pf-model-set .pf-muted { font-size: var(--pf-fs-micro); }
+.pf-model-set .is-picked,
+.pf-sel-row .is-picked { outline: 1px solid var(--pf-cyan); outline-offset: 1px; }
+
+.pf-sel-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto 80px;
+  gap: 6px;
+  align-items: center;
+  padding: 2px;
+  font-size: var(--pf-fs-data);
+  border-bottom: 1px solid color-mix(in srgb, var(--pf-border) 55%, transparent);
+}
+.pf-sel-row code { font-size: var(--pf-fs-data); min-width: 0; }
+.pf-sel-row__marks { display: inline-flex; gap: 4px; justify-self: end; }
+.pf-sel-row .pf-chip { padding: 2px 6px; font-size: var(--pf-fs-data); }
+.pf-sel-row .pf-btn { padding: 2px 6px; font-size: var(--pf-fs-micro); }
+
+@media (max-width: 1100px) {
+  .pf-provider-card { grid-template-columns: minmax(0, 1fr) 80px auto; }
+  .pf-provider-card__models { display: none; }
+  .pf-model-row { grid-template-columns: 14px minmax(120px, 1fr) minmax(100px, 1fr) 22px 22px 22px 42px; }
+}
+
+/* PART 382 — local engine selection inside Providers. */
+.pf-provider-local { display: flex; flex-direction: column; gap: 6px; }
+.pf-provider-local__active { margin: 0 0 4px; font-weight: 600; }
+.pf-provider-local__row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 4px 0; border-top: 1px solid var(--pf-border, #30363D); }
+.pf-provider-local__row:first-of-type { border-top: 0; }
+.pf-provider-local__row .pf-select { max-width: 320px; }
+
+/* Interaction-local run activity in Work — an additive copy above the tabs.
+ * The full Summary/Files/Events/Workflow/Agents views keep their own data. */
+.pf-run-activity { border: 1px solid var(--pf-border); background: var(--pf-bg-raised);
+  padding: 6px 8px; margin: 6px 0; }
+.pf-run-activity__head, .pf-run-activity__final { display: flex; align-items: baseline;
+  gap: 7px; font-size: var(--pf-fs-micro); color: var(--pf-muted); flex-wrap: wrap; }
+.pf-run-activity__head b, .pf-run-activity__final b { color: var(--pf-text);
+  font-size: var(--pf-fs-control); }
+.pf-run-activity__chips { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 5px 0; }
+.pf-run-activity__chip { display: inline-flex; align-items: baseline; gap: 4px;
+  font-size: var(--pf-fs-micro); color: var(--pf-muted); }
+.pf-run-activity__dot { width: 5px; height: 5px; border-radius: 50%;
+  background: var(--pf-muted); }
+.pf-run-activity__chip[data-tone="ok"] .pf-run-activity__dot { background: var(--pf-ok); }
+.pf-run-activity__chip[data-tone="live"] .pf-run-activity__dot { background: var(--pf-cyan); }
+.pf-run-activity__chip[data-tone="fail"] .pf-run-activity__dot { background: var(--pf-danger); }
+.pf-run-activity__final { border-top: 1px dashed var(--pf-border); padding-top: 4px; }
+.pf-run-activity__events { list-style: none; margin: 4px 0 0; padding: 4px 0 0;
+  border-top: 1px dashed var(--pf-border); max-height: 58px; overflow: auto; }
+.pf-run-activity__event { display: flex; gap: 5px; align-items: baseline;
+  font-size: var(--pf-fs-micro); color: var(--pf-muted); }
+.pf-run-activity__state { display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--pf-fs-control); color: var(--pf-text); }
+.pf-run-activity__state .pf-run-activity__dot { width: 6px; height: 6px; }
+.pf-run-activity__state[data-tone="live"] .pf-run-activity__dot {
+  background: var(--pf-cyan); animation: pf-run-pulse 1.4s ease-in-out infinite; }
+.pf-run-activity__state[data-tone="ok"] .pf-run-activity__dot { background: var(--pf-ok); }
+.pf-run-activity__state[data-tone="fail"] .pf-run-activity__dot { background: var(--pf-danger); }
+.pf-run-activity__state[data-tone="idle"] .pf-run-activity__dot { background: var(--pf-dim); }
+.pf-run-activity[data-tone="live"] { border-left: 2px solid var(--pf-cyan); }
+.pf-run-activity[data-tone="fail"] { border-left: 2px solid var(--pf-danger); }
+.pf-run-activity[data-tone="ok"] { border-left: 2px solid var(--pf-ok); }
+.pf-run-activity__clock { font-family: var(--pf-mono); font-size: var(--pf-fs-data);
+  color: var(--pf-text); font-variant-numeric: tabular-nums; }
+.pf-run-activity__meta { display: flex; flex-wrap: wrap; gap: 4px 10px;
+  margin-top: 2px; font-size: var(--pf-fs-micro); }
+.pf-run-activity__note { margin: 4px 0 0; font-size: var(--pf-fs-micro);
+  color: var(--pf-muted); }
+@keyframes pf-run-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* One collapsed disclosure holds the counts that are not run-critical. It is
+ * the native <details> element, so it stays keyboard-operable without a
+ * second scripted toggle. */
+.pf-diagnostics { border-top: 1px solid var(--pf-border); padding-top: 3px; }
+.pf-diagnostics__summary { cursor: pointer; font-size: var(--pf-fs-micro);
+  letter-spacing: var(--pf-ls-micro); text-transform: uppercase;
+  color: var(--pf-muted); padding: 3px 0; }
+.pf-diagnostics__summary:hover { color: var(--pf-text); }
+.pf-diagnostics__body { margin-top: 4px; }
+
+/* Run-detail artifacts: one self-contained status figure, not a popup. */
+.pf-run-artifact { margin: 10px 0; }
+.pf-run-artifact-art { display: block; max-width: 100%; height: auto; border-radius: var(--pf-radius); }
+.pf-advisory { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--pf-border); border-radius: var(--pf-radius); padding: 6px; margin-top: 6px; }
+.pf-advisory-badge, .pf-advisory-row { margin: 0; font-size: var(--pf-fs-micro); color: var(--pf-muted); }
+
+/* In-app dialog: one accessible primitive for confirm, prompt and alert. */
+.pf-dialog {
+  border: 1px solid var(--pf-line);
+  background: var(--pf-panel);
+  color: var(--pf-text);
+  border-radius: var(--pf-radius);
+  padding: 0;
+  width: min(460px, calc(100vw - 32px));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+}
+.pf-dialog::backdrop { background: rgba(0, 0, 0, .62); }
+.pf-dialog__form { display: grid; gap: 12px; padding: 16px; }
+.pf-dialog__title { margin: 0; font-size: var(--pf-fs-title); line-height: 1.3; }
+.pf-dialog__body { margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-body); line-height: 1.5; }
+.pf-dialog__label { display: grid; gap: 5px; font-size: var(--pf-fs-micro); color: var(--pf-muted); }
+.pf-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+.pf-dialog .pf-input { width: 100%; }
+
+/* The run's final output, in a reader rather than a path row.
+ * Token-only: same panel/line/muted palette as the run surface; resizable from
+ * the corner so a long answer is not trapped in a fixed box. */
+.pf-final {
+  border: 1px solid var(--pf-line);
+  background: var(--pf-panel);
+  color: var(--pf-text);
+  border-radius: var(--pf-radius);
+  padding: 0;
+  width: min(980px, calc(100vw - 48px));
+  height: min(78vh, 760px);
+  min-width: 420px;
+  min-height: 260px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  resize: both;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .55);
+}
+.pf-final::backdrop { background: rgba(0, 0, 0, .66); }
+.pf-final__head { display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border-bottom: 1px solid var(--pf-line); }
+.pf-final__title-box { flex: 1; min-width: 0; }
+.pf-final__title { margin: 0; font-size: var(--pf-fs-title); line-height: 1.3; }
+.pf-final__meta { margin: 2px 0 0; color: var(--pf-muted); font-size: var(--pf-fs-micro);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-final__actions { display: flex; gap: 6px; flex: none; }
+.pf-final__close { flex: none; width: 26px; height: 26px; padding: 0;
+  border: 1px solid var(--pf-line); border-radius: var(--pf-radius);
+  background: var(--pf-panel-2); color: var(--pf-text); font-size: var(--pf-fs-body);
+  line-height: 1; cursor: pointer; }
+.pf-final__close:hover { border-color: var(--pf-muted); }
+.pf-final__body { overflow: auto; padding: 12px 14px; min-height: 0; }
+.pf-final__text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--pf-mono); font-size: var(--pf-fs-body); line-height: 1.5;
+  color: var(--pf-text); }
+.pf-final__empty { margin: 0; color: var(--pf-muted); font-size: var(--pf-fs-body); line-height: 1.5; }
+.pf-final__note { margin: 0; padding: 8px 14px; border-top: 1px solid var(--pf-line);
+  color: var(--pf-muted); font-size: var(--pf-fs-micro); }
+@media (max-width: 640px) {
+  .pf-final { width: calc(100vw - 16px); height: calc(100vh - 16px); min-width: 0; resize: none; }
+  .pf-final__head { flex-wrap: wrap; }
+  .pf-final__actions { order: 3; width: 100%; }
+}
+
+.pf-skeleton-line {
+  display: block; height: 9px; width: 85%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--pf-bg-raised) 25%, var(--pf-border) 50%, var(--pf-bg-raised) 75%);
+  background-size: 200% 100%; animation: pf-skeleton 1.4s ease-in-out infinite;
+}
+@keyframes pf-skeleton { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .pf-skeleton-line { animation: none; } }
+
+/* Motion: the dock spinner/segment pulse and button busy spinner stop when the
+ * OS preference or the in-app reduced-motion switch asks for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .pf-progress-dock__spinner,
+  .pf-progress-dock__segment[data-kind="running"],
+  .pf-btn[aria-busy="true"]::before { animation: none; }
+}
+:root[data-reduced-motion="true"] .pf-progress-dock__spinner,
+:root[data-reduced-motion="true"] .pf-progress-dock__segment[data-kind="running"],
+:root[data-reduced-motion="true"] .pf-btn[aria-busy="true"]::before { animation: none; }
+
+
+/* Bounded 2D workflow map (Work -> Workflow). Shapes carry status without
+ * relying on colour alone; no animation, no 3D transform. */
+.pf-map { display: flex; flex-direction: column; gap: 8px; }
+.pf-map__nodes { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.pf-map__node { display: flex; align-items: center; gap: 6px; padding: 4px 6px;
+  border: 1px solid var(--pf-line); border-radius: 2px; }
+.pf-map__shape { width: 10px; height: 10px; flex: 0 0 10px;
+  border: 1px solid var(--pf-muted); display: inline-block; }
+.pf-map__node[data-shape="circle"] .pf-map__shape { border-radius: 50%; }
+.pf-map__node[data-shape="square"] .pf-map__shape { border-radius: 1px; }
+.pf-map__node[data-shape="diamond"] .pf-map__shape { border-radius: 1px;
+  transform: rotate(45deg); }
+.pf-map__node[data-shape="ring"] .pf-map__shape { border-radius: 50%;
+  background: transparent; }
+.pf-map__label { font-family: var(--pf-mono); font-size: var(--pf-fs-data);
+  overflow-wrap: anywhere; }
+.pf-map__edges { list-style: none; margin: 0; padding: 0; display: flex;
+  flex-wrap: wrap; gap: 4px 10px; }
+.pf-map__edge { font-family: var(--pf-mono); font-size: var(--pf-fs-micro);
+  color: var(--pf-muted); }
+
+.pf-role-route { display: inline-block; margin-left: 6px; font-size: var(--pf-fs-micro); color: #8B949E; white-space: nowrap; }
+.pf-role-route[data-bound="false"] { font-style: italic; }

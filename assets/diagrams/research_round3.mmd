@@ -1,0 +1,24 @@
+%% Part 361 §361.8 / §361.11 — failure-mode → Round-3 priors
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    F["Run failure mode"]:::ink
+    R["route(context, failure_mode)<br/>deterministic weight table"]:::violet
+    N{"any source weight ≥ min_weight?"}:::violet
+    X["NoViableSourceError<br/>fail closed — no empty plan"]:::amber
+    A["AugmentDecision<br/>failure_mode · priors · chosen_sources · expected_gain"]:::cyan
+    G["Next GENERATE receives lexical priors<br/>AC engine untouched (FREEZE-1)"]:::cyan
+
+    F --> R --> N
+    N -- no --> X
+    N -- yes --> A --> G
+
+    F -.-> P1["refutation_empty → no effect, failed to replicate, non-significant"]:::amber
+    F -.-> P2["grounding_blocked → retraction, erratum, correction"]:::amber
+    F -.-> P3["blind_spot → no effect, failed to replicate"]:::amber
+    F -.-> P4["target_unmet → upper_bound_violated, holdout_loss_exceeded"]:::amber
+    F -.-> P5["budget_halted / timeout / corrupt_session / locked / no_viable_path → no priors"]:::amber
+
+    classDef ink fill:#1A1A2E,stroke:#4DD0E1,color:#F8F8F2
+    classDef cyan fill:#4DD0E1,stroke:#1A1A2E,color:#1A1A2E
+    classDef amber fill:#FFB74D,stroke:#1A1A2E,color:#1A1A2E
+    classDef violet fill:#BD93F9,stroke:#1A1A2E,color:#1A1A2E

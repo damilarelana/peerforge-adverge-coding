@@ -1,0 +1,1 @@
+/* AI AGENT NOTE: This is a REFERENCE-ONLY skeleton (Part 223 / §4.x GUI / Untitled.jpeg design observation). Non-functional. Use ONLY if it improves existing overlay-panel UI-UX without breaking anything. No executable logic. Palette: #4DD0E1 / #FFB74D / #BD93F9. Anti-FOMO: do not invent functionality. Anti-BLOAT: this file must remain minimal. FREEZE-1 untouched. */

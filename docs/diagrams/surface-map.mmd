@@ -1,0 +1,14 @@
+%% Surface map — peerforge-adverge-coding. The numbered rail is the primary
+%% navigation; the top bar is brand/status only; per-surface tabs are local.
+flowchart TD
+  RAIL["numbered rail (registry order)"]
+  RAIL --> OV["#/overview/home"]
+  RAIL --> WORK["#/work/<canonical mode>"]
+  RAIL --> RUNS["#/runs/all"]
+  RAIL --> SET["#/settings"]
+  SET --> SH["#/settings/home"]
+  SET --> PROV["#/settings/providers"]
+  SET --> APPEAR["#/settings/appearance"]
+  WORK --> SELECT["mode select: value canonical, text Swarm · X"]
+  WORK --> TC["task textarea (labelled)"]
+  RUNS --> TBL["runs table: normalised mode labels"]

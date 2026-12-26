@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-OBSERVATION",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-OBSERVATION",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

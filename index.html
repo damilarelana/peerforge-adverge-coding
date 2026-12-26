@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeerForge Adverge — Shell</title>
+  <script src="gui/frontend/shell/pf-theme-boot.js"></script>
+  <link rel="stylesheet" href="gui/frontend/shell/shell.css" />
+</head>
+<body>
+  <div id="app-root">
+    <a href="#pf-surface-host" class="pf-skip-link">Skip to content</a>
+    <div id="pf-shell"></div>
+  </div>
+
+  <!-- Classic script loading order; boot is deferred by the scripts themselves -->
+  <script src="gui/shared/temml.min.js"></script>
+  <script src="gui/shared/pf-doc-style.js"
+          data-style-href="gui/shared/pf-doc-style.css"
+          data-stylesheet-base="gui/shared/doc-print"></script>
+  <script src="gui/shared/pf-final-canvas.js"
+          data-style-href="gui/shared/pf-final-canvas.css"></script>
+  <script src="gui/frontend/shell/pf-dom.js"></script>
+  <script src="gui/frontend/shell/pf-store.js"></script>
+  <script src="gui/frontend/shell/pf-registry.js"></script>
+  <script src="gui/frontend/shell/pf-router.js"></script>
+  <script src="gui/frontend/shell/pf-focus.js"></script>
+  <script src="gui/frontend/shell/pf-error-boundary.js"></script>
+  <script src="gui/frontend/shell/pf-statusbar.js"></script>
+  <script src="gui/frontend/shell/pf-help-drawer.js"></script>
+  <script src="gui/frontend/shell/pf-shell.js"></script>
+  <script src="gui/frontend/shell/pf-boot.js"></script>
+
+  <!-- Surface modules (loaded by registry; mount called by shell router) -->
+  <script src="gui/frontend/surfaces/surface-kit.js"></script>
+  <script src="gui/frontend/components/pf-stage-strip.js"></script>
+  <script src="gui/frontend/components/pf-ingest.js"></script>
+  <script src="gui/frontend/components/pf-providers.js"></script>
+  <script src="gui/frontend/surfaces/surface-overview.js"></script>
+  <script src="gui/frontend/surfaces/surface-work.js"></script>
+  <script src="gui/frontend/surfaces/surface-sources.js"></script>
+  <script src="gui/frontend/surfaces/surface-review.js"></script>
+  <script src="gui/frontend/surfaces/surface-runs.js"></script>
+  <script src="gui/frontend/surfaces/surface-quality.js"></script>
+  <script src="gui/frontend/surfaces/surface-cost.js"></script>
+  <script src="gui/frontend/surfaces/surface-settings.js"></script>
+  <script src="gui/frontend/surfaces/surface-not-found.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "files": {
+    "adverge/harnesses/roster.py": "0a1a57987f8252e06b9ebeba64658560c95f453283a394feceff52240cc1ff59",
+    "adverge/ingest/identity.py": "5818f1c428c56ba5d1dee637c3be6a8e533d5266899f13d695c1436410e905b4",
+    "adverge/integrity/harness_trust.py": "9ba93fefd933bf2a934d64f8923a8d36a03b61e894ec69d47d60aaa23bbd5cf0",
+    "adverge/modes/_common.py": "39ff313575d6465ce0f4245aefe2d6ee316947a82fc52284dd9a72302d4d0811",
+    "adverge/phases/cli_harness.py": "cc731e91d3e7ab65b3c16be3a34e116ec1b0398ff35d84127b787e5b2c045c62",
+    "adverge/phases/model_critique.py": "9988d7f171643ed3cf3c5dc2072c71049307facf7de3e057158f22653f1b25b0",
+    "adverge/routing/provider_catalog.py": "674a673556644e4d1ba8dc29813576d115dad75eeef20e0f303262f2a72251ba",
+    "adverge/routing/provider_store.py": "a5829330b70ac642b2a8bdf2d639addd56d5c4f26e6823fbbb9bdbdffbd46cc2",
+    "adverge/runner/chain.py": "2b8820e3904be39080ad7d85c4436a44512e8b41d3dfc6654cb3fd363a17e2ee",
+    "adverge/subsystems/sandbox.py": "1eef303bd7b92778e4cfda9bf4da1d28b396c5072bbed81017addbc7ad60e535",
+    "scripts/harness_purge_audit.py": "537841740387ef4ac69980bdf4ecc694d423b6d14724739f6c885eb90d01a1c9",
+    "tests/test_part350_ingest_identity.py": "bb7f2ebd5d046574fa65d41e9542c6ef7b9af191a2d3545604f4f48ece7cf0a0",
+    "tests/test_part404_harness_trust.py": "87e7aae0742c5e855c365715b590865ec9f43a569e07025540079f5801fc3590",
+    "tests/test_part405_harness_trust.py": "a0988e41c2bd4fce529ddf3a5114dd5da30b55f84d6396f30e453f4b8eab29e8",
+    "tests/test_part407_harness_trust.py": "7576bafcdae051c4d89be175742bb3bfd5c956e68920101b241336d36e15c4a2",
+    "tests/test_part408_harness_trust.py": "b7112145c0afb074e87b8040508723782623e6cd0081520c9a98a55e9632c116",
+    "tests/test_part409_containment.py": "d534d4fa65bc865a25fd9526ea64f124a333a6c182988d62ac82c31088419f0c",
+    "tests/test_part410_integrity_loop.py": "8b7f325943e68c1d9214ec06f436b58b42c7bb2fed0450a751753f6406b19055"
+  },
+  "generated_by": "scripts/control_plane_manifest.py",
+  "part": "407"
+}

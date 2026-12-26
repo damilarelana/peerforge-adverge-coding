@@ -1,0 +1,10 @@
+id: FEAT-UI-BADGE
+title: Status word replaces the build badge
+spec_ref:
+  part: '353'
+invariants:
+- INV-5197
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: The shell reports a run status word; it does not render a provenance badge.

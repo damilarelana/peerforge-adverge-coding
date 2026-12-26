@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "COMP-OBSERVABILITY",
+      "type": "component"
+    },
+    {
+      "id": "feature",
+      "type": "feature"
+    }
+  ],
+  "edges": [
+    {
+      "source": "COMP-OBSERVABILITY",
+      "target": "feature",
+      "relation": "enables"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+id: FEAT-SELF-PROOF
+title: Self-containment of the verification contract
+spec_ref:
+  part: '357'
+invariants:
+- INV-5206
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Every completion claim carries the command that produced it and its output.

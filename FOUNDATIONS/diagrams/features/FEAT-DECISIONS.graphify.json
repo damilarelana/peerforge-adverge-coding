@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "FEAT-DECISIONS: Two-layer decision gate",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-DECISIONS",
+      "label": "Two-layer decision gate",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-3950",
+      "label": "INV-3950",
+      "type": "other"
+    },
+    {
+      "id": "INV-3951",
+      "label": "INV-3951",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-DECISIONS",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-DECISIONS",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-DECISIONS",
+      "target": "INV-3950",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-DECISIONS",
+      "target": "INV-3951",
+      "label": "protected_by"
+    }
+  ]
+}

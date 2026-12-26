@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ai.peerforge.adverge</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string>
+    <string>python3</string>
+    <string>-m</string>
+    <string>adverge.cli</string>
+    <string>serve</string>
+    <string>--host</string><string>127.0.0.1</string>
+    <string>--port</string><string>8765</string>
+  </array>
+  <!-- WorkingDirectory is the tree the launch agent was installed beside; a relative
+       path here would resolve against / and launch an agent that cannot find its own
+       configuration. -->
+  <key>WorkingDirectory</key><string>__PEERFORGE_ROOT__</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key>
+  <dict><key>SuccessfulExit</key><false/></dict>
+  <key>StandardOutPath</key><string>__PEERFORGE_ROOT__/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key><string>__PEERFORGE_ROOT__/logs/launchd.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PYTHONUNBUFFERED</key><string>1</string></dict>
+</dict>
+</plist>

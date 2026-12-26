@@ -1,0 +1,13 @@
+id: FEAT-UI-SURFACES
+title: Standalone dashboards and workbench splits
+spec_ref:
+  part: '349'
+invariants:
+- INV-5168
+- INV-5169
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Overview, Quality, and Cost are standalone dashboards; Review, Sources,
+  and Runs use a surface-local Scope/Focus/Context workbench; Settings uses sections
+  as Scope; Work remains composer plus run detail.

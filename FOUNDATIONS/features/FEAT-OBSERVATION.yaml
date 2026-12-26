@@ -1,0 +1,12 @@
+id: FEAT-OBSERVATION
+title: Observation integrity contracts
+spec_ref:
+  part: '356'
+invariants:
+- INV-5202
+- INV-5203
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Five read outcomes, four write states, config ownership, and a visible budget
+  stop.

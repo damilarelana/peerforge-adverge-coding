@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-RUN-INPUTS",
+  "nodes": [
+    {
+      "id": "FEAT-RUN-INPUTS",
+      "label": "FEAT-RUN-INPUTS"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-RUN-INPUTS",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

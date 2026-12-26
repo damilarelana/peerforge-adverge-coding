@@ -1,0 +1,23 @@
+%% Swarm mode family — peerforge-adverge-coding (Parts 394–395).
+%% Eight AC modes are selectable; three capabilities compose runs and keep
+%% their legacy routes so a saved link resolves. The router normalises every
+%% accepted spelling to the canonical hash route.
+flowchart LR
+  REQ["#/work/<spelling>"] --> ROUTER{"pf-registry normalise"}
+  ROUTER --> AC{"isMode?"}
+  AC -->|"yes"| M0["swarm_solo"]
+  AC -->|"yes"| M1["swarm_relay"]
+  AC -->|"yes"| M2["swarm_sequential"]
+  AC -->|"yes"| M3["swarm_convergence"]
+  AC -->|"yes"| M4["swarm_sidekick"]
+  AC -->|"yes"| M5["swarm_verifier"]
+  AC -->|"yes"| M6["swarm_reviewer"]
+  AC -->|"yes"| M7["swarm_phased"]
+  AC -->|"no"| CAP{"isCapability?"}
+  CAP -->|"yes"| C0["swarm_batch"]
+  CAP -->|"yes"| C1["swarm_rsi"]
+  CAP -->|"yes"| C2["swarm_system"]
+  C0 --> PANEL["capability card<br/>adverge run --capability batch"]
+  C1 --> PANEL1["capability card<br/>adverge run --capability rsi"]
+  C2 --> PANEL2["capability card<br/>adverge run --capability system"]
+  CAP -->|"no"| NF["not-found"]

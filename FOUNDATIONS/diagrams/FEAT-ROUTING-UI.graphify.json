@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-ROUTING-UI",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-ROUTING-UI",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

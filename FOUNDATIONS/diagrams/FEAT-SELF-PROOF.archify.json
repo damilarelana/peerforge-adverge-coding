@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-SELF-PROOF",
+  "nodes": [
+    {
+      "id": "FEAT-SELF-PROOF",
+      "label": "FEAT-SELF-PROOF"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-SELF-PROOF",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+flowchart TB
+  N["COMP-OBSERVABILITY<br/>Observation component"]:::focal
+  T0["FEAT-OBSERVATION"]:::other
+  N -->|enables| T0
+  T1["FEAT-SELF-PROOF"]:::other
+  N -->|enables| T1
+  T2["INV-5202"]:::other
+  N -->|protected_by| T2
+  T3["INV-5205"]:::other
+  N -->|protected_by| T3
+  classDef focal fill:#1A1A2E,stroke:#4DD0E1,stroke-width:2px,color:#F8F8F2;
+  classDef other fill:#1A1A2E,stroke:#BD93F9,stroke-width:2px,color:#F8F8F2;

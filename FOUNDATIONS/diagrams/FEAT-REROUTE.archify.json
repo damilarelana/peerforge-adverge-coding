@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-REROUTE",
+  "nodes": [
+    {
+      "id": "FEAT-REROUTE",
+      "label": "FEAT-REROUTE"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-REROUTE",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

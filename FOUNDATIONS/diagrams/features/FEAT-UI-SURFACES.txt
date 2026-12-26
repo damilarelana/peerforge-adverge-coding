@@ -1,0 +1,8 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│ FEAT-UI-SURFACES: Standalone dashboards and workbench splits                │
+├────────────────────────────────────────────────────────────────────────────┤
+│   enabled_by → COMP-SHELL                                                   │
+│   enabled_by → COMP-OBSERVABILITY                                           │
+│   protected_by → INV-5168                                                   │
+│   protected_by → INV-5169                                                   │
+└────────────────────────────────────────────────────────────────────────────┘

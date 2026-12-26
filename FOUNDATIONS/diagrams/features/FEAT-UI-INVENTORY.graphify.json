@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "FEAT-UI-INVENTORY: Closed frontend inventory",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-UI-INVENTORY",
+      "label": "Closed frontend inventory",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5198",
+      "label": "INV-5198",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-INVENTORY",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-INVENTORY",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-INVENTORY",
+      "target": "INV-5198",
+      "label": "protected_by"
+    }
+  ]
+}

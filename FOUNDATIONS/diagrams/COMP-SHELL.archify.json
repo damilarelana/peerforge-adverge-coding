@@ -1,0 +1,20 @@
+{
+  "type": "architecture",
+  "title": "COMP-SHELL",
+  "nodes": [
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL"
+    },
+    {
+      "id": "feature",
+      "label": "feature"
+    }
+  ],
+  "edges": [
+    {
+      "from": "COMP-SHELL",
+      "to": "feature"
+    }
+  ]
+}

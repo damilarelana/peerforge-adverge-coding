@@ -1,0 +1,32 @@
+Part 361 §361.7 — compounding layer (ASCII twin)
+
+  completed session
+   (adapters, grounding tiers, refutation)
+        |
+        +----------------------------+-----------------------------+
+        |                            |                             |
+        v                            v                             v
+  Magero phase at entry        BlindSpotAtlas                Magero rotation
+        |                    deterministic 128-d            at cycle_length
+        |                    embedding, one region           blind -> observe
+        |                    per failure type                 -> informed
+        |                            |                             |
+   +----+----+----+                  v                             v
+   |         |    |            decision(question)          applies to the
+ blind   observe informed            |                       NEXT session only
+   |         |    |          count >= refuse_count
+   |         |    |          and confidence >= min_confidence
+   |         |    |          and refuse_enabled
+   |         |    |                  |
+   v         v    v          +-------+--------+
+ record   write  consume     |                |
+ nothing  record patterns   clear           warn            refused
+          |       |          |                |                 |
+          |       |          v                v                 v
+          |       |       proceed         proceed +        halted,
+          |       |       silently        show region      reason=blind_spot
+          |       |
+          +-------+--- rotation advances regardless of phase
+
+  A write error sets observatory: "failed:<Error>" on the session result and
+  the run continues. Compounding observes; it never gates the current run.

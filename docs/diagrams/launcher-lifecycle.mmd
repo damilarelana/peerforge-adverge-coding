@@ -1,0 +1,13 @@
+flowchart LR
+  CODING["coding / pf-coding"] --> MODE{"mode"}
+  MODE -->|TTY default or --tui| PROBE["probe loopback /api/v3/health"]
+  MODE -->|--web| PROBE
+  MODE -->|--serve| SERVE["adverge.cli serve args"]
+  MODE -->|--gui| GUI["native GUI launcher"]
+  MODE -->|--doctor| DOC["read-only doctor"]
+  MODE -->|--tui --help| HELP["TUI help (no service)"]
+  PROBE -->|healthy| TUI["adverge.cli tui"]
+  PROBE -->|down and autostart allowed| START["spawn adverge.cli serve --host 127.0.0.1 --port N"]
+  PROBE -->|down and --no-start| ERR["named service_unavailable"]
+  START -->|bounded readiness| TUI
+  START -->|bounded readiness| WEB["xdg-open web console"]

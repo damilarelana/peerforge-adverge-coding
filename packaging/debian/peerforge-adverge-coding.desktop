@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Coding (GUI)
+GenericName=Adversarial code engine
+Comment=Run and inspect the local PeerForge Adverge coding engine
+Exec=coding --gui
+Icon=peerforge-adverge-coding
+Terminal=false
+Categories=Development;Utility;
+Keywords=peerforge;adverge;agents;verification;coding;
+StartupNotify=true
+StartupWMClass=PeerForge Adverge Coding
+X-GNOME-FullName=Coding (GUI)

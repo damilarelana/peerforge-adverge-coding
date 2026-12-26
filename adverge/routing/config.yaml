@@ -1,0 +1,29 @@
+# Routing configuration (Parts 59, 125, 141).
+# Prices are USD per million tokens. Every declared route is used by the router;
+# a route not listed here cannot be selected (no implicit default).
+models:
+  - provider: openrouter
+    model: free-model
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    context_window: 32000
+    quality: 0.7
+    enabled: true
+  - provider: nvidia
+    model: free-model
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    context_window: 32000
+    quality: 0.7
+    enabled: true
+
+chains:
+  - name: default
+    purpose: operator-bound free routes; bind harnesses to a provider record for dispatch
+    routes:
+      - openrouter/free-model
+      - nvidia/free-model
+  - name: degraded
+    purpose: free fallback when the primary route is unavailable
+    routes:
+      - nvidia/free-model

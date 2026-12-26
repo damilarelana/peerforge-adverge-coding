@@ -1,0 +1,14 @@
+purge_list:
+- marker: PURGED-AGENT-1
+  sha256: f31df36d59734c12ccdb2c12bba84a7cceff391775303d110e2a7b14513853fc
+  note: digest only; no literal identifier is stored
+- marker: PURGED-AGENT-2
+  sha256: 7c7976e1b982a85045f188d4fb8aad2aa2a6ab2f68ba30a724e69c706becad0d
+  note: digest only; no literal identifier is stored
+- marker: PURGED-AGENT-3
+  sha256: 57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93
+  note: digest only; no literal identifier is stored
+- marker: PURGED-AGENT-4
+  sha256: 61eb22142a9ded8ad2b2fbee224cf31ea25c7b1af74486583069b6ba610551f1
+  note: digest only; no literal identifier is stored
+policy: validate_pool() uses the canonical six-agent allowlist (Part 363); any other id is rejected.

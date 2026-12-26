@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-MEMBERSHIP",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-MEMBERSHIP",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

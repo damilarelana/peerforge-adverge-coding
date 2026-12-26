@@ -1,0 +1,5 @@
+flowchart LR
+  S["Report/text/table upload"] --> C["Citation audit or dataset curation"]
+  C --> I["Local fulltext index or source cell"]
+  I --> V["Deterministic quote/location verification"]
+  V --> O["Bounded store + API/CLI result"]

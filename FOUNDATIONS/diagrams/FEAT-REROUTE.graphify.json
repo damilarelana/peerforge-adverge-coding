@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-REROUTE",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-REROUTE",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

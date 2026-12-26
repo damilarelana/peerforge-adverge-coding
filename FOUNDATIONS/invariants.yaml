@@ -1,0 +1,116 @@
+invariants:
+- id: INV-5039
+  note: summary row — highest declared invariant and the next free id; Part 348 (agent
+    membership and graceful loss) allocated INV-5147..INV-5167
+  max_inv: 5167
+  next_free: 5168
+- id: INV-5147
+  severity: H
+  owner_part: 348
+  statement: An agent is the tuple (harness, route, model); health is computed per
+    axis and never collapsed into one boolean.
+- id: INV-5148
+  severity: H
+  owner_part: 348
+  statement: Every spawn outcome is classified into exactly one §348.2 code before
+    any policy runs; unmatched is u_unclassified with its axis derived from route
+    health.
+- id: INV-5149
+  severity: H
+  owner_part: 348
+  statement: One circuit exists per provider and is shared by every member bound to
+    it; an outage opens one circuit and one ledger line per round.
+- id: INV-5150
+  severity: H
+  owner_part: 348
+  statement: A withdrawn member is never eligible for substitution or failover, no
+    path clears a withdrawal without an explicit operator restore, and a scope-global
+    withdrawal is honoured by every later run until it is restored.
+- id: INV-5151
+  severity: H
+  owner_part: 348
+  statement: Membership is frozen at dispatch; a mid-run mutation appends
+    membership.frozen_ignored and never mutates the in-flight pool.
+- id: INV-5152
+  severity: H
+  owner_part: 348
+  statement: Quorum is re-evaluated at every round boundary from present drafts,
+    never from configured members.
+- id: INV-5153
+  severity: H
+  owner_part: 348
+  statement: Below quorum_floor the run follows on_degrade deterministically
+    (continue, pause, fail); no path continues silently.
+- id: INV-5154
+  severity: H
+  owner_part: 348
+  statement: A single present member yields run_class last_agent_standing, verdict
+    verification_only_pass, adversarial false, REVISE skipped, and no group-experience
+    convergence write.
+- id: INV-5155
+  severity: H
+  owner_part: 348
+  statement: A converged verdict is accepted only when effective_quorum >= 2 and the
+    run class is adversarial; the predicate and tiebreaker weights are unchanged.
+- id: INV-5156
+  severity: H
+  owner_part: 348
+  statement: Failover preserves the agent id and critic identity; substitution is
+    bounded per stage and records a tombstone so statistics never transfer.
+- id: INV-5157
+  severity: H
+  owner_part: 348
+  statement: A member is spawn-eligible only when its harness probe passes, its
+    provider circuit is closed, and its model is listed.
+- id: INV-5158
+  severity: H
+  owner_part: 348
+  statement: Pause takes effect at a round boundary only; no phase is aborted
+    mid-execution and the run remains resumable.
+- id: INV-5159
+  severity: M
+  owner_part: 348
+  statement: Health is emitted once per round with per-axis fields and measured_at;
+    values older than stale_after_seconds render as stale.
+- id: INV-5160
+  severity: M
+  owner_part: 348
+  statement: Every membership, route, health and decision transition appends one line
+    to an append-only ledger; the state file is written atomically.
+- id: INV-5161
+  severity: M
+  owner_part: 348
+  statement: A decision request is announced once per transition, never per round.
+- id: INV-5162
+  severity: M
+  owner_part: 348
+  statement: on_degrade, degrade_floor and allow_last_agent_standing come from
+    configuration with documented defaults; quorum_floor_source mode_minimum tracks the
+    mode table.
+- id: INV-5163
+  severity: M
+  owner_part: 348
+  statement: The eight-surface register, density budget, five provenance values and
+    hint contract are unchanged; the new operator surface is one status-bar cell and one
+    region inside Runs.
+- id: INV-5164
+  severity: M
+  owner_part: 348
+  statement: agent_membership.enabled false yields byte-identical run behaviour and
+    ledger content to the pre-Part system.
+- id: INV-5165
+  severity: M
+  owner_part: 348
+  statement: The legacy GET /api/v3/agents/health boolean map keeps its response
+    shape; per-axis data is served by the additive route.
+- id: INV-5166
+  severity: M
+  owner_part: 348
+  statement: Substitution and failover never change the mode, role bindings,
+    tiebreaker weights, or verification thresholds of the run they rescue.
+- id: INV-5167
+  severity: H
+  owner_part: 348
+  statement: The matrix is authoritative for where a member runs and membership is
+    authoritative for whether it may; get_active_harnesses, the matrix CLI and the
+    active-harness endpoint all subtract withdrawn members.

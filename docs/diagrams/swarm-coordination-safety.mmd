@@ -1,0 +1,14 @@
+flowchart TD
+  T["Operator task<br/>selectable AC mode"] --> P["Agent plan<br/>selected harnesses"]
+  P --> B["TaskBoard / TaskTreeRun<br/>announce · assign · notes · subtasks · landed"]
+  B --> L["Lead<br/>plan · assign · review · synthesize"]
+  B --> H["Helpers<br/>claim leaf · split · land"]
+  L --> S["Layered action monitor<br/>PreSpawnMonitor prompt + argv"]
+  H --> S
+  S -->|observe| R["Recorded findings<br/>monitor/actions.jsonl"]
+  S -->|enforce member block| M["Refuse member call"]
+  S -->|enforce team block| D["Write .blocked.json<br/>park for human review"]
+  B --> O["OfflineMonitor<br/>cross-agent correlation"]
+  R --> O
+  O --> A["result.json · Swarm Activity<br/>Live Swarm Map fallback"]
+  B --> A

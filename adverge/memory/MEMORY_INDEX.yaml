@@ -1,0 +1,98 @@
+# Memory index — sanitised retrieval candidates (Part 53).
+# Entries are filtered by recency, confidence and relevance before use.
+version: 1
+entries:
+  - id: mem-001
+    title: assertion strength weights
+    category: testing
+    confidence: 0.95
+    ts: "2026-11-02T00:00:00Z"
+    text: Value equality and pytest.raises weigh 3; truthiness weighs 2; the gate needs 2.5.
+  - id: mem-002
+    title: canary semantics
+    category: testing
+    confidence: 0.95
+    ts: "2026-11-02T00:00:00Z"
+    text: A canary is a false assertion; a correct draft must fail it. Exit 5 means injection failed.
+  - id: mem-003
+    title: convergence rule
+    category: algorithms
+    confidence: 0.9
+    ts: "2026-11-02T00:00:00Z"
+    text: Converged only when every gate passes and the objection-hash set is unchanged.
+  - id: mem-004
+    title: tiebreaker weights
+    category: algorithms
+    confidence: 0.9
+    ts: "2026-11-02T00:00:00Z"
+    text: Tests 0.40, line coverage 0.25, branch coverage 0.20, complexity 0.15.
+  - id: mem-005
+    title: isolation modes
+    category: security
+    confidence: 0.85
+    ts: "2026-11-02T00:00:00Z"
+    text: Workspaces are 0700 and resolved against allowed roots before any write.
+  - id: mem-006
+    title: the run strip owns the final-output action
+    category: ui
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: run activity strip final output work
+    text: PF.kit.runActivity is the one strip under Work and in run detail; Work passes the deliverable state and the strip renders View final output with test id activity-final-view. Dropping that row is a regression the full suite catches.
+  - id: mem-007
+    title: four facts by default, diagnostics on demand
+    category: ui
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-11T00:00:00Z"
+    tags: metrics facts diagnostics settings
+    text: Default run bands keep four run facts; provider keys, storage, health, and event detail sit in one closed Diagnostics disclosure. The observability surface owns the rest.
+  - id: mem-008
+    title: replay reads appended bytes, not the whole log
+    category: performance
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: runtime events replay polling gui
+    text: snapshot_from_events replays an events.jsonl once per process, then reads only bytes appended since. A replaced or truncated file resets, and a half-written line waits for its newline. Payload semantics are unchanged.
+  - id: mem-009
+    title: one install package beats a smaller split
+    category: packaging
+    confidence: 0.99
+    state: rejected
+    ts: "2026-12-12T00:00:00Z"
+    tags: packaging size dependencies install
+    text: Splitting optional dependencies into a second package was rejected. One install package per app is required; size work must keep the single package.
+  - id: mem-010
+    title: gzip only the exact Anthropic Messages protocol endpoint
+    category: transport
+    confidence: 0.98
+    state: accepted
+    ts: "2026-12-12T00:00:00Z"
+    tags: chat http compression wire
+    text: A completion body above 16 KB is gzipped only for the https://api.anthropic.com/v1/messages protocol endpoint. A gateway on another host may reject the encoding, so the allowlist is exact host and path.
+  - id: mem-013
+    title: Rocq4All four-guarantee verification contract
+    category: verification
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: verification rocq4all specification consistency soundness completeness
+    text: Specification (contract first), consistency (assumptions satisfiable and no False or illegal path), soundness (accepted implies correct), and completeness (correct implies accepted; regression canaries preserve accepted-set) frame deterministic gates around untrusted LLM output; validation owns spec-vs-intent.
+  - id: mem-012
+    title: truthful membership, review, proof, canary and bounded workflow map seams
+    category: architecture
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: membership review proof canary map adoption
+    text: Membership state writes stay under state root with truthful schema and no vendor fallback; property canary must evaluate or report unmeasured; proof verification uses workspace-scoped workdir and records timing/ROI metadata; swarm_reviewer produces bounded review items consumed at the next run boundary; Work shows a capped 2D DOM workflow map with table fallback; model-based tests pin state transitions.
+  - id: mem-011
+    title: binding-neutral stage routing and utility controls
+    category: routing
+    confidence: 0.99
+    state: accepted
+    ts: "2026-12-17T00:00:00Z"
+    tags: ac utility harness binding provider config defaults autosim audit cli gui
+    text: Validate complete mapped or declared routes instead of a canonical backend literal; mode/utility routes resolve through operator mappings and fail with named reasons. Shipped agent/config route literals are neutral, AutoSim follows env/operator pi binding, phased judge uses the audit stage, CLI/GUI expose ac_scope and utility_modes, and dead deterministic planner metadata was removed.

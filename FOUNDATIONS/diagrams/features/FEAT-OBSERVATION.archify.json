@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FEAT-OBSERVATION: Observation integrity contracts",
+    "theme": "dark",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-OBSERVATION",
+      "label": "Observation integrity contracts",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5202",
+      "label": "INV-5202",
+      "type": "other"
+    },
+    {
+      "id": "INV-5203",
+      "label": "INV-5203",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-OBSERVATION",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-OBSERVATION",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-OBSERVATION",
+      "target": "INV-5202",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-OBSERVATION",
+      "target": "INV-5203",
+      "label": "protected_by"
+    }
+  ]
+}

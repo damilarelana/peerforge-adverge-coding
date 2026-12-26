@@ -1,0 +1,21 @@
+# Legacy top-level per-item diagram sets: retained, not canonical.
+# Canonical generated sets live in features/ and components/.
+# Source: FOUNDATIONS/features/*.yaml and FOUNDATIONS/components/*.yaml.
+# Rule and rationale: FOUNDATIONS/diagrams/README.md.
+# Enforced by tests/test_foundations_diagrams.py. Do not add IDs here.
+FEAT-DECISIONS
+FEAT-MEMBERSHIP
+FEAT-OBSERVATION
+FEAT-REROUTE
+FEAT-ROUTING-UI
+FEAT-RUN-INPUTS
+FEAT-SELF-PROOF
+FEAT-SETTINGS-CONTROL
+FEAT-UI-BADGE
+FEAT-UI-DENSITY
+FEAT-UI-INVENTORY
+FEAT-UI-RAIL
+FEAT-UI-SHELL
+FEAT-UI-SURFACES
+COMP-OBSERVABILITY
+COMP-SHELL
