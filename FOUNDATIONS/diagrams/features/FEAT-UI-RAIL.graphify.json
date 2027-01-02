@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "FEAT-UI-RAIL: Status bar without a left rail",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-UI-RAIL",
+      "label": "Status bar without a left rail",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5193",
+      "label": "INV-5193",
+      "type": "other"
+    },
+    {
+      "id": "INV-5194",
+      "label": "INV-5194",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-RAIL",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-RAIL",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-RAIL",
+      "target": "INV-5193",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-UI-RAIL",
+      "target": "INV-5194",
+      "label": "protected_by"
+    }
+  ]
+}

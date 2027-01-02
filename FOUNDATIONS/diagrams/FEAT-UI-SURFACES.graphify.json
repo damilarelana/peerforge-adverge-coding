@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-UI-SURFACES",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-SURFACES",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

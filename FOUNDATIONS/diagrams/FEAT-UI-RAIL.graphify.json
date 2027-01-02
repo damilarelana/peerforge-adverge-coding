@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-UI-RAIL",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-RAIL",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

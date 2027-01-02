@@ -1,0 +1,29 @@
+Part 361 §361.6 — CPU microarchitectural probe (ASCII twin)
+
+  measure_hot_path(module_path, n_calls)
+        |
+        v
+  perf available? -- no --> skipped: perf_not_available   (report n/a, never 0)
+        | yes
+        v
+  platform event known? -- no --> skipped: no_platform_event
+        | yes        x86: ld_blocks.store_forward   ARM: ld_blocks_partial
+        v
+  n_calls >= 100000? -- no --> skipped: too_few_calls
+        | yes
+        v
+  module under adverge/retrieval/? -- no --> skipped: outside_scope
+        | yes                              (network I/O is out of scope)
+        v
+  perf stat -e <event> <python> -m <module> --bench --calls N
+        |
+        v
+  event line parsed? -- no --> failures = null, skipped: parse_failed
+        | yes
+        v
+  failures_per_million_calls
+  platform_relative = true
+  budget <= 50 failures / 10^6 calls
+
+Never fabricate a zero: every unavailable measurement is a named `skipped`
+reason, and ARM results are compared only to ARM baselines.

@@ -1,0 +1,18 @@
+Package: peerforge-adverge-coding
+Version: 9.10.35
+Section: devel
+Priority: optional
+Architecture: amd64
+Maintainer: PeerForge <peerforge@localhost>
+Depends: python3 (>= 3.10), systemd, python3-venv, ca-certificates, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1, libnss3, libnspr4, libatk1.0-0t64 | libatk1.0-0, libatk-bridge2.0-0t64 | libatk-bridge2.0-0, libcups2t64 | libcups2, libdrm2, libxkbcommon0, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libgbm1, libasound2t64 | libasound2, ffmpeg, libcairo2, libpango-1.0-0, libpangocairo-1.0-0, libgl1, zstd
+Recommends: python3-yaml, peerforge-adverge
+Description: PeerForge Adverge v9.10 - Coding engine
+ Adversarial convergence engine with nine execution modes, an execution
+ ledger, a FastAPI service, and the mission-control web shell.
+ .
+ Installs the application under /opt/peerforge-adverge-coding, a namespaced
+ systemd unit, the TUI-first `coding` / `pf-coding` launchers, the legacy
+ `peerforge-adverge-coding` serve/--tui wrapper, and native GTK/WebKit plus
+ terminal desktop entries. The native client runs the same shell against a
+ managed loopback sidecar, so the service can coexist with other
+ PeerForge-derived engines on the same host.

@@ -1,0 +1,3 @@
+{"authority": "design/specs/archive/improvement-plans/remove-*.md", "description": "deepseek-pro-claude family", "entry_id": "purge-1", "reason": "E-PURGE-582; incompatible backend or Google-API coupling", "removed_item_id": "PURGED-AGENT-1"}
+{"authority": "design/specs/archive/improvement-plans/remove-*.md", "description": "codex family", "entry_id": "purge-2", "reason": "E-PURGE-582; incompatible backend or Google-API coupling", "removed_item_id": "PURGED-AGENT-2"}
+{"authority": "design/specs/archive/improvement-plans/remove-*.md", "description": "agy family", "entry_id": "purge-3", "reason": "E-PURGE-582; incompatible backend or Google-API coupling", "removed_item_id": "PURGED-AGENT-3"}

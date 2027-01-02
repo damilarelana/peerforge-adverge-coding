@@ -1,0 +1,11 @@
+id: FEAT-MEMBERSHIP
+title: Agent membership and two-axis health
+spec_ref:
+  part: '348'
+invariants:
+- INV-5147
+- INV-5148
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Per-run members with liveness and quality kept separate, plus durable withdrawals.

@@ -1,0 +1,17 @@
+{
+  "abi_version": 1,
+  "artifacts": {
+    "native/dist/libpeerforge_abi.so": "75fce4179014348ffc284e60f3b388c4c7aec914fe47ec841780675e7f1ba22a",
+    "native/dist/libpeerforge_canon.so": "908944a24af400f66c94fc1f885133d2148e2057f6c25acc03f11d2cf61dfde8",
+    "native/dist/libpeerforge_embed.so": "dcc20645eaa814f34e6f33bb980c88b80e2b8d63eab1ba7047ca55a8f9685d60",
+    "native/dist/libpeerforge_graph.so": "264815be965c792cb2e0f92ccb247b71ce4897ce222ef54c7928f8fa4262c319",
+    "native/dist/libpeerforge_pattern.so": "ffdecf6ac78f502f693004cfd7a709d5197c8130993732ee0e84350d902bf435",
+    "native/dist/libpeerforge_spawn.so": "9b7811fbf92e5a79da4d236c7e8a214f5cbdf6caaf3a6868cc286207ed2a22a1",
+    "native/dist/libpeerforge_stream.so": "26de2b69a4299d51473885ae0d02abc86ff4f2f0df43bf1ffe2f11a47148339f",
+    "native/dist/libpeerforge_trace.so": "9813aa513b5f8c7d8f6c193c8eb3d1fd7ee09de505ae650e0b8a08fcd4922a18",
+    "native/dist/pf-cli": "6a66330106c96e169f74e66bc9d7d116b8eb7dcc4876aa0f48c5bf66f9e7e6f0",
+    "native/dist/pf-matrix": "f64a41cca6dcecd4ea1cfeea5b94047e93f2a54a527fabbbc938c07546a0ab3f",
+    "native/dist/pf-stream": "c0c3686d9bbbdedf54457a6fe060965ddd843e81c89cf37e2ec531db13480b6e"
+  },
+  "note": "Regenerate with `make manifest` after any native rebuild."
+}

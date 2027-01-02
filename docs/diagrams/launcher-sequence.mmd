@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant U as Operator
+  participant L as coding / pf-coding launcher
+  participant S as loopback service
+  participant T as Coding TUI
+  U->>L: coding (TTY, no args) or --tui
+  L->>S: GET /api/v3/health
+  alt healthy service
+    S-->>L: healthy
+  else down and autostart allowed
+    L->>L: lock and pid under user state, log under user cache
+    L->>S: spawn adverge.cli serve --host 127.0.0.1 --port N
+    L->>S: bounded readiness polling
+  end
+  L->>T: adverge.cli tui with ADVERGE_API_BASE
+  T-->>U: terminal operator console
+  Note over S,T: service and runs stay alive after TUI exit

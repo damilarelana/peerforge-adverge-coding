@@ -1,0 +1,12 @@
+id: FEAT-UI-SHELL
+title: Operator shell, surface registry, and sub-view control
+spec_ref:
+  part: '341'
+invariants:
+- INV-5020
+- INV-5021
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: One shell, eight surfaces, one mounted surface, a page-header sub-view control,
+  and a status bar without an app-wide rail.

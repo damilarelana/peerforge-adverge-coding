@@ -1,0 +1,28 @@
+Part 361 §361.4 — Proposer / Falsifier / Judge isolation (ASCII twin)
+
+  Proposer                     Session SourceRegistry
+     |                                  |
+     |-- resolve(citation_id) --------->|
+     |                                  |
+     |<-- SourceRecord | none ----------|
+     |                                  |
+     |  none: verdict=refuted, support=unsupported,
+     |        unverified_reason="citation not found in this session registry"
+     |                                  |
+     |-- Verification(verdict=pending) ->|
+     v                                  |
+  Falsifier  (never sees a Judge verdict)
+     |
+     |  issues counter-queries; records probes
+     |
+     v
+  Judge  (must be a distinct agent from Proposer)
+     |
+     +-- any probe contradicts --> verdict=refuted,  refutation=refuted
+     +-- no contradiction ------> verdict=survived, refutation=done_no_contrary
+
+Invariants:
+  INV-5215  Falsifier cannot see the Judge verdict before generating probes.
+  INV-5216  judge() raises when judge_agent == proposer_agent.
+  INV-5222  A missing citation is refuted, never survived.
+  INV-5223  Refutation states: not_run, running, survived, refuted, done_no_contrary.

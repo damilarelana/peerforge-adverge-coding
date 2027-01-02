@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-UI-RAIL",
+  "nodes": [
+    {
+      "id": "FEAT-UI-RAIL",
+      "label": "FEAT-UI-RAIL"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-UI-RAIL",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+# Quality gates — the values the engine enforces. `adverge/config.json` is the
+# authority; this file is the policy view used by reports and the doctor.
+gates:
+  - id: G-PYTEST
+    metric: pytest
+    operator: equals
+    value: 0
+    blocking: true
+  - id: G-COVERAGE-LINE
+    metric: coverage_line
+    operator: gte
+    value: 0.80
+    blocking: true
+  - id: G-COVERAGE-BRANCH
+    metric: coverage_branch
+    operator: gte
+    value: 0.70
+    blocking: true
+  - id: G-CANARY
+    metric: canary_all_failed
+    operator: is
+    value: true
+    blocking: true
+  - id: G-MYPY
+    metric: mypy_exit
+    operator: equals
+    value: 0
+    blocking: true
+  - id: G-RUFF
+    metric: ruff_exit
+    operator: equals
+    value: 0
+    blocking: true
+  - id: G-COMPLEXITY
+    metric: cyclomatic_complexity
+    operator: lt
+    value: 15
+    blocking: true
+  - id: G-ASSERTIONS
+    metric: assertion_strength
+    operator: gte
+    value: 2.5
+    blocking: true
+  - id: G-DEAD-CODE
+    metric: dead_code_lines
+    operator: lte
+    value: 5
+    blocking: true

@@ -1,0 +1,8 @@
+# native/rust/rust-toolchain.toml
+# The workspace asks for "stable" rather than pinning 1.85: reqwest's rustls stack
+# resolves to icu/idna crates that require rustc >= 1.88, and a pin below the
+# dependency floor fails before a single line of this workspace is compiled. The
+# minimum this code needs is stated once, in Cargo.toml's rust-version.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

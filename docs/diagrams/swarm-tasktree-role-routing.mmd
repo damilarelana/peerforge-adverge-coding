@@ -1,0 +1,11 @@
+flowchart LR
+  R["Roster harnesses<br/>config agents"] --> AP["Agent plan resolver<br/>dynamic lead + helper-1..N"]
+  AP --> V{"Team size >= 2<br/>valid unique roles?"}
+  V -->|no| X["Refuse before dispatch<br/>config unchanged"]
+  V -->|yes| RT["Route resolver<br/>harness mapping / declared route"]
+  RT --> RU{"Provider + model route<br/>available?"}
+  RU -->|no| Y["Refuse tasktree_route_unavailable<br/>no board created"]
+  RU -->|yes| UI["Settings Agents<br/>role selects + swap + route preview"]
+  UI --> TB["TaskBoard<br/>coordination/board.json"]
+  TB --> RUN["Lead / helper calls<br/>budget reminders + monitor"]
+  RUN --> RES["result.json<br/>final accepted or gap report"]

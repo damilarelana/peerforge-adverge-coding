@@ -1,0 +1,13 @@
+id: FEAT-UI-DENSITY
+title: Density, darker theme, and surface shape
+spec_ref:
+  part: '347'
+invariants:
+- INV-5040
+- INV-5041
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: 'Working density is 30/28/24px rows with 13/12/10px type on a #0F0F1A
+  canvas; dashboards stay standalone and workbenches use Scope/Focus/Context with
+  dense tables and compact label/value inspectors.'

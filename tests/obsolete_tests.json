@@ -1,0 +1,6 @@
+{
+  "obsolete_tests": [
+    {"node": "test_part379_chain.py::test_error_code_vocabulary_is_the_24_from_the_plan", "reason": "renamed (24 -> 25): §367.20 added E_SEQ_PROHIBITED_HARNESS; the body is the same check plus two assertions, and the old name carried a number the test no longer asserts"},
+    {"node": "test_provider_routing.py::test_anthropic_discovery_uses_its_native_headers", "reason": "renamed to ..._messages_protocol_...: the test asserts the Messages protocol's headers, not a vendor; the retired vendor prefix in the old name made the repository audit carry an exemption it did not need"}
+  ]
+}

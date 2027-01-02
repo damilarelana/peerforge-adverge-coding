@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-ROUTING-UI",
+  "nodes": [
+    {
+      "id": "FEAT-ROUTING-UI",
+      "label": "FEAT-ROUTING-UI"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-ROUTING-UI",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

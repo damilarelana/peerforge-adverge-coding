@@ -1,0 +1,204 @@
+{
+  "spec": "design/specs/peerforge-adverge-v9.10-spec.md",
+  "generated_by": "scripts/gap_manifest.py",
+  "note": "Every path the v9.10 spec names as a build obligation is reported as PRESENT or MISSING from disk. PRESENT means the path exists and imports; it does not mean the owning Part is complete. reports/BUILD_INVENTORY.csv records which present modules are fail-closed interface stubs, and reports/STUB_REGISTER.csv records the spec's own declared stub sites.",
+  "counts": {
+    "total": 24,
+    "present": 24,
+    "missing": 0
+  },
+  "artifacts": [
+    {
+      "path": "scripts/continuity/validate_spec.py",
+      "referenced_by_spec": true,
+      "reference_count": 88,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/check_foundations_sync.py",
+      "referenced_by_spec": true,
+      "reference_count": 6,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/checkpoint.py",
+      "referenced_by_spec": true,
+      "reference_count": 34,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/resume.py",
+      "referenced_by_spec": true,
+      "reference_count": 26,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/preflight.py",
+      "referenced_by_spec": true,
+      "reference_count": 41,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/postflight.py",
+      "referenced_by_spec": true,
+      "reference_count": 22,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/cross_ref_auditor.py",
+      "referenced_by_spec": true,
+      "reference_count": 7,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/detect_complexity.py",
+      "referenced_by_spec": true,
+      "reference_count": 15,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/regenerate.py",
+      "referenced_by_spec": true,
+      "reference_count": 18,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/mcp_server.py",
+      "referenced_by_spec": true,
+      "reference_count": 92,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/continuity/_recompute_hash.py",
+      "referenced_by_spec": true,
+      "reference_count": 20,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "FOUNDATIONS/mcp_server.py",
+      "referenced_by_spec": true,
+      "reference_count": 92,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "mutation_test.py",
+      "referenced_by_spec": true,
+      "reference_count": 2,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "STUB_REGISTER.csv",
+      "referenced_by_spec": true,
+      "reference_count": 42,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "INV_REMAP.csv",
+      "referenced_by_spec": true,
+      "reference_count": 12,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "FOUNDATIONS",
+      "referenced_by_spec": true,
+      "reference_count": 558,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "adverge/isolation.py",
+      "referenced_by_spec": true,
+      "reference_count": 15,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "docs/CAPABILITIES.md",
+      "referenced_by_spec": true,
+      "reference_count": 9,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "build_v95.py",
+      "referenced_by_spec": true,
+      "reference_count": 12,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "build_v98.py",
+      "referenced_by_spec": true,
+      "reference_count": 9,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "gui/native/peerforge_native.py",
+      "referenced_by_spec": true,
+      "reference_count": 6,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "packaging/debian/peerforge-adverge-coding.desktop",
+      "referenced_by_spec": true,
+      "reference_count": 1,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "packaging/debian/peerforge-adverge-coding.svg",
+      "referenced_by_spec": true,
+      "reference_count": 1,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    },
+    {
+      "path": "scripts/verify_deb.sh",
+      "referenced_by_spec": true,
+      "reference_count": 5,
+      "on_disk": true,
+      "state": "PRESENT",
+      "owner": "repo"
+    }
+  ]
+}

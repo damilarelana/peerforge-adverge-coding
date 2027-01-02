@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FEAT-UI-SURFACES: Standalone dashboards and workbench splits",
+    "theme": "dark",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-UI-SURFACES",
+      "label": "Standalone dashboards and workbench splits",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5168",
+      "label": "INV-5168",
+      "type": "other"
+    },
+    {
+      "id": "INV-5169",
+      "label": "INV-5169",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-SURFACES",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-SURFACES",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-UI-SURFACES",
+      "target": "INV-5168",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-UI-SURFACES",
+      "target": "INV-5169",
+      "label": "protected_by"
+    }
+  ]
+}

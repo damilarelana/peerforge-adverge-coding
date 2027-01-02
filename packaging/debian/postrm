@@ -1,0 +1,15 @@
+#!/bin/sh
+# postrm: purge removes state, the app tree, and the env file under DPKG_ROOT.
+set -e
+NAME=peerforge-adverge-coding
+ROOT="${DPKG_ROOT:-}"
+if [ -z "$ROOT" ]; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+update-desktop-database -q "$ROOT/usr/share/applications" >/dev/null 2>&1 || true
+gtk-update-icon-cache -q -t -f "$ROOT/usr/share/icons/hicolor" >/dev/null 2>&1 || true
+if [ "$1" = "purge" ]; then
+    rm -rf "$ROOT/var/lib/$NAME" "$ROOT/opt/$NAME"
+    rm -f "$ROOT/etc/$NAME.env"
+fi
+exit 0

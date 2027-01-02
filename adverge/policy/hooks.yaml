@@ -1,0 +1,28 @@
+# Hook registry. A hook runs at the named point; a disabled hook does nothing
+# and is not treated as a pass. Only hooks listed here are invoked.
+hooks:
+  - id: H-INGEST-RETRIEVAL
+    point: pre_run
+    module: adverge.knowledge.retrieval_gate
+    function: should_retrieve
+    enabled: true
+  - id: H-INGEST-COMPLEXITY
+    point: pre_run
+    module: adverge.subsystems.complexity_router
+    function: suggest_mode
+    enabled: true
+  - id: H-POST-EVIDENCE
+    point: post_run
+    module: adverge.security.evidence_chain
+    function: EvidenceChain
+    enabled: true
+  - id: H-POST-EXTRACT
+    point: post_run
+    module: adverge.knowledge.extractor
+    function: extract_knowledge_hook
+    enabled: true
+  - id: H-VERIFY-GRADE
+    point: post_verification
+    module: adverge.verification.test_grader
+    function: grade_metrics
+    enabled: true

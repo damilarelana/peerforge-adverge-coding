@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "FEAT-MEMBERSHIP: Agent membership and two-axis health",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-MEMBERSHIP",
+      "label": "Agent membership and two-axis health",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5147",
+      "label": "INV-5147",
+      "type": "other"
+    },
+    {
+      "id": "INV-5148",
+      "label": "INV-5148",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-MEMBERSHIP",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-MEMBERSHIP",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-MEMBERSHIP",
+      "target": "INV-5147",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-MEMBERSHIP",
+      "target": "INV-5148",
+      "label": "protected_by"
+    }
+  ]
+}

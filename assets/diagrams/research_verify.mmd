@@ -1,0 +1,27 @@
+%% Part 361 §361.4 — Proposer / Falsifier / Judge isolation
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+sequenceDiagram
+    autonumber
+    participant P as Proposer
+    participant R as Session SourceRegistry
+    participant F as Falsifier
+    participant J as Judge (distinct agent)
+
+    P->>R: resolve citation id
+    alt id present and verdict ok
+        R-->>P: SourceRecord (text, evidence_level)
+        P->>P: claim support = entailed
+    else id absent
+        R-->>P: none
+        P->>P: verdict = refuted<br/>support = unsupported<br/>unverified_reason set
+    end
+    P->>F: Verification (verdict = pending)
+    Note over F: Falsifier never receives a Judge verdict
+    F->>F: issue counter-queries
+    F-->>J: probes + results
+    alt any probe contradicts
+        J->>J: verdict = refuted, refutation = refuted
+    else no contradiction
+        J->>J: verdict = survived, refutation = done_no_contrary
+    end
+    Note over P,J: judge_agent must differ from proposer_agent or judge() raises

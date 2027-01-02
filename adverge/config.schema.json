@@ -1,0 +1,132 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://peerforge.local/schemas/config-9.10.json",
+  "title": "PeerForge Adverge root configuration",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "modes",
+    "agents",
+    "meta",
+    "service"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "6.5"
+    },
+    "mode": {
+      "enum": [
+        "swarm_solo",
+        "swarm_relay",
+        "swarm_sequential",
+        "swarm_convergence",
+        "swarm_sidekick",
+        "swarm_verifier",
+        "swarm_reviewer",
+        "swarm_batch",
+        "swarm_rsi",
+        "swarm_system",
+        "swarm_tasktree"
+      ]
+    },
+    "modes": {
+      "type": "object",
+      "required": [
+        "swarm_solo",
+        "swarm_relay",
+        "swarm_convergence",
+        "swarm_sidekick",
+        "swarm_verifier",
+        "swarm_reviewer",
+        "swarm_batch",
+        "swarm_rsi",
+        "swarm_system"
+      ],
+      "properties": {
+        "swarm_tasktree": {
+          "type": "object"
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "harness",
+          "api_backend",
+          "api_base",
+          "api_key_env"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "harness": {
+            "type": "string",
+            "minLength": 1
+          },
+          "api_backend": {
+            "type": "string"
+          },
+          "api_base": {
+            "type": "string",
+            "format": "uri"
+          },
+          "api_key_env": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": "string"
+          },
+          "exec": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gpu_lease": {
+            "enum": [
+              "",
+              "local",
+              "heavy"
+            ]
+          },
+          "health_check": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "max_cost_per_run": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "service": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

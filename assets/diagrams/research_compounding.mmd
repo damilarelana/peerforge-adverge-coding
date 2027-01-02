@@ -1,0 +1,30 @@
+%% Part 361 §361.7 — compounding: Observatory, Blind-Spot Atlas, Magero
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart LR
+    S["Completed session<br/>adapters · grounding tiers · refutation"]:::ink
+    PH{"Magero phase at entry"}:::violet
+    BL["blind: record nothing<br/>rotation still advances"]:::amber
+    OB["observe: write one append-only<br/>Observatory record"]:::cyan
+    IN["informed: consume patterns<br/>in the next session"]:::cyan
+    ERR["write failure → observatory: failed<br/>run continues — never a gate"]:::amber
+    ATL[("BlindSpotAtlas<br/>deterministic 128-d embedding<br/>one region per failure type")]:::violet
+    DEC{"decision(question)<br/>count ≥ refuse_count and<br/>confidence ≥ min_confidence and<br/>refuse_enabled"}:::violet
+    CLR["clear"]:::cyan
+    WRN["warn: proceed, show the region"]:::amber
+    REF["refused: halted, reason blind_spot"]:::ink
+    ROT["rotation at cycle_length<br/>blind → observe → informed<br/>applies to the next session only"]:::violet
+
+    S --> PH
+    PH -- blind --> BL --> ROT
+    PH -- observe --> OB --> ROT
+    PH -- informed --> IN --> ROT
+    OB -. write error .-> ERR
+    S --> ATL --> DEC
+    DEC -- no --> CLR
+    DEC -- warn threshold --> WRN
+    DEC -- yes --> REF
+
+    classDef ink fill:#1A1A2E,stroke:#4DD0E1,color:#F8F8F2
+    classDef cyan fill:#4DD0E1,stroke:#1A1A2E,color:#1A1A2E
+    classDef amber fill:#FFB74D,stroke:#1A1A2E,color:#1A1A2E
+    classDef violet fill:#BD93F9,stroke:#1A1A2E,color:#1A1A2E

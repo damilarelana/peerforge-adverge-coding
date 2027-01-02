@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-DECISIONS",
+  "nodes": [
+    {
+      "id": "FEAT-DECISIONS",
+      "label": "FEAT-DECISIONS"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-DECISIONS",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

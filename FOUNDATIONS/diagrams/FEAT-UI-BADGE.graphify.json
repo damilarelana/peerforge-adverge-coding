@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-UI-BADGE",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-UI-BADGE",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

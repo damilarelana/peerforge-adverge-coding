@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Coding (TUI)
+GenericName=Terminal coding console
+Comment=Open the PeerForge Adverge Coding operator console in a terminal
+Exec=coding --tui
+TryExec=coding
+Icon=utilities-terminal
+Terminal=true
+Categories=Development;Utility;
+Keywords=peerforge;adverge;agents;verification;coding;tui;terminal;
+StartupNotify=false

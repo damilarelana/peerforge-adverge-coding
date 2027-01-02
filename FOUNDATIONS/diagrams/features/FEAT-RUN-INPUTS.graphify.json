@@ -1,0 +1,58 @@
+{
+  "meta": {
+    "title": "FEAT-RUN-INPUTS: Run inputs, files and event ledger",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "FEAT-RUN-INPUTS",
+      "label": "Run inputs, files and event ledger",
+      "type": "item"
+    },
+    {
+      "id": "COMP-SHELL",
+      "label": "COMP-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY",
+      "type": "other"
+    },
+    {
+      "id": "INV-5188",
+      "label": "INV-5188",
+      "type": "other"
+    },
+    {
+      "id": "INV-5189",
+      "label": "INV-5189",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-RUN-INPUTS",
+      "target": "COMP-SHELL",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-RUN-INPUTS",
+      "target": "COMP-OBSERVABILITY",
+      "label": "enabled_by"
+    },
+    {
+      "source": "FEAT-RUN-INPUTS",
+      "target": "INV-5188",
+      "label": "protected_by"
+    },
+    {
+      "source": "FEAT-RUN-INPUTS",
+      "target": "INV-5189",
+      "label": "protected_by"
+    }
+  ]
+}

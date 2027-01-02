@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "foundations": {
+      "command": "python3",
+      "args": ["FOUNDATIONS/mcp_server.py"],
+      "transport": "stdio"
+    }
+  }
+}

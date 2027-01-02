@@ -1,0 +1,34 @@
+%% Part 361 §361.6 — CPU microarchitectural probe decision tree
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    A["measure_hot_path(module, n_calls)"]:::ink
+    B{"perf available?"}:::violet
+    K1["skipped: perf_not_available<br/>report n/a — never 0"]:::amber
+    C{"platform event known?<br/>x86: ld_blocks.store_forward<br/>ARM: ld_blocks_partial"}:::violet
+    K2["skipped: no_platform_event"]:::amber
+    D{"n_calls ≥ 100000?"}:::violet
+    K3["skipped: too_few_calls"]:::amber
+    E{"module under adverge/retrieval/?"}:::violet
+    K4["skipped: outside_scope<br/>network I/O is never measured"]:::amber
+    F["perf stat -e event python -m module"]:::cyan
+    G{"event line parsed?"}:::violet
+    K5["failures = null<br/>skipped: parse_failed"]:::amber
+    H["failures_per_million_calls<br/>platform_relative: true<br/>budget ≤ 50"]:::cyan
+
+    A --> B
+    B -- no --> K1
+    B -- yes --> C
+    C -- no --> K2
+    C -- yes --> D
+    D -- no --> K3
+    D -- yes --> E
+    E -- no --> K4
+    E -- yes --> F
+    F --> G
+    G -- no --> K5
+    G -- yes --> H
+
+    classDef ink fill:#1A1A2E,stroke:#4DD0E1,color:#F8F8F2
+    classDef cyan fill:#4DD0E1,stroke:#1A1A2E,color:#1A1A2E
+    classDef amber fill:#FFB74D,stroke:#1A1A2E,color:#1A1A2E
+    classDef violet fill:#BD93F9,stroke:#1A1A2E,color:#1A1A2E

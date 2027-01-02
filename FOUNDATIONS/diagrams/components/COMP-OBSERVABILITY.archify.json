@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "COMP-OBSERVABILITY: Observation component",
+    "theme": "dark",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "Observation component",
+      "type": "item"
+    },
+    {
+      "id": "FEAT-OBSERVATION",
+      "label": "FEAT-OBSERVATION",
+      "type": "other"
+    },
+    {
+      "id": "FEAT-SELF-PROOF",
+      "label": "FEAT-SELF-PROOF",
+      "type": "other"
+    },
+    {
+      "id": "INV-5202",
+      "label": "INV-5202",
+      "type": "other"
+    },
+    {
+      "id": "INV-5205",
+      "label": "INV-5205",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "COMP-OBSERVABILITY",
+      "target": "FEAT-OBSERVATION",
+      "label": "enables"
+    },
+    {
+      "source": "COMP-OBSERVABILITY",
+      "target": "FEAT-SELF-PROOF",
+      "label": "enables"
+    },
+    {
+      "source": "COMP-OBSERVABILITY",
+      "target": "INV-5202",
+      "label": "protected_by"
+    },
+    {
+      "source": "COMP-OBSERVABILITY",
+      "target": "INV-5205",
+      "label": "protected_by"
+    }
+  ]
+}

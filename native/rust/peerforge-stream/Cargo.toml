@@ -1,0 +1,18 @@
+[package]
+name = "peerforge-stream"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "peerforge_stream"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+peerforge-abi = { path = "../peerforge-abi" }
+serde.workspace = true
+# This crate is the only one that must reproduce an object's key order byte for
+# byte: Python re-serialises what it returns, so a sorted map would change the wire.
+serde_json = { workspace = true, features = ["preserve_order"] }

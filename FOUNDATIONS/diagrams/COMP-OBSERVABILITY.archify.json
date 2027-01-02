@@ -1,0 +1,20 @@
+{
+  "type": "architecture",
+  "title": "COMP-OBSERVABILITY",
+  "nodes": [
+    {
+      "id": "COMP-OBSERVABILITY",
+      "label": "COMP-OBSERVABILITY"
+    },
+    {
+      "id": "feature",
+      "label": "feature"
+    }
+  ],
+  "edges": [
+    {
+      "from": "COMP-OBSERVABILITY",
+      "to": "feature"
+    }
+  ]
+}

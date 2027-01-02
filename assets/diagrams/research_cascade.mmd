@@ -1,0 +1,27 @@
+%% Part 361 §361.3 — four-stage research retrieval cascade
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart TD
+    Q["Research sub-query"]:::ink
+    M{"Stage 1<br/>Memory: verdict ok<br/>and text ≥ 200 chars"}:::violet
+    I{"Stage 2<br/>Identifier or URL fetch<br/>doi / pmid / pmcid / nct"}:::violet
+    S{"Stage 3<br/>Scholarly connectors<br/>PubMed · Europe PMC · OpenAlex<br/>Crossref · ClinicalTrials · openFDA"}:::amber
+    P["Partial: any adapter returned records<br/>stop here · partial=true<br/>name failing adapters"]:::amber
+    W{"Stage 4<br/>Web search<br/>only after every Stage-3 adapter failed"}:::amber
+    OK["Record into session SourceRegistry"]:::cyan
+    FAIL["all_sources_failed<br/>no draft"]:::ink
+
+    Q --> M
+    M -- hit --> OK
+    M -- miss --> I
+    I -- hit --> OK
+    I -- unresolved --> S
+    S -- "any adapter ok" --> P
+    P --> OK
+    S -- "all empty or failed" --> W
+    W -- hit --> OK
+    W -- miss --> FAIL
+
+    classDef ink fill:#1A1A2E,stroke:#4DD0E1,color:#F8F8F2
+    classDef cyan fill:#4DD0E1,stroke:#1A1A2E,color:#1A1A2E
+    classDef amber fill:#FFB74D,stroke:#1A1A2E,color:#1A1A2E
+    classDef violet fill:#BD93F9,stroke:#1A1A2E,color:#1A1A2E

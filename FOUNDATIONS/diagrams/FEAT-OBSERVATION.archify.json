@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-OBSERVATION",
+  "nodes": [
+    {
+      "id": "FEAT-OBSERVATION",
+      "label": "FEAT-OBSERVATION"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-OBSERVATION",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

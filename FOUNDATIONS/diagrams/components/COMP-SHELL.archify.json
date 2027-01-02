@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0",
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "COMP-SHELL: Shell component",
+    "theme": "dark",
+    "palette": {
+      "primary": "#4DD0E1",
+      "accent": "#BD93F9"
+    }
+  },
+  "nodes": [
+    {
+      "id": "COMP-SHELL",
+      "label": "Shell component",
+      "type": "item"
+    },
+    {
+      "id": "FEAT-UI-SHELL",
+      "label": "FEAT-UI-SHELL",
+      "type": "other"
+    },
+    {
+      "id": "FEAT-UI-DENSITY",
+      "label": "FEAT-UI-DENSITY",
+      "type": "other"
+    },
+    {
+      "id": "FEAT-UI-SURFACES",
+      "label": "FEAT-UI-SURFACES",
+      "type": "other"
+    },
+    {
+      "id": "INV-5020",
+      "label": "INV-5020",
+      "type": "other"
+    },
+    {
+      "id": "INV-5022",
+      "label": "INV-5022",
+      "type": "other"
+    }
+  ],
+  "edges": [
+    {
+      "source": "COMP-SHELL",
+      "target": "FEAT-UI-SHELL",
+      "label": "enables"
+    },
+    {
+      "source": "COMP-SHELL",
+      "target": "FEAT-UI-DENSITY",
+      "label": "enables"
+    },
+    {
+      "source": "COMP-SHELL",
+      "target": "FEAT-UI-SURFACES",
+      "label": "enables"
+    },
+    {
+      "source": "COMP-SHELL",
+      "target": "INV-5020",
+      "label": "protected_by"
+    },
+    {
+      "source": "COMP-SHELL",
+      "target": "INV-5022",
+      "label": "protected_by"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    "peerforge-core",
+    "orchestrator"
+  ],
+  "edges": [
+    [
+      "peerforge-core",
+      "orchestrator"
+    ]
+  ]
+}

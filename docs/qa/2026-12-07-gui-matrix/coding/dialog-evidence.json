@@ -1,0 +1,59 @@
+[
+  {
+    "dialog": "provider-delete",
+    "messages": [
+      "Delete provider qa-temp?"
+    ]
+  },
+  {
+    "dialog": "source-delete",
+    "messages": [
+      "Delete \u201cqa-dialog-source.md\u201d? Runs that already used it keep their copy."
+    ]
+  },
+  {
+    "dialog": "settings-clear",
+    "messages": [
+      "Clear local preferences and the saved Work draft?"
+    ]
+  },
+  {
+    "dialog": "live-run",
+    "task_id": "b93ed12b-964b-4a24-9586-8f5b53590eab",
+    "status": "completed",
+    "tokens": {
+      "input": 718,
+      "output": 914,
+      "total": 1632
+    },
+    "cost_usd": 0.00035644,
+    "verification": {
+      "total": 2,
+      "passed": 1,
+      "failed": 1,
+      "rate": 0.5,
+      "agents": [
+        "opencode"
+      ]
+    },
+    "engine": {
+      "agent_mode": "http",
+      "source": "ADVERGE_AGENT_MODE",
+      "default": "offline"
+    },
+    "deliverable": {
+      "path": "final/stage_output.md",
+      "name": "stage_output.md",
+      "bytes": 533,
+      "added_at": "2026-12-08T02:17:11Z",
+      "state": "ok",
+      "is_placeholder": false,
+      "checks": {
+        "total": 2,
+        "passed": 1,
+        "failed": 0
+      },
+      "note": "The final output exists and 1 of 2 deterministic check(s) passed on it."
+    }
+  }
+]

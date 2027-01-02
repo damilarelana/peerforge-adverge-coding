@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-SETTINGS-CONTROL",
+  "nodes": [
+    {
+      "id": "FEAT-SETTINGS-CONTROL",
+      "label": "FEAT-SETTINGS-CONTROL"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-SETTINGS-CONTROL",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

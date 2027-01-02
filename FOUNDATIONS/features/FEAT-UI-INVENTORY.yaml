@@ -1,0 +1,10 @@
+id: FEAT-UI-INVENTORY
+title: Closed frontend inventory
+spec_ref:
+  part: '354'
+invariants:
+- INV-5198
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Exactly 33 frontend files; index.html loads no other script.

@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-UI-SURFACES",
+  "nodes": [
+    {
+      "id": "FEAT-UI-SURFACES",
+      "label": "FEAT-UI-SURFACES"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-UI-SURFACES",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

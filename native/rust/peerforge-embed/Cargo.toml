@@ -1,0 +1,17 @@
+[package]
+name = "peerforge-embed"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "peerforge_embed"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+peerforge-abi = { path = "../peerforge-abi" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

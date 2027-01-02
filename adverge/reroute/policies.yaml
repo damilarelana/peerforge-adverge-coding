@@ -1,0 +1,22 @@
+# ReRoute policies (Part 333). A metric with no policy here is not acted on.
+# threshold: value at which the action fires. cooldown_seconds: minimum gap
+# between two firings. hysteresis: release margin below the threshold.
+policies:
+  - name: latency-escalate
+    metric: p95_ms
+    threshold: 2000
+    action: escalate
+    cooldown_seconds: 300
+    hysteresis: 200
+  - name: failure-rate-retry
+    metric: failure_rate
+    threshold: 0.25
+    action: retry
+    cooldown_seconds: 120
+    hysteresis: 0.05
+  - name: budget-abort
+    metric: budget_ratio
+    threshold: 1.0
+    action: abort
+    cooldown_seconds: 0
+    hysteresis: 0.0

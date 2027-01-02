@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "COMP-SHELL",
+      "type": "component"
+    },
+    {
+      "id": "feature",
+      "type": "feature"
+    }
+  ],
+  "edges": [
+    {
+      "source": "COMP-SHELL",
+      "target": "feature",
+      "relation": "enables"
+    }
+  ]
+}

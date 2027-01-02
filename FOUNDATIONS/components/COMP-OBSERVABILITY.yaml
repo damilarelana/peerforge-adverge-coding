@@ -1,0 +1,11 @@
+id: COMP-OBSERVABILITY
+title: Observation component
+spec_ref:
+  part: '356'
+invariants:
+- INV-5202
+- INV-5205
+enables_features:
+- FEAT-OBSERVATION
+- FEAT-SELF-PROOF
+purpose: Read/write contracts, coverage lines, budget stop and config receipts.

@@ -1,0 +1,11 @@
+id: FEAT-REROUTE
+title: ReRoute signal routing
+spec_ref:
+  part: '333'
+invariants:
+- INV-4781
+- INV-4782
+enabled_components:
+- COMP-SHELL
+- COMP-OBSERVABILITY
+purpose: Signal-driven routing with declared policies, cooldown, hysteresis, and replay.

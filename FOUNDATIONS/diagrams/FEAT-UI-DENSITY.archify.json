@@ -1,0 +1,28 @@
+{
+  "type": "architecture",
+  "title": "FEAT-UI-DENSITY",
+  "nodes": [
+    {
+      "id": "FEAT-UI-DENSITY",
+      "label": "FEAT-UI-DENSITY"
+    },
+    {
+      "id": "spec",
+      "label": "specification"
+    },
+    {
+      "id": "inv",
+      "label": "invariant"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FEAT-UI-DENSITY",
+      "to": "spec"
+    },
+    {
+      "from": "spec",
+      "to": "inv"
+    }
+  ]
+}

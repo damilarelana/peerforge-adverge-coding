@@ -1,0 +1,24 @@
+# Runtime invariants whose violation is a release blocker. Checked by
+# adverge/invariants/engine.py; each id names a machine check, not a slogan.
+invariants:
+  - id: INV-MODES
+    statement: Exactly nine modes are registered and importable.
+    severity: high
+  - id: INV-CONFIG
+    statement: The root config validates and names all nine mode blocks.
+    severity: high
+  - id: INV-PURGE
+    statement: No removed agent id and no non-canonical backend appears in the pool.
+    severity: high
+  - id: INV-LEDGER
+    statement: Ledger kinds map to canonical directories and the chain verifies.
+    severity: high
+  - id: INV-OBS
+    statement: A failed read is never rendered or stored as an empty success.
+    severity: high
+  - id: INV-BUDGET
+    statement: A budget stop is BUDGET_STOPPED, never a quiet completion.
+    severity: high
+  - id: INV-EVIDENCE
+    statement: Every run writes a verifiable evidence-chain entry.
+    severity: medium

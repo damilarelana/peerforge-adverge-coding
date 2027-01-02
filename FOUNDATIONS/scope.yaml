@@ -1,0 +1,28 @@
+id: peerforge-adverge-v9.10-scope
+note: 'A narrow, truthful traceability scope: only Parts whose invariants are defined
+  in the spec and whose surface exists in this build. The engine Parts 5-45 are implemented
+  but have no INV definition rows, so they are not claimed here.'
+in_scope_parts:
+- 252
+- 333
+- 341
+- 347
+- 348
+- 349
+- 350
+- 351
+- 352
+- 353
+- 354
+- 355
+- 356
+- 357
+out_of_scope_parts:
+- 69
+- 201
+covered_by_other_surface: []
+counts:
+  features: 14
+  components: 2
+  invariants: 28
+  stubs: 14

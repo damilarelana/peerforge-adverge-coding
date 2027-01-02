@@ -1,0 +1,8 @@
+┌────────────────────────────────────────────────────────────────────────────┐
+│ FEAT-UI-SHELL: Operator shell, surface registry, and sub-view control       │
+├────────────────────────────────────────────────────────────────────────────┤
+│   enabled_by → COMP-SHELL                                                   │
+│   enabled_by → COMP-OBSERVABILITY                                           │
+│   protected_by → INV-5020                                                   │
+│   protected_by → INV-5021                                                   │
+└────────────────────────────────────────────────────────────────────────────┘

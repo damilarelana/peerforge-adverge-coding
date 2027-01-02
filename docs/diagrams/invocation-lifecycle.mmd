@@ -1,0 +1,18 @@
+%% One invocation lifecycle — peerforge-adverge-coding (Part 396).
+%% A scope exists per spawn; the effect is what makes it complete.
+stateDiagram-v2
+  [*] --> Preflight: spawn_agent / spawn_cli_agent
+  Preflight --> Checkpoint: window known or one-shot
+  Checkpoint --> Observe: prompt fitted
+  Observe --> Continue: util < 70%
+  Observe --> Refresh: 70% ≤ util < 85%
+  Observe --> Compact: 85% ≤ util < 92%
+  Observe --> Stop: util ≥ 92%
+  Continue --> Spawn
+  Refresh --> Spawn
+  Compact --> Spawn
+  Stop --> Handoff
+  Spawn --> Effect: exit 0 / result text
+  Spawn --> Handoff: start failure, timeout, non-zero
+  Effect --> [*]: complete(ok)
+  Handoff --> [*]: complete(ok=false, no_effect)

@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-SELF-PROOF",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-SELF-PROOF",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

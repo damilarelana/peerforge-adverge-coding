@@ -1,0 +1,38 @@
+%% Part 361 — end-to-end research lifecycle through the existing surfaces
+%% Palette: #4DD0E1 cyan, #FFB74D amber, #BD93F9 violet, #1A1A2E ink, #F8F8F2 paper
+flowchart LR
+    W["Work / operator<br/>supplied evidence"]:::ink
+    S["Local session<br/>POST /research/cascade<br/>lock · budget guard · provenance"]:::violet
+    C["Cascade<br/>memory → identifier → scholarly → web"]:::violet
+    N{"retrieval.network.enabled?"}:::violet
+    OFF["off (default): memory stage only"]:::amber
+    ON["on: guarded transport<br/>every redirect hop validated"]:::cyan
+    SR[("Session SourceRegistry<br/>ok / empty / blocked / rate_limited<br/>error / budget_exhausted")]:::violet
+    V["Proposer → Falsifier → Judge"]:::cyan
+    L["Ledger · source store · episodic memory<br/>(existing Parts, unchanged schemas)"]:::ink
+    B["Budget meter<br/>per call, per source"]:::amber
+    E["Eval rigor<br/>per-slice recall + target"]:::cyan
+    M["Microarch probe<br/>≤ 50 failures / 10⁶ calls"]:::amber
+    CP["Compounding<br/>Observatory · Atlas · Magero"]:::violet
+    Q["Quality → Research<br/>Run · Observatory · Blind spots · Magero · Eval"]:::cyan
+    CLI["CLI: adverge research status/eval/replay/cascade/verify/target"]:::amber
+
+    W --> S --> C
+    C --> N
+    N -- no --> OFF --> SR
+    N -- yes --> ON --> SR
+    SR --> V --> L
+    S --> B
+    V --> E
+    V --> M
+    V --> CP
+    B --> Q
+    E --> Q
+    CP --> Q
+    Q --> CLI
+    L --> C
+
+    classDef ink fill:#1A1A2E,stroke:#4DD0E1,color:#F8F8F2
+    classDef cyan fill:#4DD0E1,stroke:#1A1A2E,color:#1A1A2E
+    classDef amber fill:#FFB74D,stroke:#1A1A2E,color:#1A1A2E
+    classDef violet fill:#BD93F9,stroke:#1A1A2E,color:#1A1A2E

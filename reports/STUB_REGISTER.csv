@@ -1,0 +1,15 @@
+id,line,owning_part,kind,symbol,behaviour,default_state,test,promotion_ticket,evidence
+STUB-L18797,18797,63,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""skilleval/tier3_live._run_agent: real agent invocation not implemented"
+STUB-L22034,22034,65,declared-stub,,return-empty,declared-fail-closed,,BUILD-TIME,return []  # STUB: AlphaXiv integration — implement per Part 60.A source_router; currently retur
+STUB-L22130,22130,65,declared-stub,,return-empty,declared-fail-closed,,BUILD-TIME,return []  # STUB: ResearchGate scraper — implement per Part 60.A; returns [] until implemented
+STUB-L55231,55231,126,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""audit/comparison._get_samples: AgentsView query not implemented (Part "
+STUB-L59422,59422,130,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""multi_style_critique.run_critique: agent spawn not implemented (Part 1"
+STUB-L76370,76370,200,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise StubNotImplemented(""soak_monitor._compute_error_rate: event-log read not implemented (Part"
+STUB-L76642,76642,200,declared-stub,feed_research_pattern_to_plugins,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def feed_research_pattern_to_plugins(pattern: Dict):  # STUB per Part 5.C.2 — implement per Part
+STUB-L79372,79372,205,declared-stub,get_or_create,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def get_or_create(self; path: Path) -> Project:  # STUB per Part 5.C.2 — implement per Part 205;
+STUB-L79376,79376,205,declared-stub,record_run,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def record_run(self; project_id: str; task_result: Dict):  # STUB per Part 5.C.2 — implement per
+STUB-L79380,79380,205,declared-stub,get_metrics,deferred,declared-fail-closed,T-STUB-02,BUILD-TIME,def get_metrics(self; project_id: str) -> Dict:  # STUB per Part 5.C.2 — implement per Part 205;
+STUB-L93683,93683,216,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,"raise NotImplementedError(""replaced by orchestrator import — see §216.1 pre-allocation"")"
+STUB-L98351,98351,231,interface-stub,_not_ready,raise,declared-fail-closed,,BUILD-TIME,"def _not_ready(self): raise NotImplementedError(""local_jv — STUB per 231.16: endpoint/model not "
+STUB-L99399,99399,233,interface-stub,generate_jit_harness,raise,declared-fail-closed,,BUILD-TIME,"def generate_jit_harness(*a; **kw): raise NotImplementedError(""JIT harness — STUB per 5.C; impor"
+STUB-L125449,125449,313,interface-stub,,raise,declared-fail-closed,,BUILD-TIME,raise NotImplementedError(

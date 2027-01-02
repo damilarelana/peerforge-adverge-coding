@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    {
+      "id": "FEAT-DECISIONS",
+      "type": "feature"
+    },
+    {
+      "id": "spec",
+      "type": "part"
+    }
+  ],
+  "edges": [
+    {
+      "source": "FEAT-DECISIONS",
+      "target": "spec",
+      "relation": "traces-to"
+    }
+  ]
+}

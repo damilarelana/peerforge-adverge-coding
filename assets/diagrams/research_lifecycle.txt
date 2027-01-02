@@ -1,0 +1,38 @@
+Part 361 — end-to-end research lifecycle (ASCII twin)
+
+  operator-supplied evidence
+        |
+        v
+  Local session (POST /research/cascade)
+    task lock · budget guard · provenance eigenstate
+        |
+        v
+  ResearchCascade: memory -> identifier -> scholarly -> web
+        |
+        +-- network.enabled? (default OFF)
+        |      off -> memory stage only
+        |      on  -> guarded transport, every redirect hop validated
+        |
+        +--> BudgetMeter (per call, per source)
+        |
+        v
+  Session SourceRegistry
+   verdicts: ok | empty | blocked | rate_limited | error | budget_exhausted
+        |
+        v
+  Proposer -> Falsifier -> Judge   (verify endpoint)
+        |
+        +--> Ledger / source store / episodic memory  (existing schemas, unchanged)
+        +--> Eval rigor: per-slice recall + target metric
+        +--> Microarch probe: <= 50 failures / 10^6 calls
+        +--> Compounding: Observatory / Blind-Spot Atlas / Magero
+        |
+        v
+  Quality -> Research
+    Run | Observatory | Blind-spot atlas | Magero | Eval
+        |
+        v
+  adverge research status | eval | replay | cascade | verify | target
+
+No new surface, no left rail, no second store: the research path reuses the
+eight-surface shell, the existing ledger, and the existing source contracts.
